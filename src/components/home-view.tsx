@@ -1,6 +1,7 @@
 'use client';
 
 import Link from 'next/link';
+import Image from 'next/image';
 import {
   ArrowRight,
   CheckCircle2,
@@ -148,7 +149,18 @@ export default function HomeView() {
       <section className="bg-white py-16 sm:py-24">
         <div className="container-harbor">
           <div className="grid gap-12 lg:grid-cols-2">
-            <Reveal className="card-premium rounded-3xl border border-navy-100 bg-[#faf9f6] p-7 sm:p-9">
+            <Reveal className="card-premium overflow-hidden rounded-3xl border border-navy-100 bg-[#faf9f6]">
+              <div className="relative h-56 sm:h-64">
+                <Image
+                  src="/images/banking-laptop.jpg"
+                  alt="Person banking online with a laptop and debit card at home"
+                  fill
+                  sizes="(min-width: 1024px) 50vw, 100vw"
+                  className="object-cover"
+                />
+                <div className="absolute inset-0 bg-gradient-to-t from-navy-950/30 via-transparent to-transparent" aria-hidden="true" />
+              </div>
+              <div className="p-7 sm:p-9">
               <div className="flex h-12 w-12 items-center justify-center rounded-2xl bg-navy-900 text-gold-300">
                 <LandmarkIcon />
               </div>
@@ -172,6 +184,7 @@ export default function HomeView() {
                 {t.personal.cta}
                 <ArrowRight className="h-4 w-4 rtl:rotate-180" aria-hidden="true" />
               </Link>
+              </div>
             </Reveal>
 
             <div className="flex flex-col justify-center">
@@ -212,6 +225,16 @@ export default function HomeView() {
           <Reveal className="max-w-3xl">
             <h2 className="font-display text-3xl font-bold tracking-tight text-navy-950 sm:text-4xl">{t.business.title}</h2>
             <p className="mt-4 text-base leading-relaxed text-navy-700">{t.business.sub}</p>
+          </Reveal>
+          <Reveal className="card-premium relative mt-10 h-64 overflow-hidden rounded-3xl sm:h-80">
+            <Image
+              src="/images/business-laptop.jpg"
+              alt="Business owner working on a laptop in a modern office"
+              fill
+              sizes="100vw"
+              className="object-cover object-[center_28%]"
+            />
+            <div className="absolute inset-0 bg-gradient-to-t from-navy-950/35 via-transparent to-transparent" aria-hidden="true" />
           </Reveal>
           <div className="mt-10 grid gap-6 md:grid-cols-3">
             {[
@@ -298,7 +321,18 @@ export default function HomeView() {
       {/* ONLINE + INTERNATIONAL */}
       <section className="bg-white py-16 sm:py-24">
         <div className="container-harbor grid gap-8 lg:grid-cols-2">
-          <div className="card-premium rounded-3xl bg-navy-50/50 p-8 sm:p-10">
+          <div className="card-premium overflow-hidden rounded-3xl bg-navy-50/50">
+            <div className="relative h-52">
+              <Image
+                src="/images/banking-phone.jpg"
+                alt="Person using a smartphone for mobile banking"
+                fill
+                sizes="(min-width: 1024px) 50vw, 100vw"
+                className="object-cover"
+              />
+              <div className="absolute inset-0 bg-gradient-to-t from-navy-950/25 via-transparent to-transparent" aria-hidden="true" />
+            </div>
+            <div className="p-8 sm:p-10">
             <Smartphone className="h-8 w-8 text-navy-800" aria-hidden="true" />
             <h2 className="mt-5 font-display text-2xl font-bold text-navy-950 sm:text-3xl">{t.online.title}</h2>
             <p className="mt-3 text-sm leading-relaxed text-navy-700">{t.online.sub}</p>
@@ -309,6 +343,7 @@ export default function HomeView() {
             <div className="mt-6 rounded-2xl bg-white p-5 shadow-card">
               <p className="font-display text-base font-bold text-navy-950">{t.online.mTitle}</p>
               <p className="mt-1.5 text-xs leading-relaxed text-navy-600">{t.online.mBody}</p>
+            </div>
             </div>
           </div>
 

@@ -1,6 +1,6 @@
 'use client';
 
-import { useState } from 'react';
+import { useEffect, useState } from 'react';
 import { Sparkles, Loader2 } from 'lucide-react';
 import { useApp } from './app-provider';
 import { apiFetch, errorMessage } from '@/lib/client-api';
@@ -15,6 +15,20 @@ export function SandboxExploreButton({
   const { dict, locale, country } = useApp();
   const [busy, setBusy] = useState(false);
   const [error, setError] = useState('');
+  // Production never shows demo UI: render only when the server says the
+  // sandbox simulator is actually available (local dev / e2e only).
+  const [available, setAvailable] = useState(false);
+  useEffect(() => {
+    let active = true;
+    apiFetch<{ sandboxAvailable?: boolean }>('/api/public/capabilities')
+      .then((res) => {
+        if (active && res.sandboxAvailable) setAvailable(true);
+      })
+      .catch(() => {});
+    return () => {
+      active = false;
+    };
+  }, []);
 
   async function startSandbox() {
     if (busy) return;
@@ -38,6 +52,8 @@ export function SandboxExploreButton({
       : variant === 'darkOutline'
         ? 'btn-dark-outline'
         : 'btn-outline';
+
+  if (!available) return null;
 
   return (
     <div className={`inline-flex max-w-full flex-col items-start gap-1.5 ${className}`}>

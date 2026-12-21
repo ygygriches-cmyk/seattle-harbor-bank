@@ -315,6 +315,18 @@ export function TrustSection() {
 
 export function FaqSection() {
   const { dict } = useApp();
+  const [sandboxAvailable, setSandboxAvailable] = useState(false);
+  useEffect(() => {
+    let active = true;
+    apiFetch<{ sandboxAvailable?: boolean }>('/api/public/capabilities')
+      .then((res) => {
+        if (active && res.sandboxAvailable) setSandboxAvailable(true);
+      })
+      .catch(() => {});
+    return () => {
+      active = false;
+    };
+  }, []);
   const faqs = [
     [dict.home.faq.q1, dict.home.faq.a1],
     [dict.home.faq.q2, dict.home.faq.a2],
@@ -323,6 +335,8 @@ export function FaqSection() {
     [dict.home.faq.q5, dict.home.faq.a5],
     [dict.home.faq.q6, dict.home.faq.a6],
   ];
+  // In production (no sandbox) the sandbox FAQ entry is hidden entirely.
+  const visibleFaqs = sandboxAvailable ? faqs : faqs.filter((_, i) => i !== 2);
 
   return (
     <section className="py-16 sm:py-20">
@@ -330,16 +344,18 @@ export function FaqSection() {
         <div>
           <h2 className="font-display text-3xl font-bold tracking-tight text-navy-950 sm:text-4xl">{dict.home.faq.title}</h2>
           <p className="mt-4 text-base leading-relaxed text-navy-700">{dict.home.faq.sub}</p>
-          <div className="mt-8 rounded-2xl bg-navy-950 p-6 text-white">
-            <p className="font-display text-lg font-bold">{dict.home.hero.sandbox}</p>
-            <p className="mt-2 text-xs leading-relaxed text-white/75">{dict.common.sandboxBadge}</p>
-            <p className="mt-3 text-sm leading-relaxed text-white/85">{dict.home.faq.a3}</p>
-            <SandboxExploreButton variant="gold" className="mt-5" />
-          </div>
+          {sandboxAvailable && (
+            <div className="mt-8 rounded-2xl bg-navy-950 p-6 text-white">
+              <p className="font-display text-lg font-bold">{dict.home.hero.sandbox}</p>
+              <p className="mt-2 text-xs leading-relaxed text-white/75">{dict.common.sandboxBadge}</p>
+              <p className="mt-3 text-sm leading-relaxed text-white/85">{dict.home.faq.a3}</p>
+              <SandboxExploreButton variant="gold" className="mt-5" />
+            </div>
+          )}
         </div>
 
         <div className="space-y-3">
-          {faqs.map(([q, a], i) => (
+          {visibleFaqs.map(([q, a], i) => (
             <details
               key={q}
               className="group rounded-2xl border border-navy-100 bg-white px-6 py-5 shadow-sm open:border-gold-300 open:shadow-card"

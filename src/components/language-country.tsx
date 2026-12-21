@@ -12,6 +12,24 @@ export function LanguageCountryPickers({ compact = false, dark = false }: { comp
   const [langQuery, setLangQuery] = useState('');
   const [countryQuery, setCountryQuery] = useState('');
   const rootRef = useRef<HTMLDivElement>(null);
+  const [placement, setPlacement] = useState<{ align: 'start' | 'end'; up: boolean }>({ align: 'end', up: false });
+
+  // Keep the dropdown fully inside the viewport: flip horizontally when the
+  // trigger is near an edge, and open upward when there is no room below.
+  const placeMenu = (el: HTMLElement, menuWidth: number) => {
+    const rect = el.getBoundingClientRect();
+    const vw = window.innerWidth;
+    const vh = window.innerHeight;
+    const endLeft = rect.right - menuWidth;
+    const startRight = rect.left + menuWidth;
+    const align: 'start' | 'end' =
+      endLeft >= 8 ? 'end' : startRight <= vw - 8 ? 'start' : rect.left > vw / 2 ? 'end' : 'start';
+    const up = vh - rect.bottom < 400 && rect.top > 400;
+    setPlacement({ align, up });
+  };
+  const menuPos = `absolute z-50 ${placement.align === 'end' ? 'end-0' : 'start-0'} ${
+    placement.up ? 'bottom-full mb-2' : 'top-full mt-2'
+  }`;
 
   useEffect(() => {
     if (!openMenu) return;
@@ -57,7 +75,8 @@ export function LanguageCountryPickers({ compact = false, dark = false }: { comp
           aria-haspopup="listbox"
           aria-expanded={openMenu === 'lang'}
           aria-label={dict.common.language}
-          onClick={() => {
+          onClick={(e) => {
+            placeMenu(e.currentTarget, 256);
             setLangQuery('');
             setOpenMenu(openMenu === 'lang' ? null : 'lang');
           }}
@@ -70,7 +89,7 @@ export function LanguageCountryPickers({ compact = false, dark = false }: { comp
         </button>
 
         {openMenu === 'lang' && (
-          <div className="absolute end-0 z-50 mt-2 w-64 overflow-hidden rounded-2xl border border-navy-100 bg-white text-navy-950 shadow-soft">
+          <div className={`${menuPos} w-64 max-w-[calc(100vw-2rem)] overflow-hidden rounded-2xl border border-navy-100 bg-white text-navy-950 shadow-soft`}>
             <div className="border-b border-navy-50 p-2.5">
               <div className="flex items-center gap-2 rounded-lg bg-navy-50 px-2.5 py-1.5">
                 <Search className="h-3.5 w-3.5 text-navy-500" aria-hidden="true" />
@@ -122,7 +141,8 @@ export function LanguageCountryPickers({ compact = false, dark = false }: { comp
           aria-haspopup="listbox"
           aria-expanded={openMenu === 'country'}
           aria-label={dict.common.country}
-          onClick={() => {
+          onClick={(e) => {
+            placeMenu(e.currentTarget, 288);
             setCountryQuery('');
             setOpenMenu(openMenu === 'country' ? null : 'country');
           }}
@@ -134,7 +154,7 @@ export function LanguageCountryPickers({ compact = false, dark = false }: { comp
         </button>
 
         {openMenu === 'country' && (
-          <div className="absolute end-0 z-50 mt-2 w-72 overflow-hidden rounded-2xl border border-navy-100 bg-white text-navy-950 shadow-soft">
+          <div className={`${menuPos} w-72 max-w-[calc(100vw-2rem)] overflow-hidden rounded-2xl border border-navy-100 bg-white text-navy-950 shadow-soft`}>
             <div className="border-b border-navy-50 p-2.5">
               <div className="flex items-center gap-2 rounded-lg bg-navy-50 px-2.5 py-1.5">
                 <Search className="h-3.5 w-3.5 text-navy-500" aria-hidden="true" />
