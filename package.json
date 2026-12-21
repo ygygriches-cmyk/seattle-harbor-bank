@@ -6,7 +6,8 @@
   "scripts": {
     "dev": "next dev -H 0.0.0.0 -p 3000",
     "build": "node scripts/prisma.mjs generate && next build",
-    "start": "node scripts/start.mjs",
+    "start": "next start -H 0.0.0.0 -p 3000",
+    "start:local": "node scripts/start.mjs",
     "lint": "eslint src scripts tests prisma --ext .js,.mjs,.ts,.tsx --ignore-pattern 'src/generated/**'",
     "typecheck": "node scripts/prisma.mjs generate && tsc --noEmit",
     "postinstall": "node scripts/prisma.mjs generate",

@@ -25,7 +25,9 @@ export function SiteFooter() {
   ];
 
   return (
-    <footer className="harbor-hero-bg mt-20 border-t border-white/10">
+    <footer className="harbor-hero-bg relative mt-20 overflow-hidden border-t border-white/10">
+      <div className="h-px bg-gradient-to-r from-transparent via-gold-400/80 to-transparent" aria-hidden="true" />
+      <div className="pointer-events-none absolute -top-32 end-[12%] h-72 w-72 rounded-full bg-gold-400/10 blur-3xl" aria-hidden="true" />
       <div className="container-harbor py-14">
         <div className="grid gap-10 lg:grid-cols-[1.4fr_2fr]">
           <div className="max-w-md">

@@ -27,13 +27,21 @@ credentials, or email delivery.
 ```bash
 cp .env.example .env.local   # fill in AUTH_SECRET, APP_ENCRYPTION_KEY, DATABASE_URL, …
 npm install
-npm run db:deploy            # apply migrations (or use scripts/start.mjs)
+npm run db:deploy            # apply migrations (or use npm run start:local)
 npm run build
-npm start                    # production server on port 3000 (node scripts/start.mjs)
+npm start                    # production server on port 3000 (next start)
 ```
 
-`scripts/start.mjs` starts the embedded local PostgreSQL if needed, applies
-migrations, and serves the production build on `0.0.0.0:3000`.
+`npm run start:local` (`scripts/start.mjs`) starts the embedded local
+PostgreSQL if needed, applies migrations, and serves the production build on
+`0.0.0.0:3000` — handy for a one-command local production run.
+
+## Deploy for real users
+
+See **[DEPLOYMENT.md](DEPLOYMENT.md)** — Vercel + Neon Postgres + Resend email,
+with the exact environment variables and a smoke-test checklist. Production is
+never the sandbox: `ALLOW_SANDBOX_PROVIDER=false` and the simulator is also
+hard-disabled on Vercel.
 
 ## Verify
 

@@ -12,10 +12,29 @@ export function SiteHeader() {
   const { dict } = useApp();
   const pathname = usePathname();
   const [open, setOpen] = useState(false);
+  const [progress, setProgress] = useState(0);
+  const [scrolled, setScrolled] = useState(false);
 
   useEffect(() => {
     setOpen(false);
   }, [pathname]);
+
+  useEffect(() => {
+    let ticking = false;
+    const onScroll = () => {
+      if (ticking) return;
+      ticking = true;
+      window.requestAnimationFrame(() => {
+        const max = document.documentElement.scrollHeight - window.innerHeight;
+        setProgress(max > 0 ? Math.min(1, window.scrollY / max) : 0);
+        setScrolled(window.scrollY > 8);
+        ticking = false;
+      });
+    };
+    onScroll();
+    window.addEventListener('scroll', onScroll, { passive: true });
+    return () => window.removeEventListener('scroll', onScroll);
+  }, []);
 
   useEffect(() => {
     if (!open) return;
@@ -43,7 +62,11 @@ export function SiteHeader() {
 
   return (
     <>
-    <header className="sticky top-0 z-40 border-b border-navy-100 bg-white/95 backdrop-blur-md">
+    <header
+      className={`sticky top-0 z-40 border-b border-navy-100 bg-white/90 backdrop-blur-xl transition-shadow duration-300 ${
+        scrolled ? 'shadow-[0_12px_36px_-18px_rgba(6,22,44,0.35)]' : ''
+      }`}
+    >
       <a
         href="#main-content"
         className="sr-only focus:not-sr-only focus:absolute focus:left-4 focus:top-3 focus:z-50 focus:rounded-lg focus:bg-navy-900 focus:px-4 focus:py-2 focus:text-white"
@@ -60,7 +83,7 @@ export function SiteHeader() {
               <Link
                 key={item.href}
                 href={item.href}
-                className={`rounded-lg px-3 py-2 text-sm font-semibold transition-colors ${
+                className={`whitespace-nowrap rounded-lg px-3 py-2 text-sm font-semibold transition-colors ${
                   active ? 'bg-navy-50 text-navy-900' : 'text-navy-700 hover:bg-navy-50 hover:text-navy-950'
                 }`}
               >
@@ -70,7 +93,7 @@ export function SiteHeader() {
           })}
         </nav>
 
-        <div className="hidden items-center gap-2 lg:flex">
+        <div className="hidden shrink-0 items-center gap-2 lg:flex">
           <LanguageCountryPickers compact />
           <Link href="/login" className="btn-ghost !px-3 !py-2.5 text-xs">
             {dict.nav.signIn}
@@ -98,7 +121,11 @@ export function SiteHeader() {
           </button>
         </div>
       </div>
-
+      <div
+        className="absolute inset-x-0 bottom-0 h-[2px] origin-left bg-gradient-to-r from-gold-300 via-gold-500 to-gold-300"
+        style={{ transform: `scaleX(${progress})` }}
+        aria-hidden="true"
+      />
     </header>
       {open && (
         <div className="fixed inset-0 top-[76px] z-50 overflow-y-auto bg-navy-950/40 lg:hidden" onClick={() => setOpen(false)}>

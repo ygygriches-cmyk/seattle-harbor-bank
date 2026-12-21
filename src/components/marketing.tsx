@@ -1,6 +1,6 @@
 'use client';
 
-import { useEffect, useState, type FormEvent } from 'react';
+import { useEffect, useState, type FormEvent, type MouseEvent } from 'react';
 import Link from 'next/link';
 import {
   ShieldCheck,
@@ -25,56 +25,98 @@ import {
 } from 'lucide-react';
 import { useApp } from './app-provider';
 import { SandboxExploreButton } from './sandbox-button';
+import { Reveal } from './reveal';
 import { apiFetch, errorMessage, fieldErrorMessage, ApiClientError } from '@/lib/client-api';
 import { COUNTRIES } from '@/lib/countries';
 
 export function HeroPreviewVisual() {
   const { dict } = useApp();
+  const [tilt, setTilt] = useState({ x: 0, y: 0 });
   const bullets = [
     { text: dict.home.intro.p1, icon: Scale },
     { text: dict.home.intro.p2, icon: Lock },
     { text: dict.home.intro.p3, icon: Webhook },
   ];
 
+  const handleMove = (e: MouseEvent<HTMLDivElement>) => {
+    if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+    if (window.matchMedia('(hover: none)').matches) return;
+    const rect = e.currentTarget.getBoundingClientRect();
+    const px = (e.clientX - rect.left) / rect.width - 0.5;
+    const py = (e.clientY - rect.top) / rect.height - 0.5;
+    setTilt({ x: py * -5, y: px * 7 });
+  };
+
   return (
-    <div className="glass-card relative w-full overflow-hidden rounded-3xl p-6 text-white shadow-2xl sm:p-8" data-testid="hero-ledger-card">
-      <div className="flex items-center justify-between gap-3">
-        <div className="flex items-center gap-3">
-          <div className="flex h-11 w-11 items-center justify-center rounded-2xl bg-gold-400/20 text-gold-300">
-            <Landmark className="h-5 w-5" aria-hidden="true" />
+    <div className="relative w-full" style={{ perspective: '1100px' }}>
+      <div className="animate-float-slow pointer-events-none absolute -top-10 -start-8 h-44 w-44 rounded-full bg-gold-400/25 blur-3xl" aria-hidden="true" />
+      <div className="pointer-events-none absolute -bottom-12 -end-6 h-52 w-52 rounded-full bg-navy-400/30 blur-3xl" aria-hidden="true" />
+      <div
+        data-testid="hero-ledger-card"
+        onMouseMove={handleMove}
+        onMouseLeave={() => setTilt({ x: 0, y: 0 })}
+        className="relative rounded-[26px] bg-gradient-to-br from-gold-300/70 via-white/15 to-white/5 p-px shadow-2xl will-change-transform"
+        style={{ transform: `rotateX(${tilt.x}deg) rotateY(${tilt.y}deg)`, transition: 'transform 250ms ease-out' }}
+      >
+        <div className="glass-card relative overflow-hidden rounded-[25px] p-6 text-white sm:p-8">
+          <div className="pointer-events-none absolute -top-24 -end-24 h-52 w-52 rounded-full bg-gold-400/20 blur-3xl" aria-hidden="true" />
+          <div className="relative flex items-center justify-between gap-3">
+            <div className="flex items-center gap-3">
+              <div className="flex h-11 w-11 items-center justify-center rounded-2xl bg-gold-400/20 text-gold-300 shadow-[inset_0_1px_0_rgba(255,255,255,0.25)]">
+                <Landmark className="h-5 w-5" aria-hidden="true" />
+              </div>
+              <div>
+                <p className="text-xs font-bold uppercase tracking-widest text-gold-300">{dict.home.hero.previewLabel}</p>
+                <p className="text-sm font-semibold text-white/80">{dict.home.hero.previewNote}</p>
+              </div>
+            </div>
+            <span className="badge bg-emerald-500/20 text-emerald-200">
+              <CheckCircle2 className="h-3 w-3" aria-hidden="true" />
+              {dict.common.active}
+            </span>
           </div>
-          <div>
-            <p className="text-xs font-bold uppercase tracking-widest text-gold-300">{dict.home.hero.previewLabel}</p>
-            <p className="text-sm font-semibold text-white/80">{dict.home.hero.previewNote}</p>
+
+          <div className="relative mt-7 rounded-2xl border border-white/10 bg-navy-950/55 p-5 shadow-[inset_0_1px_0_rgba(255,255,255,0.08)]">
+            <div className="flex items-end justify-between gap-4">
+              <div className="min-w-0">
+                <p className="text-xs font-semibold uppercase tracking-wider text-white/60">{dict.home.personal.f1}</p>
+                <p className="mt-2 font-display text-5xl font-bold tabular-nums tracking-tight text-white">$0.00</p>
+              </div>
+              <svg className="hidden h-12 w-32 shrink-0 sm:block" viewBox="0 0 120 40" fill="none" aria-hidden="true">
+                <defs>
+                  <linearGradient id="heroSparkFill" x1="0" y1="0" x2="0" y2="40" gradientUnits="userSpaceOnUse">
+                    <stop stopColor="#dcb965" stopOpacity="0.35" />
+                    <stop offset="1" stopColor="#dcb965" stopOpacity="0" />
+                  </linearGradient>
+                </defs>
+                <path d="M0 30 L18 26 L36 28 L54 20 L72 22 L90 12 L108 14 L120 6 L120 40 L0 40 Z" fill="url(#heroSparkFill)" />
+                <path d="M0 30 L18 26 L36 28 L54 20 L72 22 L90 12 L108 14 L120 6" stroke="#dcb965" strokeWidth="2" strokeLinejoin="round" strokeLinecap="round" />
+              </svg>
+            </div>
+            <p className="mt-3 text-xs leading-relaxed text-gold-200/90">{dict.home.personal.b1}</p>
+          </div>
+
+          <ul className="relative mt-6 space-y-3">
+            {bullets.map((b) => (
+              <li key={b.text} className="flex items-start gap-3 rounded-xl bg-white/[0.06] px-4 py-3 text-sm font-medium text-white/90">
+                <b.icon className="mt-0.5 h-4 w-4 shrink-0 text-gold-300" aria-hidden="true" />
+                <span>{b.text}</span>
+              </li>
+            ))}
+          </ul>
+
+          <div className="relative mt-6 flex flex-wrap gap-2">
+            {[dict.home.hero.t1, dict.home.hero.t2, dict.home.hero.t3].map((tag) => (
+              <span key={tag} className="rounded-full border border-white/15 bg-white/5 px-3 py-1 text-[11px] font-semibold text-white/80">
+                {tag}
+              </span>
+            ))}
           </div>
         </div>
-        <span className="badge bg-emerald-500/20 text-emerald-200">
-          <CheckCircle2 className="h-3 w-3" aria-hidden="true" />
-          {dict.common.active}
-        </span>
       </div>
-
-      <div className="mt-7 rounded-2xl border border-white/10 bg-navy-950/50 p-5">
-        <p className="text-xs font-semibold uppercase tracking-wider text-white/60">{dict.home.personal.f1}</p>
-        <p className="mt-2 font-display text-4xl font-bold tabular-nums text-white">$0.00</p>
-        <p className="mt-3 text-xs leading-relaxed text-gold-200/90">{dict.home.personal.b1}</p>
-      </div>
-
-      <ul className="mt-6 space-y-3">
-        {bullets.map((b) => (
-          <li key={b.text} className="flex items-start gap-3 rounded-xl bg-white/[0.06] px-4 py-3 text-sm font-medium text-white/90">
-            <b.icon className="mt-0.5 h-4 w-4 shrink-0 text-gold-300" aria-hidden="true" />
-            <span>{b.text}</span>
-          </li>
-        ))}
-      </ul>
-
-      <div className="mt-6 flex flex-wrap gap-2">
-        {[dict.home.hero.t1, dict.home.hero.t2, dict.home.hero.t3].map((tag) => (
-          <span key={tag} className="rounded-full border border-white/15 bg-white/5 px-3 py-1 text-[11px] font-semibold text-white/80">
-            {tag}
-          </span>
-        ))}
+      <div className="absolute -bottom-4 start-6 hidden items-center gap-2 rounded-full border border-gold-300/40 bg-navy-950/90 px-4 py-2 text-[11px] font-bold text-gold-200 shadow-soft backdrop-blur sm:inline-flex">
+        <Lock className="h-3.5 w-3.5 shrink-0" aria-hidden="true" />
+        <span className="max-w-[240px] truncate">{dict.home.intro.p2}</span>
       </div>
     </div>
   );
@@ -101,7 +143,7 @@ export function CapabilityMarquee() {
       {items.map((item) => (
         <div
           key={`${item.name}-${duplicate ? 'b' : 'a'}`}
-          className="flex w-60 shrink-0 items-center gap-3.5 rounded-2xl border border-navy-100 bg-white px-4 py-3.5 shadow-card"
+          className="flex w-60 shrink-0 items-center gap-3.5 card-premium rounded-2xl border border-navy-100 bg-white px-4 py-3.5 shadow-card"
         >
           <div className="flex h-11 w-11 shrink-0 items-center justify-center rounded-xl bg-navy-900 text-gold-300">
             <item.icon className="h-5 w-5" aria-hidden="true" />
@@ -116,7 +158,7 @@ export function CapabilityMarquee() {
   );
 
   return (
-    <section className="py-12" aria-label={dict.home.marquee.label}>
+    <section id="platform" className="scroll-mt-28 py-14" aria-label={dict.home.marquee.label}>
       <div className="container-harbor text-center">
         <p className="text-xs font-extrabold uppercase tracking-[0.22em] text-gold-700">{dict.home.marquee.label}</p>
       </div>
@@ -166,7 +208,7 @@ export function MetricsAndTargetsSection() {
           </div>
           <div className="mt-4 grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
             {labels.map((label, i) => (
-              <div key={label} className="panel p-6" data-testid={`live-metric-${i}`}>
+              <div key={label} className="panel card-premium p-6" data-testid={`live-metric-${i}`}>
                 <p className="font-display text-3xl font-bold tabular-nums text-navy-900">{liveValues ? liveValues[i] : '—'}</p>
                 <p className="mt-2 text-sm font-semibold text-navy-700">{label}</p>
                 <p className="mt-1 text-[11px] font-medium text-emerald-700">{dict.common.verified}</p>
@@ -236,7 +278,7 @@ export function TrustSection() {
 
         <div className="mt-10 grid gap-6 md:grid-cols-3">
           {cards.map((c) => (
-            <div key={c.title} className="rounded-2xl border border-navy-100 bg-[#faf9f6] p-6">
+            <div key={c.title} className="card-premium rounded-2xl border border-navy-100 bg-[#faf9f6] p-6">
               <c.icon className="h-6 w-6 text-gold-600" aria-hidden="true" />
               <h3 className="mt-4 font-display text-lg font-bold text-navy-950">{c.title}</h3>
               <p className="mt-2 text-sm leading-relaxed text-navy-700">{c.body}</p>
@@ -256,7 +298,7 @@ export function TrustSection() {
           ) : (
             <div className="grid gap-6 md:grid-cols-3">
               {items.map((t) => (
-                <figure key={t.id} className="panel p-6">
+                <figure key={t.id} className="panel card-premium p-6">
                   <blockquote className="text-sm leading-relaxed text-navy-800">&ldquo;{t.quote}&rdquo;</blockquote>
                   <figcaption className="mt-4 text-xs font-bold text-navy-950">
                     {t.authorName} {t.locationLabel ? <span className="font-normal text-navy-500">· {t.locationLabel}</span> : null}
@@ -526,11 +568,13 @@ export function InnerPageHero({ title, sub, disclosure }: { title: string; sub: 
   return (
     <section className="harbor-hero-bg relative overflow-hidden py-16 sm:py-24">
       <div className="harbor-grid-overlay pointer-events-none absolute inset-0" aria-hidden="true" />
-      <div className="container-harbor relative">
+      <div className="pointer-events-none absolute -top-32 -end-32 h-96 w-96 rounded-full bg-gold-400/15 blur-3xl" aria-hidden="true" />
+      <Reveal className="container-harbor relative">
         <p className="text-xs font-extrabold uppercase tracking-[0.22em] text-gold-300">{disclosure || 'Seattle Harbor'}</p>
-        <h1 className="mt-4 max-w-3xl font-display text-4xl font-bold tracking-tight text-white sm:text-5xl">{title}</h1>
+        <div className="gold-rule mt-5 w-24" aria-hidden="true" />
+        <h1 className="mt-5 max-w-3xl font-display text-4xl font-bold tracking-tight text-white sm:text-5xl lg:text-6xl">{title}</h1>
         <p className="mt-5 max-w-2xl text-base leading-relaxed text-white/80 sm:text-lg">{sub}</p>
-      </div>
+      </Reveal>
     </section>
   );
 }
@@ -545,7 +589,7 @@ export function InnerFeatureGrid({
       {items.map((item, idx) => {
         const Icon = item.icon === 'building' ? Building2 : item.icon === 'shield' ? ShieldCheck : item.icon === 'layers' ? Layers : idx === 1 ? Scale : Landmark;
         return (
-          <div key={item.title} className="panel flex flex-col p-7">
+          <div key={item.title} className="panel card-premium flex flex-col p-7">
             <div className="flex h-12 w-12 items-center justify-center rounded-2xl bg-navy-900 text-gold-300">
               <Icon className="h-5 w-5" aria-hidden="true" />
             </div>

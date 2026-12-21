@@ -1,6 +1,7 @@
 import type { ReactNode } from 'react';
 import { SiteHeader } from './site-header';
 import { SiteFooter } from './site-footer';
+import { BackToTop } from './back-to-top';
 
 export function PublicShell({ children }: { children: ReactNode }) {
   return (
@@ -10,6 +11,7 @@ export function PublicShell({ children }: { children: ReactNode }) {
         {children}
       </main>
       <SiteFooter />
+      <BackToTop />
     </div>
   );
 }

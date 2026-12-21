@@ -48,7 +48,7 @@ export function LanguageCountryPickers({ compact = false, dark = false }: { comp
     : 'border-navy-200 bg-white text-navy-900 hover:border-navy-300 hover:bg-navy-50';
 
   return (
-    <div ref={rootRef} className="flex flex-wrap items-center gap-2" dir="ltr">
+    <div ref={rootRef} className={`flex items-center gap-2 ${compact ? 'flex-nowrap' : 'flex-wrap'}`} dir="ltr">
       {/* Language selector */}
       <div className="relative">
         <button
