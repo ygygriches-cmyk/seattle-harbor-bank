@@ -814,5 +814,9 @@
     "notifSupportBody": "您的支持请求已记录。",
     "notifWelcomeTitle": "欢迎使用 Seattle Harbor Bank",
     "notifWelcomeBody": "您的邮箱已验证，个人账户已准备就绪。"
+  },
+  "chat": {
+    "report": "报告问题",
+    "escalated": "此事已立即升级至我们的支持团队。请妥善保管您的参考编号。"
   }
 }

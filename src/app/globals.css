@@ -224,23 +224,52 @@ canvas {
 .hero-premium-bg {
   color: #fff;
   background-color: #050f1e;
-  background-image:
+}
+
+/* Parallax photo layer (translateY driven from HomeView scroll listener) */
+.hero-photo-layer {
+  position: absolute;
+  inset: -14% 0;
+  background-image: url('/images/hero-harbor.jpg');
+  background-size: cover;
+  background-position: center 42%;
+  background-repeat: no-repeat;
+  will-change: transform;
+}
+
+.hero-grade {
+  position: absolute;
+  inset: 0;
+  background:
     radial-gradient(ellipse 55% 45% at 88% 8%, rgba(212, 175, 90, 0.22), transparent 62%),
     linear-gradient(102deg, rgba(4, 12, 26, 0.97) 0%, rgba(6, 22, 44, 0.92) 38%, rgba(6, 22, 44, 0.66) 68%, rgba(6, 22, 44, 0.8) 100%),
-    linear-gradient(180deg, rgba(5, 15, 30, 0.25) 0%, rgba(5, 15, 30, 0) 40%, rgba(5, 15, 30, 0.55) 100%),
-    url('/images/hero-harbor.jpg');
-  background-size: cover, cover, cover, cover;
-  background-position: center, center, center, center 42%;
-  background-repeat: no-repeat;
+    linear-gradient(180deg, rgba(5, 15, 30, 0.25) 0%, rgba(5, 15, 30, 0) 40%, rgba(5, 15, 30, 0.55) 100%);
 }
+
 @media (max-width: 1023px) {
-  .hero-premium-bg {
-    background-image:
-      radial-gradient(ellipse 70% 45% at 85% 10%, rgba(212, 175, 90, 0.2), transparent 62%),
-      linear-gradient(180deg, rgba(4, 12, 26, 0.94) 0%, rgba(6, 22, 44, 0.82) 52%, rgba(6, 22, 44, 0.78) 100%),
-      url('/images/hero-harbor.jpg');
-    background-position: center, center, center 62%;
+  .hero-photo-layer {
+    background-position: center 62%;
   }
+  .hero-grade {
+    background:
+      radial-gradient(ellipse 70% 45% at 85% 10%, rgba(212, 175, 90, 0.2), transparent 62%),
+      linear-gradient(180deg, rgba(4, 12, 26, 0.94) 0%, rgba(6, 22, 44, 0.82) 52%, rgba(6, 22, 44, 0.78) 100%);
+  }
+}
+
+/* Fine film grain for a printed, premium finish on dark sections */
+.grain-overlay {
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='2'/%3E%3C/filter%3E%3Crect width='160' height='160' filter='url(%23n)' opacity='0.55'/%3E%3C/svg%3E");
+  opacity: 0.05;
+}
+
+/* Italic champagne-gold accent words in display headlines */
+.hero-accent {
+  font-style: italic;
+  background: linear-gradient(120deg, #f3e2ab 0%, #dcb965 45%, #b88b2f 85%);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
 }
 
 .harbor-grid-overlay {

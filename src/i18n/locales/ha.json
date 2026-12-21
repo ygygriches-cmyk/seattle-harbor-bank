@@ -814,5 +814,9 @@
     "notifSupportBody": "An yi rikodin buƙatar tallafin ku.",
     "notifWelcomeTitle": "Barka da zuwa Seattle Harbor Bank",
     "notifWelcomeBody": "An tabbatar da imel ɗin ku kuma an shirya asusun littafan ku na sirri."
+  },
+  "chat": {
+    "report": "Rahoto matsala",
+    "escalated": "An miƙa wannan nan take ga ƙungiyar tallafinmu. Da fatan ka ajiye lambar manazarce ka lafiya."
   }
 }

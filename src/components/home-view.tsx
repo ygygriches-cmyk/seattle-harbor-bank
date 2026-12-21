@@ -1,5 +1,6 @@
 'use client';
 
+import { useEffect, useState } from 'react';
 import Link from 'next/link';
 import Image from 'next/image';
 import {
@@ -32,14 +33,56 @@ import {
   PublicContactForm,
 } from '@/components/marketing';
 
+/** Splits a headline so its final words can be rendered as a gold italic accent. */
+function accentSplit(text: string): [string, string] {
+  const words = text.trim().split(/\s+/);
+  if (words.length < 3) return [text, ''];
+  const accentCount = words.length >= 5 ? 2 : 1;
+  return [words.slice(0, -accentCount).join(' '), words.slice(-accentCount).join(' ')];
+}
+
+function AccentTitle({ text }: { text: string }) {
+  const [before, accent] = accentSplit(text);
+  return (
+    <>
+      {before}
+      {accent ? (
+        <>
+          {' '}
+          <span className="hero-accent">{accent}</span>
+        </>
+      ) : null}
+    </>
+  );
+}
+
 export default function HomeView() {
   const { dict } = useApp();
   const t = dict.home;
+  const [heroShift, setHeroShift] = useState(0);
+
+  // Subtle parallax: the skyline photo drifts slower than the page scroll.
+  useEffect(() => {
+    if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+    let raf = 0;
+    const onScroll = () => {
+      cancelAnimationFrame(raf);
+      raf = requestAnimationFrame(() => setHeroShift(Math.min(window.scrollY * 0.12, 110)));
+    };
+    window.addEventListener('scroll', onScroll, { passive: true });
+    return () => {
+      window.removeEventListener('scroll', onScroll);
+      cancelAnimationFrame(raf);
+    };
+  }, []);
 
   return (
     <PublicShell>
       {/* HERO */}
-      <section className="hero-premium-bg relative overflow-hidden pb-24 pt-16 sm:pt-24 lg:pb-32">
+      <section className="hero-premium-bg relative isolate overflow-hidden pb-24 pt-16 sm:pt-24 lg:pb-32">
+        <div className="hero-photo-layer" style={{ transform: `translateY(${heroShift}px)` }} aria-hidden="true" />
+        <div className="hero-grade" aria-hidden="true" />
+        <div className="grain-overlay pointer-events-none absolute inset-0 z-[1]" aria-hidden="true" />
         <div className="harbor-grid-overlay pointer-events-none absolute inset-0" aria-hidden="true" />
         <div className="animate-float-slow pointer-events-none absolute -top-24 end-[18%] h-72 w-72 rounded-full bg-gold-400/15 blur-3xl" aria-hidden="true" />
         <div className="pointer-events-none absolute -bottom-32 -start-24 h-80 w-80 rounded-full bg-navy-400/20 blur-3xl" aria-hidden="true" />
@@ -54,14 +97,14 @@ export default function HomeView() {
           <path d="M0 120 C 260 50, 480 180, 760 110 S 1200 60, 1440 125" fill="none" stroke="currentColor" strokeWidth="2" />
         </svg>
 
-        <div className="container-harbor relative grid items-center gap-12 lg:grid-cols-[1.15fr_minmax(0,1fr)] lg:gap-16">
+        <div className="container-harbor relative z-10 grid items-center gap-12 lg:grid-cols-[1.15fr_minmax(0,1fr)] lg:gap-16">
           <Reveal>
             <div className="inline-flex items-center gap-2 rounded-full border border-gold-400/35 bg-gold-400/10 px-4 py-1.5 text-xs font-bold tracking-wide text-gold-200 shadow-lg shadow-black/20 backdrop-blur-md">
               <Sparkles className="h-3.5 w-3.5" aria-hidden="true" />
               <span>{t.hero.eyebrow}</span>
             </div>
-            <h1 className="mt-6 font-display text-[2.9rem] font-bold leading-[1.05] tracking-tight text-white text-balance sm:text-6xl lg:text-[4.4rem]">
-              {t.hero.title}
+            <h1 className="mt-6 font-display text-[clamp(2.8rem,6.5vw,5.3rem)] font-bold leading-[1.02] tracking-tight text-white text-balance">
+              <AccentTitle text={t.hero.title} />
             </h1>
             <p className="mt-6 max-w-2xl text-lg leading-relaxed text-white/85 sm:text-xl">{t.hero.sub}</p>
 
@@ -94,7 +137,7 @@ export default function HomeView() {
             <HeroPreviewVisual />
           </Reveal>
         </div>
-        <div className="relative mt-14 hidden justify-center sm:flex">
+        <div className="relative z-10 mt-14 hidden justify-center sm:flex">
           <a href="#platform" className="inline-flex flex-col items-center gap-1.5 text-white/60 transition-colors hover:text-gold-300">
             <span className="text-[11px] font-bold uppercase tracking-[0.24em]">{t.marquee.label}</span>
             <ChevronDown className="h-5 w-5 animate-bounce" aria-hidden="true" />
@@ -150,13 +193,13 @@ export default function HomeView() {
         <div className="container-harbor">
           <div className="grid gap-12 lg:grid-cols-2">
             <Reveal className="card-premium overflow-hidden rounded-3xl border border-navy-100 bg-[#faf9f6]">
-              <div className="relative h-56 sm:h-64">
+              <div className="group relative h-56 overflow-hidden sm:h-64">
                 <Image
                   src="/images/banking-laptop.jpg"
-                  alt="Person banking online with a laptop and debit card at home"
+                  alt="Professional woman working on a laptop in a bright modern office"
                   fill
                   sizes="(min-width: 1024px) 50vw, 100vw"
-                  className="object-cover"
+                  className="object-cover transition-transform duration-700 ease-out group-hover:scale-105"
                 />
                 <div className="absolute inset-0 bg-gradient-to-t from-navy-950/30 via-transparent to-transparent" aria-hidden="true" />
               </div>
@@ -164,7 +207,7 @@ export default function HomeView() {
               <div className="flex h-12 w-12 items-center justify-center rounded-2xl bg-navy-900 text-gold-300">
                 <LandmarkIcon />
               </div>
-              <h2 className="mt-6 font-display text-2xl font-bold text-navy-950 sm:text-3xl">{t.personal.title}</h2>
+              <h2 className="mt-6 font-display text-2xl font-bold text-navy-950 sm:text-3xl"><AccentTitle text={t.personal.title} /></h2>
               <p className="mt-3 text-sm leading-relaxed text-navy-700">{t.personal.sub}</p>
               <ul className="mt-6 space-y-5">
                 <li className="border-t border-navy-100 pt-4">
@@ -223,16 +266,16 @@ export default function HomeView() {
       <section className="py-16 sm:py-24">
         <div className="container-harbor">
           <Reveal className="max-w-3xl">
-            <h2 className="font-display text-3xl font-bold tracking-tight text-navy-950 sm:text-4xl">{t.business.title}</h2>
+            <h2 className="font-display text-3xl font-bold tracking-tight text-navy-950 sm:text-4xl"><AccentTitle text={t.business.title} /></h2>
             <p className="mt-4 text-base leading-relaxed text-navy-700">{t.business.sub}</p>
           </Reveal>
-          <Reveal className="card-premium relative mt-10 h-64 overflow-hidden rounded-3xl sm:h-80">
+          <Reveal className="card-premium group relative mt-10 h-64 overflow-hidden rounded-3xl sm:h-80">
             <Image
               src="/images/business-laptop.jpg"
               alt="Business owner working on a laptop in a modern office"
               fill
               sizes="100vw"
-              className="object-cover object-[center_28%]"
+              className="object-cover object-[center_28%] transition-transform duration-700 ease-out group-hover:scale-105"
             />
             <div className="absolute inset-0 bg-gradient-to-t from-navy-950/35 via-transparent to-transparent" aria-hidden="true" />
           </Reveal>
@@ -322,13 +365,13 @@ export default function HomeView() {
       <section className="bg-white py-16 sm:py-24">
         <div className="container-harbor grid gap-8 lg:grid-cols-2">
           <div className="card-premium overflow-hidden rounded-3xl bg-navy-50/50">
-            <div className="relative h-52">
+            <div className="group relative h-52 overflow-hidden">
               <Image
                 src="/images/banking-phone.jpg"
                 alt="Person using a smartphone for mobile banking"
                 fill
                 sizes="(min-width: 1024px) 50vw, 100vw"
-                className="object-cover"
+                className="object-cover transition-transform duration-700 ease-out group-hover:scale-105"
               />
               <div className="absolute inset-0 bg-gradient-to-t from-navy-950/25 via-transparent to-transparent" aria-hidden="true" />
             </div>

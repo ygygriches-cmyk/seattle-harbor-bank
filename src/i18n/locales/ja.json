@@ -814,5 +814,9 @@
     "notifSupportBody": "お問い合わせ内容を記録しました。",
     "notifWelcomeTitle": "Seattle Harbor Bank へようこそ",
     "notifWelcomeBody": "メールが確認され、個人口座の準備が整いました。"
+  },
+  "chat": {
+    "report": "問題を報告する",
+    "escalated": "これは直ちにサポートチームへエスカレーションされました。参照番号を大切に保管してください。"
   }
 }

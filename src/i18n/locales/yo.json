@@ -814,5 +814,9 @@
   "meta": {
     "name": "Yorùbá",
     "dir": "ltr"
+  },
+  "chat": {
+    "report": "Jabo iṣoro kan",
+    "escalated": "A ti gbe eyi lọ si ẹgbẹ atilẹyin wa lesekese. Jọwọ pa nọmba itọkasi rẹ mọ daradara."
   }
 }

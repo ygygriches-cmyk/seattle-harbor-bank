@@ -814,5 +814,9 @@
     "notifSupportBody": "Your support request has been recorded.",
     "notifWelcomeTitle": "Welcome to Seattle Harbor Bank",
     "notifWelcomeBody": "Your email is verified and your personal ledger account is ready."
+  },
+  "chat": {
+    "report": "Report a problem",
+    "escalated": "This has been escalated to our support team right away. Please keep your reference number safe."
   }
 }

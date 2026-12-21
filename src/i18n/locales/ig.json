@@ -814,5 +814,9 @@
     "notifSupportBody": "Edekọla arịrịọ nkwado gị.",
     "notifWelcomeTitle": "Nnọọ na Seattle Harbor Bank",
     "notifWelcomeBody": "Ekwenyere email gị yana akaụntụ akwụkwọ ndekọ aha gị adịla njikere."
+  },
+  "chat": {
+    "report": "Kwuo nsogbu",
+    "escalated": "Ebunyele nke a ozugbo nye ndị otu nkwado anyị. Biko debe nọmba ntụaka gị n'ebe nchekwa."
   }
 }

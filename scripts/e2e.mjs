@@ -804,6 +804,30 @@ async function runE2E(browser, launchEnv, managedByUs) {
       }, null, 45_000, 'ticket reply message rendered');
     });
 
+
+    await step('Public live chat: "Report a problem" topic escalates into the support backend with a reference', async () => {
+      await page.goto(`${BASE_URL}/`);
+      await page.getByTestId('live-chat-btn').click();
+      await page.getByTestId('live-chat-panel').waitFor({ timeout: 30_000 });
+      await page.locator('#chat-name').fill('Chat Reporter');
+      await page.locator('#chat-email').fill(`chat-${Date.now()}@example.com`);
+      await page.locator('#chat-topic').selectOption('REPORT');
+      await page.locator('#chat-message').fill('I am reporting suspicious activity on my account and need urgent assistance from the support team.');
+      await page.getByTestId('chat-send').click();
+      await page.getByTestId('live-chat-success').waitFor({ timeout: 30_000 });
+      const ref = (await page.getByTestId('live-chat-reference').innerText()).trim();
+      if (!/^\S{4,}$/.test(ref)) throw new Error(`Chat returned no valid reference: ${ref}`);
+      const db = new Client({ connectionString: E2E_DB_URL });
+      await db.connect();
+      try {
+        const r = await db.query('SELECT category FROM "SupportTicket" WHERE reference = $1', [ref]);
+        if (r.rows.length !== 1) throw new Error(`Escalated chat ticket not persisted (rows=${r.rows.length})`);
+        if (r.rows[0].category !== 'REPORT') throw new Error(`Expected REPORT escalation category, got ${r.rows[0].category}`);
+      } finally {
+        await db.end();
+      }
+    });
+
     await ctx2.close();
     await context1.close();
 

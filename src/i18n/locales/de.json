@@ -814,5 +814,9 @@
     "notifSupportBody": "Ihre Support-Anfrage wurde gespeichert.",
     "notifWelcomeTitle": "Willkommen bei Seattle Harbor Bank",
     "notifWelcomeBody": "Ihre E-Mail ist bestätigt und Ihr Konto bereit."
+  },
+  "chat": {
+    "report": "Problem melden",
+    "escalated": "Dies wurde sofort an unser Support-Team weitergeleitet. Bitte bewahren Sie Ihre Referenznummer sicher auf."
   }
 }

@@ -113,7 +113,7 @@ export function HeroPreviewVisual() {
           </div>
         </div>
       </div>
-      <div className="absolute -bottom-4 start-6 hidden items-center gap-2 rounded-full border border-gold-300/40 bg-navy-950/90 px-4 py-2 text-[11px] font-bold text-gold-200 shadow-soft backdrop-blur sm:inline-flex">
+      <div className="animate-float-slow absolute -bottom-4 start-6 hidden items-center gap-2 rounded-full border border-gold-300/40 bg-navy-950/90 px-4 py-2 text-[11px] font-bold text-gold-200 shadow-soft backdrop-blur sm:inline-flex">
         <Lock className="h-3.5 w-3.5 shrink-0" aria-hidden="true" />
         <span className="max-w-[240px] truncate">{dict.home.intro.p2}</span>
       </div>

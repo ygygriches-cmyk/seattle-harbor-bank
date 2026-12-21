@@ -814,5 +814,9 @@
     "notifSupportBody": "Uw supportaanvraag is geregistreerd.",
     "notifWelcomeTitle": "Welkom bij Seattle Harbor Bank",
     "notifWelcomeBody": "Uw e-mail is geverifieerd en uw persoonlijke rekening is klaar."
+  },
+  "chat": {
+    "report": "Een probleem melden",
+    "escalated": "Dit is direct geëscaleerd naar ons ondersteuningsteam. Bewaar uw referentienummer goed."
   }
 }

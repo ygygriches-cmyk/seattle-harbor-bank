@@ -814,5 +814,9 @@
     "notifSupportBody": "Ombi lako la usaidizi limeandikwa.",
     "notifWelcomeTitle": "Karibu kwenye Seattle Harbor Bank",
     "notifWelcomeBody": "Barua pepe yako imethibitishwa na akaunti yako ya daftari iko tayari."
+  },
+  "chat": {
+    "report": "Ripoti tatizo",
+    "escalated": "Hili limepelekwa mara moja kwa timu yetu ya usaidizi. Tafadhali tunza nambari yako ya kumbukumbu."
   }
 }

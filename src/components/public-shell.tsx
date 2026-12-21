@@ -2,6 +2,7 @@ import type { ReactNode } from 'react';
 import { SiteHeader } from './site-header';
 import { SiteFooter } from './site-footer';
 import { BackToTop } from './back-to-top';
+import { LiveChat } from './live-chat';
 
 export function PublicShell({ children }: { children: ReactNode }) {
   return (
@@ -12,6 +13,7 @@ export function PublicShell({ children }: { children: ReactNode }) {
       </main>
       <SiteFooter />
       <BackToTop />
+      <LiveChat />
     </div>
   );
 }
