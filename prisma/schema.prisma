@@ -1,0 +1,563 @@
+datasource db {
+  provider = "postgresql"
+  url      = env("DATABASE_URL")
+}
+
+generator client {
+  provider   = "prisma-client"
+  engineType = "client"
+  output     = "../src/generated/prisma"
+}
+
+enum UserRole {
+  CUSTOMER
+  SUPPORT
+  ADMIN
+}
+
+enum UserStatus {
+  PENDING_VERIFICATION
+  ACTIVE
+  SUSPENDED
+  LOCKED
+}
+
+enum AccountType {
+  CHECKING
+  SAVINGS
+  BUSINESS
+}
+
+enum AccountStatus {
+  ACTIVE
+  FROZEN
+  CLOSED
+}
+
+enum NormalSide {
+  DEBIT
+  CREDIT
+}
+
+enum TransactionKind {
+  OPENING_BALANCE
+  DEPOSIT
+  WITHDRAWAL
+  INTERNAL_TRANSFER
+  EXTERNAL_TRANSFER
+  BILL_PAYMENT
+  CARD_PURCHASE
+  INTEREST
+  FEE
+  ADJUSTMENT
+  REVERSAL
+}
+
+enum JournalStatus {
+  PENDING
+  COMPLETED
+  FAILED
+  REVERSED
+}
+
+enum EntryDirection {
+  DEBIT
+  CREDIT
+}
+
+enum HoldStatus {
+  ACTIVE
+  CAPTURED
+  RELEASED
+}
+
+enum PaymentStatus {
+  PENDING_PROVIDER
+  PROCESSING
+  SETTLED
+  FAILED
+  CANCELLED
+}
+
+enum PaymentKind {
+  DEPOSIT
+  WITHDRAWAL
+  EXTERNAL_TRANSFER
+  BILL_PAYMENT
+}
+
+enum CardType {
+  DEBIT
+  VIRTUAL
+  PHYSICAL
+}
+
+enum CardStatus {
+  PENDING
+  ACTIVE
+  FROZEN
+  REPLACED
+  CANCELLED
+  EXPIRED
+}
+
+enum BeneficiaryKind {
+  INTERNAL
+  EXTERNAL
+}
+
+enum BeneficiaryStatus {
+  PENDING_VERIFICATION
+  VERIFIED
+  REJECTED
+  ARCHIVED
+}
+
+enum VerificationType {
+  EMAIL_VERIFICATION
+  PASSWORD_RESET
+}
+
+enum TicketStatus {
+  OPEN
+  IN_PROGRESS
+  RESOLVED
+  CLOSED
+}
+
+enum NotificationCategory {
+  SECURITY
+  TRANSACTION
+  ACCOUNT
+  SUPPORT
+  PROMOTIONAL
+}
+
+model User {
+  id                     String      @id @default(cuid())
+  email                  String      @unique
+  fullName               String
+  phone                  String      @default("")
+  country                String      @default("US")
+  phoneCountry           String      @default("US")
+  addressLine1           String?
+  addressLine2           String?
+  city                   String?
+  region                 String?
+  postalCode             String?
+  language               String      @default("en")
+  timezone               String      @default("America/New_York")
+  passwordHash           String
+  passwordChangedAt      DateTime    @default(now())
+  emailVerifiedAt        DateTime?
+  identityVerified       Boolean     @default(false)
+  isSandbox              Boolean     @default(false)
+  status                 UserStatus  @default(PENDING_VERIFICATION)
+  role                   UserRole    @default(CUSTOMER)
+  failedLoginAttempts    Int         @default(0)
+  lockedUntil            DateTime?
+  twoFactorEnabled       Boolean     @default(false)
+  twoFactorSecretEnc     String?
+  avatarAssetId          String?
+  notifyEmail            Boolean     @default(true)
+  notifySecurity         Boolean     @default(true)
+  notifyTransactions     Boolean     @default(true)
+  notifyMarketing        Boolean     @default(false)
+  lastLoginAt            DateTime?
+  createdAt              DateTime    @default(now())
+  updatedAt              DateTime    @updatedAt
+
+  sessions               Session[]
+  verificationTokens     VerificationToken[]
+  mfaTickets             MfaTicket[]
+  recoveryCodes          RecoveryCode[]
+  auditLogs              AuditLog[]
+  accounts               Account[]
+  avatarAssets           AvatarAsset[]
+  beneficiaries          Beneficiary[]
+  cards                  Card[]
+  paymentOrders          PaymentOrder[]
+  savingsGoals           SavingsGoal[]
+  notifications          Notification[]
+  supportTickets         SupportTicket[]
+  supportMessages        SupportMessage[]
+
+  @@index([status, isSandbox])
+  @@index([country])
+}
+
+model Session {
+  id             String    @id @default(cuid())
+  tokenHash      String    @unique
+  userId         String
+  user           User      @relation(fields: [userId], references: [id], onDelete: Cascade)
+  expiresAt      DateTime
+  idleExpiresAt  DateTime
+  lastSeenAt     DateTime  @default(now())
+  stepUpAt       DateTime?
+  ipAddress      String?
+  userAgent      String?
+  revokedAt      DateTime?
+  createdAt      DateTime  @default(now())
+
+  @@index([userId, revokedAt])
+  @@index([expiresAt])
+}
+
+model VerificationToken {
+  id         String           @id @default(cuid())
+  userId     String?
+  user       User?            @relation(fields: [userId], references: [id], onDelete: Cascade)
+  email      String
+  tokenHash  String           @unique
+  type       VerificationType
+  expiresAt  DateTime
+  usedAt     DateTime?
+  createdAt  DateTime         @default(now())
+
+  @@index([email, type])
+  @@index([expiresAt])
+}
+
+model MfaTicket {
+  id         String    @id @default(cuid())
+  userId     String
+  user       User      @relation(fields: [userId], references: [id], onDelete: Cascade)
+  tokenHash  String    @unique
+  attempts   Int       @default(0)
+  expiresAt  DateTime
+  consumedAt DateTime?
+  createdAt  DateTime  @default(now())
+
+  @@index([userId])
+}
+
+model RecoveryCode {
+  id        String    @id @default(cuid())
+  userId    String
+  user      User      @relation(fields: [userId], references: [id], onDelete: Cascade)
+  codeHash  String
+  usedAt    DateTime?
+  createdAt DateTime  @default(now())
+
+  @@index([userId])
+}
+
+model AuditLog {
+  id         String   @id @default(cuid())
+  userId     String?
+  user       User?    @relation(fields: [userId], references: [id], onDelete: SetNull)
+  action     String
+  entityType String
+  entityId   String?
+  metadata   Json?
+  ipAddress  String?
+  userAgent  String?
+  createdAt  DateTime @default(now())
+
+  @@index([userId, createdAt])
+  @@index([action, createdAt])
+}
+
+model RateLimit {
+  key     String   @id
+  count   Int      @default(0)
+  resetAt DateTime
+
+  @@index([resetAt])
+}
+
+model AvatarAsset {
+  id             String   @id @default(cuid())
+  userId         String
+  user           User     @relation(fields: [userId], references: [id], onDelete: Cascade)
+  storageProvider String
+  storageKey     String   @unique
+  contentType    String
+  sizeBytes      Int
+  sha256         String
+  createdAt      DateTime @default(now())
+
+  @@index([userId, createdAt])
+}
+
+model LedgerAccount {
+  id           String       @id @default(cuid())
+  code         String       @unique
+  name         String
+  currency     String       @default("USD")
+  normalSide   NormalSide
+  balanceCents BigInt       @default(0)
+  isSystem     Boolean      @default(false)
+  createdAt    DateTime     @default(now())
+  updatedAt    DateTime     @updatedAt
+
+  account      Account?
+  lines        LedgerLine[]
+}
+
+model Account {
+  id              String        @id @default(cuid())
+  userId          String
+  user            User          @relation(fields: [userId], references: [id], onDelete: Cascade)
+  ledgerAccountId String        @unique
+  ledgerAccount   LedgerAccount @relation(fields: [ledgerAccountId], references: [id], onDelete: Restrict)
+  type            AccountType
+  name            String
+  currency        String        @default("USD")
+  accountNumber   String        @unique
+  status          AccountStatus @default(ACTIVE)
+  isSandbox       Boolean       @default(false)
+  openedAt        DateTime      @default(now())
+  updatedAt       DateTime      @updatedAt
+
+  holds           Hold[]
+  paymentOrders   PaymentOrder[]
+  cards           Card[]
+  savingsGoals    SavingsGoal[]
+
+  @@index([userId, status])
+}
+
+model JournalEntry {
+  id                String        @id @default(cuid())
+  reference         String        @unique
+  kind              TransactionKind
+  status            JournalStatus @default(COMPLETED)
+  description       String
+  currency          String        @default("USD")
+  isSandbox         Boolean       @default(false)
+  provider          String?
+  providerReference String?
+  postedAt          DateTime?
+  createdAt         DateTime      @default(now())
+  metadata          Json?
+
+  lines             LedgerLine[]
+  paymentOrder      PaymentOrder?
+
+  @@index([createdAt, id])
+  @@index([kind, status])
+  @@index([providerReference])
+}
+
+model LedgerLine {
+  id                  String        @id @default(cuid())
+  journalEntryId      String
+  journalEntry        JournalEntry  @relation(fields: [journalEntryId], references: [id], onDelete: Restrict)
+  ledgerAccountId     String
+  ledgerAccount       LedgerAccount @relation(fields: [ledgerAccountId], references: [id], onDelete: Restrict)
+  direction           EntryDirection
+  amountCents         BigInt
+  runningBalanceCents BigInt
+  memo                String?
+  createdAt           DateTime      @default(now())
+
+  @@index([ledgerAccountId, createdAt, id])
+  @@index([journalEntryId])
+}
+
+model Hold {
+  id            String      @id @default(cuid())
+  accountId     String
+  account       Account     @relation(fields: [accountId], references: [id], onDelete: Restrict)
+  paymentOrder  PaymentOrder @relation(fields: [paymentOrderId], references: [id], onDelete: Cascade)
+  paymentOrderId String     @unique
+  amountCents   BigInt
+  status        HoldStatus  @default(ACTIVE)
+  createdAt     DateTime    @default(now())
+  settledAt     DateTime?
+
+  @@index([accountId, status])
+}
+
+model PaymentOrder {
+  id                String        @id @default(cuid())
+  userId            String
+  user              User          @relation(fields: [userId], references: [id], onDelete: Cascade)
+  accountId         String
+  account           Account       @relation(fields: [accountId], references: [id], onDelete: Restrict)
+  beneficiaryId     String?
+  beneficiary       Beneficiary?  @relation(fields: [beneficiaryId], references: [id], onDelete: SetNull)
+  kind              PaymentKind
+  status            PaymentStatus @default(PENDING_PROVIDER)
+  amountCents       BigInt
+  currency          String        @default("USD")
+  memo              String?
+  billerReference   String?
+  idempotencyKey    String
+  provider          String?
+  providerReference String?       @unique
+  journalEntryId    String?       @unique
+  journalEntry      JournalEntry? @relation(fields: [journalEntryId], references: [id], onDelete: Restrict)
+  failureCode       String?
+  isSandbox         Boolean       @default(false)
+  submittedAt       DateTime?
+  settledAt         DateTime?
+  createdAt         DateTime      @default(now())
+  updatedAt         DateTime      @updatedAt
+
+  hold              Hold?
+
+  @@unique([userId, idempotencyKey])
+  @@index([userId, createdAt])
+  @@index([status])
+}
+
+model Beneficiary {
+  id                      String             @id @default(cuid())
+  userId                  String
+  user                    User               @relation(fields: [userId], references: [id], onDelete: Cascade)
+  kind                    BeneficiaryKind
+  category                String             @default("RECIPIENT")
+  name                    String
+  bankName                String?
+  routingNumber           String?
+  accountNumberEncrypted  String?
+  accountLast4            String?
+  targetAccountId         String?
+  country                 String             @default("US")
+  currency                String             @default("USD")
+  status                  BeneficiaryStatus  @default(PENDING_VERIFICATION)
+  provider                String?
+  providerBeneficiaryId   String?
+  isSandbox               Boolean            @default(false)
+  verifiedAt              DateTime?
+  createdAt               DateTime           @default(now())
+  updatedAt               DateTime           @updatedAt
+
+  paymentOrders           PaymentOrder[]
+
+  @@index([userId, status])
+}
+
+model Card {
+  id                   String     @id @default(cuid())
+  userId               String
+  user                 User       @relation(fields: [userId], references: [id], onDelete: Cascade)
+  accountId            String
+  account              Account    @relation(fields: [accountId], references: [id], onDelete: Restrict)
+  type                 CardType
+  cardholderName       String
+  brand                String     @default("Harbor")
+  last4                String?
+  expiryMonth          Int?
+  expiryYear           Int?
+  status               CardStatus @default(PENDING)
+  provider             String?
+  providerCardId       String?    @unique
+  sandboxDetailsEnc    String?
+  dailyLimitCents      BigInt     @default(200000)
+  monthlyLimitCents    BigInt     @default(1000000)
+  atmLimitCents        BigInt     @default(50000)
+  onlineEnabled        Boolean    @default(true)
+  internationalEnabled Boolean    @default(false)
+  contactlessEnabled   Boolean    @default(true)
+  nickname             String?
+  isSandbox            Boolean    @default(false)
+  replacedCardId       String?
+  issuedAt             DateTime?
+  frozenAt             DateTime?
+  createdAt            DateTime   @default(now())
+  updatedAt            DateTime   @updatedAt
+
+  @@index([userId, type, status])
+}
+
+model SavingsGoal {
+  id          String   @id @default(cuid())
+  userId      String
+  user        User     @relation(fields: [userId], references: [id], onDelete: Cascade)
+  accountId   String
+  account     Account  @relation(fields: [accountId], references: [id], onDelete: Cascade)
+  name        String
+  targetCents BigInt
+  targetDate  DateTime?
+  createdAt   DateTime @default(now())
+  updatedAt   DateTime @updatedAt
+
+  @@index([userId])
+}
+
+model Notification {
+  id        String               @id @default(cuid())
+  userId    String
+  user      User                 @relation(fields: [userId], references: [id], onDelete: Cascade)
+  category  NotificationCategory
+  title     String
+  body      String
+  titleKey  String?
+  bodyKey   String?
+  href      String?
+  readAt    DateTime?
+  createdAt DateTime             @default(now())
+
+  @@index([userId, createdAt])
+  @@index([userId, readAt])
+}
+
+model SupportTicket {
+  id          String          @id @default(cuid())
+  reference   String          @unique
+  userId      String?
+  user        User?           @relation(fields: [userId], references: [id], onDelete: SetNull)
+  email       String
+  name        String
+  category    String
+  subject     String
+  status      TicketStatus    @default(OPEN)
+  createdAt   DateTime        @default(now())
+  updatedAt   DateTime        @updatedAt
+
+  messages    SupportMessage[]
+
+  @@index([userId, updatedAt])
+  @@index([status, createdAt])
+}
+
+model SupportMessage {
+  id        String       @id @default(cuid())
+  ticketId  String
+  ticket    SupportTicket @relation(fields: [ticketId], references: [id], onDelete: Cascade)
+  userId    String?
+  user      User?        @relation(fields: [userId], references: [id], onDelete: SetNull)
+  isStaff   Boolean      @default(false)
+  body      String
+  createdAt DateTime     @default(now())
+
+  @@index([ticketId, createdAt])
+}
+
+model ContactMessage {
+  id        String   @id @default(cuid())
+  reference String   @unique
+  name      String
+  email      String
+  subject   String
+  message   String
+  country   String?
+  status    String   @default("NEW")
+  createdAt DateTime @default(now())
+}
+
+model Recognition {
+  id              String    @id @default(cuid())
+  title           String
+  issuer          String
+  awardedYear     Int
+  verificationUrl String
+  verifiedAt      DateTime?
+  createdAt       DateTime  @default(now())
+}
+
+model Testimonial {
+  id             String    @id @default(cuid())
+  authorName     String
+  locationLabel  String?
+  quote          String
+  rating         Int       @default(5)
+  verifiedAt     DateTime?
+  consentGivenAt DateTime?
+  published      Boolean   @default(false)
+  createdAt      DateTime  @default(now())
+}

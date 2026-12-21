@@ -1,0 +1,150 @@
+import en from './locales/en.json';
+import fr from './locales/fr.json';
+import es from './locales/es.json';
+import pt from './locales/pt.json';
+import de from './locales/de.json';
+import it from './locales/it.json';
+import nl from './locales/nl.json';
+import ar from './locales/ar.json';
+import zh from './locales/zh.json';
+import ja from './locales/ja.json';
+import yo from './locales/yo.json';
+import ig from './locales/ig.json';
+import ha from './locales/ha.json';
+import sw from './locales/sw.json';
+
+export type LocaleCode =
+  | 'en'
+  | 'fr'
+  | 'es'
+  | 'pt'
+  | 'de'
+  | 'it'
+  | 'nl'
+  | 'ar'
+  | 'zh'
+  | 'ja'
+  | 'yo'
+  | 'ig'
+  | 'ha'
+  | 'sw';
+
+export type TextDirection = 'ltr' | 'rtl';
+
+export type Dictionary = typeof en;
+
+export interface LocaleMeta {
+  code: LocaleCode;
+  name: string;
+  nativeName: string;
+  bcp47: string;
+  dir: TextDirection;
+}
+
+export const LOCALES: LocaleMeta[] = [
+  { code: 'en', name: 'English', nativeName: en.meta.name, bcp47: 'en-US', dir: 'ltr' },
+  { code: 'fr', name: 'French', nativeName: fr.meta.name, bcp47: 'fr-FR', dir: 'ltr' },
+  { code: 'es', name: 'Spanish', nativeName: es.meta.name, bcp47: 'es-ES', dir: 'ltr' },
+  { code: 'pt', name: 'Portuguese', nativeName: pt.meta.name, bcp47: 'pt-PT', dir: 'ltr' },
+  { code: 'de', name: 'German', nativeName: de.meta.name, bcp47: 'de-DE', dir: 'ltr' },
+  { code: 'it', name: 'Italian', nativeName: it.meta.name, bcp47: 'it-IT', dir: 'ltr' },
+  { code: 'nl', name: 'Dutch', nativeName: nl.meta.name, bcp47: 'nl-NL', dir: 'ltr' },
+  { code: 'ar', name: 'Arabic', nativeName: ar.meta.name, bcp47: 'ar-SA', dir: 'rtl' },
+  { code: 'zh', name: 'Chinese', nativeName: zh.meta.name, bcp47: 'zh-CN', dir: 'ltr' },
+  { code: 'ja', name: 'Japanese', nativeName: ja.meta.name, bcp47: 'ja-JP', dir: 'ltr' },
+  { code: 'yo', name: 'Yoruba', nativeName: yo.meta.name, bcp47: 'yo-NG', dir: 'ltr' },
+  { code: 'ig', name: 'Igbo', nativeName: ig.meta.name, bcp47: 'ig-NG', dir: 'ltr' },
+  { code: 'ha', name: 'Hausa', nativeName: ha.meta.name, bcp47: 'ha-NG', dir: 'ltr' },
+  { code: 'sw', name: 'Swahili', nativeName: sw.meta.name, bcp47: 'sw-KE', dir: 'ltr' },
+];
+
+const LOCALE_SET = new Set<string>(LOCALES.map((l) => l.code));
+
+export function isLocale(value: unknown): value is LocaleCode {
+  return typeof value === 'string' && LOCALE_SET.has(value);
+}
+
+export function dirFor(locale: string): TextDirection {
+  return locale === 'ar' ? 'rtl' : 'ltr';
+}
+
+export function bcp47For(locale: string): string {
+  return LOCALES.find((l) => l.code === locale)?.bcp47 || 'en-US';
+}
+
+type JsonObject = { [key: string]: unknown };
+
+function mergeWithEnglish(base: JsonObject, override: JsonObject | undefined): JsonObject {
+  const out: JsonObject = { ...base };
+  if (!override) return out;
+  for (const [key, value] of Object.entries(override)) {
+    if (value === undefined || value === null || (typeof value === 'string' && value.trim() === '')) continue;
+    if (typeof base[key] === 'object' && base[key] !== null && typeof value === 'object') {
+      out[key] = mergeWithEnglish(base[key] as JsonObject, value as JsonObject);
+    } else {
+      out[key] = value;
+    }
+  }
+  return out;
+}
+
+const RAW: Record<LocaleCode, typeof en> = {
+  en: en as Dictionary,
+  fr: fr as Dictionary,
+  es: es as Dictionary,
+  pt: pt as Dictionary,
+  de: de as Dictionary,
+  it: it as Dictionary,
+  nl: nl as Dictionary,
+  ar: ar as Dictionary,
+  zh: zh as Dictionary,
+  ja: ja as Dictionary,
+  yo: yo as Dictionary,
+  ig: ig as Dictionary,
+  ha: ha as Dictionary,
+  sw: sw as Dictionary,
+};
+
+const MERGED = new Map<LocaleCode, Dictionary>();
+
+export function getDictionary(locale: string | null | undefined): Dictionary {
+  const code: LocaleCode = isLocale(locale) ? locale : 'en';
+  const cached = MERGED.get(code);
+  if (cached) return cached;
+  const merged =
+    code === 'en'
+      ? en
+      : (mergeWithEnglish(en as unknown as JsonObject, RAW[code] as unknown as JsonObject) as unknown as Dictionary);
+  MERGED.set(code, merged);
+  return merged;
+}
+
+/** Look up a dot-path like "errors.ACCOUNT_NOT_FOUND" with English fallback. */
+export function t(dict: Dictionary, path: string): string {
+  const resolve = (obj: unknown): string | undefined => {
+    let cur: unknown = obj;
+    for (const part of path.split('.')) {
+      if (!cur || typeof cur !== 'object' || !(part in (cur as Record<string, unknown>))) return undefined;
+      cur = (cur as Record<string, unknown>)[part];
+    }
+    return typeof cur === 'string' && cur.length ? cur : undefined;
+  };
+  return resolve(dict) ?? resolve(en) ?? path;
+}
+
+export function errorText(dict: Dictionary, code: string | undefined | null): string {
+  if (!code) return dict.common.errorGeneric;
+  const map = dict.errors as Record<string, string>;
+  const enMap = en.errors as Record<string, string>;
+  return map[code] || enMap[code] || dict.common.errorGeneric;
+}
+
+export function fieldErrorText(dict: Dictionary, code: string | undefined | null): string {
+  if (!code) return '';
+  const map = dict.validation as Record<string, string>;
+  const enMap = en.validation as Record<string, string>;
+  const shortKey = code.startsWith('validation') && code.length > 10
+    ? code.slice(10).charAt(0).toLowerCase() + code.slice(11)
+    : code;
+  return map[shortKey] || enMap[shortKey] || errorText(dict, code);
+}

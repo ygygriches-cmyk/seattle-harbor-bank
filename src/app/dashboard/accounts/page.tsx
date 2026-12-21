@@ -1,0 +1,199 @@
+'use client';
+
+import { useCallback, useEffect, useState, type FormEvent } from 'react';
+import { PlusCircle, CheckCircle2, Lock, Unlock, Landmark } from 'lucide-react';
+import { useApp } from '@/components/app-provider';
+import { apiFetch, errorMessage } from '@/lib/client-api';
+import { LoadingBlock, accountTypeLabel, StatusPill, type AccountSummary } from '@/components/dashboard/shared';
+
+export default function DashboardAccountsPage() {
+  const { dict, money } = useApp();
+  const [accounts, setAccounts] = useState<AccountSummary[] | null>(null);
+  const [name, setName] = useState('');
+  const [type, setType] = useState<'CHECKING' | 'SAVINGS' | 'BUSINESS'>('CHECKING');
+  const [busy, setBusy] = useState(false);
+  const [actionBusy, setActionBusy] = useState<string | null>(null);
+  const [error, setError] = useState('');
+  const [okMsg, setOkMsg] = useState('');
+
+  const load = useCallback(async () => {
+    try {
+      const res = await apiFetch<{ accounts: AccountSummary[] }>('/api/accounts');
+      setAccounts(res.accounts);
+    } catch (err) {
+      setError(errorMessage(dict, err));
+    }
+  }, [dict]);
+
+  useEffect(() => {
+    void load();
+  }, [load]);
+
+  async function openAccount(e: FormEvent) {
+    e.preventDefault();
+    if (busy) return;
+    setBusy(true);
+    setError('');
+    setOkMsg('');
+    try {
+      const cleanName = name.trim().replace(/[\u0000-\u001F\u007F]/g, '');
+      if (cleanName.length < 2) {
+        setError(dict.errors.INVALID_ACCOUNT_NAME);
+        setBusy(false);
+        return;
+      }
+      const res = await apiFetch<{ ok: boolean; accounts: AccountSummary[] }>('/api/accounts', {
+        method: 'POST',
+        body: { type, name: cleanName },
+      });
+      setAccounts(res.accounts);
+      setName('');
+      setOkMsg(dict.dash.accounts.opened);
+      window.dispatchEvent(new Event('shb:shell-refresh'));
+    } catch (err) {
+      setError(errorMessage(dict, err));
+    } finally {
+      setBusy(false);
+    }
+  }
+
+  async function toggleFreeze(acct: AccountSummary) {
+    setActionBusy(acct.id);
+    setError('');
+    setOkMsg('');
+    try {
+      const action = acct.status === 'FROZEN' ? 'unfreeze' : 'freeze';
+      const res = await apiFetch<{ ok: boolean; accounts: AccountSummary[] }>(`/api/accounts/${acct.id}`, {
+        method: 'PATCH',
+        body: { action },
+      });
+      setAccounts(res.accounts);
+      window.dispatchEvent(new Event('shb:shell-refresh'));
+    } catch (err) {
+      setError(errorMessage(dict, err));
+    } finally {
+      setActionBusy(null);
+    }
+  }
+
+  return (
+    <div className="space-y-6" data-testid="accounts-page">
+      <div>
+        <h1 className="font-display text-3xl font-bold text-navy-950">{dict.dash.accounts.title}</h1>
+        <p className="mt-1 text-sm text-navy-600">{dict.dash.accounts.sub}</p>
+      </div>
+
+      {error && <div role="alert" className="rounded-xl border border-red-200 bg-red-50 px-4 py-3 text-sm font-semibold text-red-700">{error}</div>}
+      {okMsg && (
+        <div role="status" className="flex items-center gap-2 rounded-xl border border-emerald-200 bg-emerald-50 px-4 py-3 text-sm font-semibold text-emerald-800" data-testid="account-opened-msg">
+          <CheckCircle2 className="h-4 w-4" aria-hidden="true" />
+          <span>{okMsg}</span>
+        </div>
+      )}
+
+      <div className="grid gap-6 lg:grid-cols-[1fr_340px]">
+        <div className="space-y-4">
+          {!accounts ? (
+            <LoadingBlock label={dict.common.loading} />
+          ) : accounts.length === 0 ? (
+            <div className="panel p-10 text-center text-sm text-navy-600">{dict.dash.accounts.empty}</div>
+          ) : (
+            <div className="grid gap-5 sm:grid-cols-2">
+              {accounts.map((a) => (
+                <div key={a.id} className="panel flex flex-col justify-between p-6" data-testid={`account-card-${a.id}`}>
+                  <div>
+                    <div className="flex items-start justify-between gap-2">
+                      <div className="flex h-11 w-11 items-center justify-center rounded-2xl bg-navy-900 text-gold-300">
+                        <Landmark className="h-5 w-5" aria-hidden="true" />
+                      </div>
+                      <div className="flex flex-wrap justify-end gap-1.5">
+                        <StatusPill status={a.status} dict={dict} />
+                        {a.isSandbox && <span className="badge bg-gold-100 text-gold-800">SANDBOX</span>}
+                      </div>
+                    </div>
+                    <h2 className="mt-4 font-display text-xl font-bold text-navy-950">{a.name}</h2>
+                    <p className="mt-1 text-xs font-semibold text-navy-500">
+                      {accountTypeLabel(dict, a.type)} · <span className="font-mono" dir="ltr">•••• {String(a.accountNumber).slice(-4)}</span>
+                    </p>
+                    <div className="mt-5 space-y-2.5 rounded-2xl bg-navy-50/50 p-4 text-xs">
+                      <div className="flex items-center justify-between">
+                        <span className="text-navy-600">{dict.dash.c.current}</span>
+                        <strong className="tabular-nums text-navy-950">{money(a.currentBalanceCents, a.currency)}</strong>
+                      </div>
+                      <div className="flex items-center justify-between">
+                        <span className="text-navy-600">{dict.dash.c.available}</span>
+                        <strong className="tabular-nums text-navy-950">{money(a.availableBalanceCents, a.currency)}</strong>
+                      </div>
+                      <div className="flex items-center justify-between">
+                        <span className="text-navy-600">{dict.dash.c.holds}</span>
+                        <strong className="tabular-nums text-navy-950">{money(a.activeHoldsCents, a.currency)}</strong>
+                      </div>
+                    </div>
+                  </div>
+
+                  <div className="mt-5 flex flex-wrap items-center justify-between gap-3 border-t border-navy-100 pt-4">
+                    {a.reconciled !== undefined && (
+                      <span className="inline-flex items-center gap-1.5 text-[11px] font-semibold text-emerald-700">
+                        <CheckCircle2 className="h-3.5 w-3.5" aria-hidden="true" />
+                        {dict.dash.accounts.reconciled}
+                      </span>
+                    )}
+                    {a.status !== 'CLOSED' && (
+                      <button
+                        type="button"
+                        disabled={actionBusy === a.id}
+                        onClick={() => toggleFreeze(a)}
+                        className="btn-outline !px-3 !py-2 text-xs"
+                      >
+                        {a.status === 'FROZEN' ? <Unlock className="h-3.5 w-3.5" /> : <Lock className="h-3.5 w-3.5" />}
+                        {a.status === 'FROZEN' ? dict.dash.accounts.unfreeze : dict.dash.accounts.freeze}
+                      </button>
+                    )}
+                  </div>
+                </div>
+              ))}
+            </div>
+          )}
+        </div>
+
+        <aside className="h-fit panel p-6">
+          <h2 className="font-display text-lg font-bold text-navy-950">{dict.dash.accounts.openTitle}</h2>
+          <p className="mt-2 rounded-xl bg-gold-50 px-3 py-2.5 text-xs font-semibold leading-relaxed text-gold-800">{dict.dash.accounts.zeroNote}</p>
+          <form onSubmit={openAccount} className="mt-5 space-y-4" data-testid="open-account-form">
+            <div>
+              <label htmlFor="acct-name" className="field-label">{dict.dash.accounts.nameLabel}</label>
+              <input
+                id="acct-name"
+                name="name"
+                value={name}
+                onChange={(e) => setName(e.target.value)}
+                minLength={2}
+                maxLength={60}
+                required
+                className="field-input"
+              />
+            </div>
+            <div>
+              <label htmlFor="acct-type" className="field-label">{dict.dash.accounts.typeLabel}</label>
+              <select
+                id="acct-type"
+                name="type"
+                value={type}
+                onChange={(e) => setType(e.target.value as 'CHECKING' | 'SAVINGS' | 'BUSINESS')}
+                className="field-input"
+              >
+                <option value="CHECKING">{dict.dash.c.typeChecking}</option>
+                <option value="SAVINGS">{dict.dash.c.typeSavings}</option>
+                <option value="BUSINESS">{dict.dash.c.typeBusiness}</option>
+              </select>
+            </div>
+            <button type="submit" disabled={busy} className="btn-primary w-full">
+              <PlusCircle className="h-4 w-4" aria-hidden="true" />
+              {busy ? dict.common.loading : dict.dash.accounts.openBtn}
+            </button>
+          </form>
+        </aside>
+      </div>
+    </div>
+  );
+}
