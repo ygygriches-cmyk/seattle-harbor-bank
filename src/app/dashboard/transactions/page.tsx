@@ -247,7 +247,9 @@ export default function TransactionsPage() {
         </div>
       )}
 
-      <p className="text-[11px] leading-relaxed text-navy-500">{dict.dash.tx.note}</p>
+      {accounts.some((a) => a.isSandbox) && (
+        <p className="text-[11px] leading-relaxed text-navy-500">{dict.dash.tx.note}</p>
+      )}
 
       {selected && (
         <div className="fixed inset-0 z-50 flex items-center justify-center bg-navy-950/50 p-4" onClick={() => setSelected(null)}>

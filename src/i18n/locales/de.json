@@ -148,7 +148,7 @@
       "p2": "Sperren, entsperren und Limits anpassen",
       "p3": "Ersatzkartenanträge direkt über Emittenten-Adapter",
       "warnTitle": "Kartenausgabe: standardmäßig nicht angebunden",
-      "warnBody": "Karten werden nur als ausgestellt angezeigt, wenn ein echter Emittent (oder der isolierte Sandbox-Simulator) eine aktive Karte liefert.",
+      "warnBody": "Karten werden nur als ausgestellt angezeigt, wenn ein echter Emittent eine aktive Karte liefert.",
       "cta": "Kartenverwaltung öffnen"
     },
     "online": {
@@ -203,8 +203,8 @@
       "tag": "Transparenzversprechen",
       "t1": "Keine erfundenen Stimmen",
       "b1": "Testimonials werden nur mit verifizierter Kundeneinwilligung veröffentlicht.",
-      "t2": "Keine falschen $800,000",
-      "b2": "Dieser Betrag existiert ausschließlich in klar gekennzeichneten Sandbox-Konten.",
+      "t2": "Keine erfundenen Kontostände",
+      "b2": "Kontostände stammen nur aus bestätigten Buchungen — Konten beginnen nie mit angenommenem Geld.",
       "t3": "Keine erfundenen Preise oder Partner",
       "b3": "Auszeichnungen zählen nur unabhängig geprüfte Einträge (derzeit keine).",
       "emptyLabel": "Verifizierte Kundenstimmen",
@@ -212,7 +212,7 @@
     },
     "faq": {
       "title": "Häufige Fragen",
-      "sub": "Klare Antworten zu Konten, Geldverkehr, Karten und Sandbox.",
+      "sub": "Klare Antworten zu Konten, Geldverkehr, Karten.",
       "q1": "Ist Seattle Harbor Bank eine lizenzierte Bank?",
       "a1": "Nein. Dies ist eine Banking-Softwareplattform, die über Adapter mit lizenzierten Banken verbunden werden kann, aber selbst keine Bank ist und keinen FDIC-Schutz hat.",
       "q2": "Warum beginnt ein neues Konto mit $0.00?",
@@ -220,7 +220,7 @@
       "q3": "Was ist der Sandbox Explorer?",
       "a3": "In aktivierter lokaler Entwicklung erzeugt er ein isoliertes simuliertes Konto mit genau $800,000.00 Testgeld und 21 klar gekennzeichneten Testbuchungen.",
       "q4": "Sind die Karten echte ausgegebene Karten?",
-      "a4": "Karten gelten erst als ausgegeben, wenn ein echter Kartenaussteller angebunden ist. Die Sandbox erzeugt nur unbrauchbare Testkarten.",
+      "a4": "Karten gelten erst als ausgegeben, wenn ein echter Kartenaussteller angebunden ist.",
       "q5": "Wie funktionieren Überweisungen und Zahlungen?",
       "a5": "Interne Überweisungen zwischen Ihren Konten buchen sofort. Externe Zahlungen warten beim Zahlungsdienstleister auf Webhook-Bestätigung.",
       "q6": "Verändert ein Länderwechsel mein Geld?",
@@ -250,7 +250,7 @@
     "legal": "Rechtliche Hinweise",
     "rights": "Alle Rechte vorbehalten.",
     "openDashboard": "Dashboard öffnen",
-    "disclosure": "Diese Anwendung ist Banking-Software, keine lizenzierte oder FDIC-versicherte Bank. Echtgeldzahlungen und Kartenausgabe erfordern autorisierte Dienstleister. Sandbox-Salden und -Karten sind nur Simulationen."
+    "disclosure": "Diese Anwendung ist Banking-Software, keine lizenzierte oder FDIC-versicherte Bank. Echtgeldzahlungen und Kartenausgabe erfordern autorisierte Dienstleister."
   },
   "pages": {
     "personal": {
@@ -299,7 +299,7 @@
       "f3t": "Finanzielle Integrität",
       "f3": "PostgreSQL-Trigger erzwingen ausgeglichene Buchungen und unveränderliche Einträge.",
       "cta": "Sicher anmelden",
-      "disclosure": "Teilen Sie niemals Passwörter oder Einmalcodes. Sandbox-Daten haben keinen Geldwert."
+      "disclosure": "Teilen Sie niemals Passwörter oder Einmalcodes."
     },
     "support": {
       "title": "Kundensupport",
@@ -573,7 +573,7 @@
       "kExt": "Externes Bankkonto",
       "name": "Name des Empfängers",
       "bank": "Name der Bank",
-      "routing": "ABA-Routing (oder SIM-Code in Sandbox)",
+      "routing": "ABA-Routing",
       "acctNum": "Kontonummer",
       "target": "Ihr Zielkonto",
       "addBtn": "Empfänger speichern",
@@ -678,7 +678,7 @@
     "country": "Bitte wählen Sie ein gültiges Land.",
     "address": "Bitte geben Sie Ihre vollständige Wohnadresse an.",
     "amount": "Bitte einen positiven Betrag (max. 2 Nachkommastellen) eingeben.",
-    "routing": "Bitte gültige ABA-Routingnummer (oder SIM-Code in Sandbox) eingeben.",
+    "routing": "Bitte gültige ABA-Routingnummer eingeben.",
     "code": "Bitte einen gültigen Code eingeben.",
     "text": "Bitte prüfen Sie dieses Textfeld."
   },

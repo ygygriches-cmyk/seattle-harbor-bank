@@ -21,7 +21,6 @@ import {
   Send,
   Building2,
   Landmark,
-  Compass,
 } from 'lucide-react';
 import { useApp } from './app-provider';
 import { SandboxExploreButton } from './sandbox-button';
@@ -190,7 +189,6 @@ export function MetricsAndTargetsSection() {
   }, []);
 
   const labels = [dict.home.stats.activeUsers, dict.home.stats.runningDays, dict.home.stats.awards, dict.home.stats.globalPresence];
-  const targetValues = ['51,300', '2,950', '375', '200'];
   const liveValues = live ? [num(live.activeUsers), num(live.runningDays), num(live.awards), num(live.globalPresence)] : null;
 
   return (
@@ -217,27 +215,6 @@ export function MetricsAndTargetsSection() {
           </div>
         </div>
 
-        <div className="mt-10 rounded-3xl border border-dashed border-gold-400 bg-gold-50/50 p-6 sm:p-8">
-          <div className="flex flex-wrap items-center justify-between gap-3">
-            <div className="flex items-center gap-2 text-xs font-extrabold uppercase tracking-widest text-gold-700">
-              <Compass className="h-4 w-4" aria-hidden="true" />
-              {dict.home.stats.targetLabel}
-            </div>
-            <span className="badge bg-gold-100 text-gold-800">{dict.home.stats.targetLabel}</span>
-          </div>
-          <div className="mt-5 grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
-            {labels.map((label, i) => (
-              <div key={`target-${label}`} className="rounded-2xl border border-gold-200 bg-white/85 p-5">
-                <p className="font-display text-3xl font-bold tabular-nums text-navy-800">{targetValues[i]}</p>
-                <p className="mt-2 text-sm font-semibold text-navy-700">{label}</p>
-                <p className="mt-1 text-[11px] font-semibold uppercase tracking-wider text-gold-700">{dict.home.stats.targetLabel}</p>
-              </div>
-            ))}
-          </div>
-          <p className="mt-5 text-xs font-semibold leading-relaxed text-gold-800" data-testid="stats-target-note">
-            {dict.home.stats.note}
-          </p>
-        </div>
       </div>
     </section>
   );
@@ -287,15 +264,7 @@ export function TrustSection() {
         </div>
 
         <div className="mt-8">
-          {items.length === 0 ? (
-            <div className="flex flex-col items-center rounded-3xl border border-navy-100 bg-navy-50/40 px-6 py-10 text-center">
-              <div className="flex h-12 w-12 items-center justify-center rounded-full bg-white text-gold-600 shadow-card">
-                <Quote className="h-5 w-5" aria-hidden="true" />
-              </div>
-              <h3 className="mt-4 font-display text-xl font-bold text-navy-950">{dict.home.trust.emptyLabel}</h3>
-              <p className="mt-2 max-w-lg text-sm text-navy-600">{dict.home.trust.emptyBody}</p>
-            </div>
-          ) : (
+          {items.length > 0 && (
             <div className="grid gap-6 md:grid-cols-3">
               {items.map((t) => (
                 <figure key={t.id} className="panel card-premium p-6">

@@ -335,11 +335,13 @@ async function runE2E(browser, launchEnv, managedByUs) {
       await page.emulateMedia({ reducedMotion: 'no-preference' });
     });
 
-    await step('Design targets 51,300/2,950/375/200 explicitly labeled targets only; no fabricated testimonials', async () => {
-      const note = await page.locator('[data-testid="stats-target-note"]').innerText();
-      if (!note.includes('51,300 / 2,950 / 375 / 200 are design targets only')) throw new Error(`Unexpected target note: ${note}`);
+    await step('Stats show live metrics only (no design-target block) and no fabricated-testimonial empty state', async () => {
+      const targetNote = await page.locator('[data-testid="stats-target-note"]').count();
+      if (targetNote !== 0) throw new Error('Design-target block still rendered');
+      const statsText = await page.locator('[data-testid="stats-section"]').innerText();
+      if (statsText.includes('51,300')) throw new Error('Fake target figure still visible in stats section');
       const trustText = await page.getByText('No verified customer testimonials have been published yet.').count();
-      if (trustText < 1) throw new Error('Verified testimonials empty-state honesty label missing');
+      if (trustText !== 0) throw new Error('Testimonial empty-state box still rendered');
     });
 
     await step('Country selector lists exactly 249 countries and language selector lists 14 languages', async () => {

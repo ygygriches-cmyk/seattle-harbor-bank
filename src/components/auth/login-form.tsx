@@ -1,6 +1,6 @@
 'use client';
 
-import { useState, type FormEvent } from 'react';
+import { useEffect, useState, type FormEvent } from 'react';
 import Link from 'next/link';
 import { useSearchParams } from 'next/navigation';
 import { Loader2, Lock, ShieldCheck } from 'lucide-react';
@@ -27,6 +27,18 @@ export default function LoginForm() {
   const [error, setError] = useState('');
   const [fields, setFields] = useState<Record<string, string>>({});
   const [devPath, setDevPath] = useState<string | null>(null);
+  const [sandboxAvailable, setSandboxAvailable] = useState(false);
+  useEffect(() => {
+    let active = true;
+    apiFetch<{ sandboxAvailable?: boolean }>('/api/public/capabilities')
+      .then((res) => {
+        if (active && res.sandboxAvailable) setSandboxAvailable(true);
+      })
+      .catch(() => {});
+    return () => {
+      active = false;
+    };
+  }, []);
   const [resendEmail, setResendEmail] = useState('');
   const [showResend, setShowResend] = useState(false);
   const [resendOk, setResendOk] = useState(false);
@@ -230,12 +242,14 @@ export default function LoginForm() {
         )}
       </div>
 
-      <div className="mt-6 rounded-2xl border border-gold-200 bg-gold-50/60 p-6">
-        <h2 className="font-display text-xl font-bold text-navy-950">{dict.auth.sandboxTitle}</h2>
-        <p className="mt-2 text-xs leading-relaxed text-navy-700">{dict.auth.sandboxBody}</p>
-        <p className="mt-2 text-[11px] font-semibold text-gold-800">{dict.common.sandboxBadge}</p>
-        <SandboxExploreButton variant="gold" className="mt-4" />
-      </div>
+      {sandboxAvailable && (
+        <div className="mt-6 rounded-2xl border border-gold-200 bg-gold-50/60 p-6">
+          <h2 className="font-display text-xl font-bold text-navy-950">{dict.auth.sandboxTitle}</h2>
+          <p className="mt-2 text-xs leading-relaxed text-navy-700">{dict.auth.sandboxBody}</p>
+          <p className="mt-2 text-[11px] font-semibold text-gold-800">{dict.common.sandboxBadge}</p>
+          <SandboxExploreButton variant="gold" className="mt-4" />
+        </div>
+      )}
     </AuthShell>
   );
 }

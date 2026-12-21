@@ -148,7 +148,7 @@
       "p2": "Blokkeren, deblokkeren en limieten aanpassen",
       "p3": "Vervangingen lopen via de adapters van de uitgever",
       "warnTitle": "Kaartuitgifte: standaard niet gekoppeld",
-      "warnBody": "Kaarten worden nooit als uitgegeven getoond zonder actieve kaart van een echte uitgever (of de geïsoleerde sandboxsimulator).",
+      "warnBody": "Kaarten worden nooit als uitgegeven getoond zonder actieve kaart van een echte uitgever.",
       "cta": "Kaartbeheer bekijken"
     },
     "online": {
@@ -203,8 +203,8 @@
       "tag": "Transparantiebelofte",
       "t1": "Geen verzonnen testimonials",
       "b1": "Testimonials verschijnen alleen met geverifieerde toestemming in de database.",
-      "t2": "Geen ongecontroleerde $800,000",
-      "b2": "Dat bedrag bestaat alleen in duidelijk gelabelde gesimuleerde sandboxrekeningen.",
+      "t2": "Geen verzonnen saldo's",
+      "b2": "Saldo's komen alleen uit bevestigde boekingen — rekeningen beginnen nooit met verondersteld geld.",
       "t3": "Geen nep-prijzen of partnerschappen",
       "b3": "Prijzen tellen alleen onafhankelijk geverifieerde records (nu geen).",
       "emptyLabel": "Geverifieerde klanttestimonials",
@@ -212,7 +212,7 @@
     },
     "faq": {
       "title": "Veelgestelde vragen",
-      "sub": "Helder antwoord over rekeningen, geldverkeer, kaarten en de sandbox.",
+      "sub": "Helder antwoord over rekeningen, geldverkeer, kaarten.",
       "q1": "Is Seattle Harbor Bank een erkende bank?",
       "a1": "Nee. Dit is banksoftware die via adapters aan erkende banken kan koppelen, maar zelf geen bank is en geen FDIC-verzekering heeft.",
       "q2": "Waarom begint een nieuwe rekening op $0.00?",
@@ -220,7 +220,7 @@
       "q3": "Wat is de Sandbox Explorer?",
       "a3": "Waar ingeschakeld in lokale ontwikkeling maakt deze een geïsoleerde rekening met precies $800,000.00 gesimuleerd geld en 21 duidelijk gelabelde niet-echte regels.",
       "q4": "Zijn de kaarten echte uitgegeven kaarten?",
-      "a4": "Kaarten gelden niet als uitgegeven totdat een echte kaartuitgever is gekoppeld. De sandbox maakt alleen onbruikbare testkaarten.",
+      "a4": "Kaarten gelden niet als uitgegeven totdat een echte kaartuitgever is gekoppeld.",
       "q5": "Hoe werken overschrijvingen en betalingen?",
       "a5": "Interne overschrijvingen tussen uw eigen rekeningen gebeuren direct. Externe betalingen wachten bij uw bankaanbieder op webhookbevestiging.",
       "q6": "Verandert het kiezen van een land mijn geld?",
@@ -250,7 +250,7 @@
     "legal": "Wettelijke informatie",
     "rights": "Alle rechten voorbehouden.",
     "openDashboard": "Dashboard openen",
-    "disclosure": "Deze app is banksoftware, geen erkende of FDIC-verzekerde bank. Echte betalingen en kaartuitgifte vereisen geautoriseerde providers. Saldi en kaarten in de sandbox zijn simulaties."
+    "disclosure": "Deze app is banksoftware, geen erkende of FDIC-verzekerde bank. Echte betalingen en kaartuitgifte vereisen geautoriseerde providers."
   },
   "pages": {
     "personal": {
@@ -299,7 +299,7 @@
       "f3t": "Financiële integriteit",
       "f3": "PostgreSQL-triggers dwingen gebalanceerde boekingen en onveranderlijke regels af.",
       "cta": "Veilig inloggen",
-      "disclosure": "Deel nooit wachtwoorden of codes. Sandboxgegevens hebben geen geldwaarde."
+      "disclosure": "Deel nooit wachtwoorden of codes."
     },
     "support": {
       "title": "Klantenservice",
@@ -573,7 +573,7 @@
       "kExt": "Externe bankrekening",
       "name": "Naam begunstigde",
       "bank": "Naam van de bank",
-      "routing": "ABA-routing (of SIM-code in sandbox)",
+      "routing": "ABA-routing",
       "acctNum": "Rekeningnummer",
       "target": "Uw doelrekening",
       "addBtn": "Begunstigde toevoegen",
@@ -678,7 +678,7 @@
     "country": "Kies een geldig land.",
     "address": "Vul uw volledige woonadres in.",
     "amount": "Voer een geldig positief bedrag in (max. 2 decimalen).",
-    "routing": "Voer een geldig ABA-nummer (of SIM-code in sandbox) in.",
+    "routing": "Voer een geldig ABA-nummer in.",
     "code": "Voer een geldige code in.",
     "text": "Controleer dit tekstveld."
   },

@@ -148,7 +148,7 @@
       "p2": "Freeze, unfreeze and adjust limits",
       "p3": "Replacements routed through issuer adapters",
       "warnTitle": "Issuance status: not connected by default",
-      "warnBody": "Cards are never shown as issued unless a real card provider (or the isolated sandbox simulator) returns an active record.",
+      "warnBody": "Cards are never shown as issued unless a real card provider returns an active record.",
       "cta": "View card controls"
     },
     "online": {
@@ -203,8 +203,8 @@
       "tag": "Transparency commitment",
       "t1": "No fabricated testimonials",
       "b1": "Testimonials publish only when verified consent exists in our database.",
-      "t2": "No unverified $800,000 claim",
-      "b2": "That figure exists only inside clearly labeled simulated sandbox accounts.",
+      "t2": "No invented balances",
+      "b2": "Balances come only from confirmed ledger entries — accounts never start with assumed money.",
       "t3": "No fake awards or partnerships",
       "b3": "Awards count only independently verified records in our database (currently none claimed).",
       "emptyLabel": "Verified customer testimonials",
@@ -212,7 +212,7 @@
     },
     "faq": {
       "title": "Frequently asked questions",
-      "sub": "Straight answers about accounts, money movement, cards and the sandbox.",
+      "sub": "Straight answers about accounts, money movement, cards.",
       "q1": "Is Seattle Harbor Bank a licensed bank?",
       "a1": "No. This is a banking software platform that can connect to licensed banks through adapters, but it is not itself a chartered or FDIC-insured bank.",
       "q2": "Why does a new account start at $0.00?",
@@ -220,7 +220,7 @@
       "q3": "What is the Sandbox Explorer?",
       "a3": "Where enabled in local development, it creates an isolated simulated account holding exactly $800,000.00 in simulated funds and 21 clearly labeled non-real ledger entries.",
       "q4": "Are the cards real issued cards?",
-      "a4": "Cards are not shown as issued until a live card issuer is connected. The sandbox only creates clearly labeled non-working test cards.",
+      "a4": "Cards are not shown as issued until a live card issuer is connected.",
       "q5": "How do transfers and payments work?",
       "a5": "Internal transfers between your own accounts settle immediately. External payments wait with your banking provider until confirmed by webhook.",
       "q6": "Does changing country change my money?",
@@ -250,7 +250,7 @@
     "legal": "Legal & Disclosures",
     "rights": "All rights reserved.",
     "openDashboard": "Open Dashboard",
-    "disclosure": "This application is banking software, not a chartered or FDIC-insured bank. Live payments and card issuance require authorized third-party providers. Sandbox balances and cards are simulations only."
+    "disclosure": "This application is banking software, not a chartered or FDIC-insured bank. Live payments and card issuance require authorized third-party providers."
   },
   "pages": {
     "personal": {
@@ -299,7 +299,7 @@
       "f3t": "Financial integrity",
       "f3": "PostgreSQL triggers enforce balanced journals and immutable ledger lines and audit logs.",
       "cta": "Sign In Securely",
-      "disclosure": "Never share passwords or one-time codes. Sandbox data is simulated and has no monetary value."
+      "disclosure": "Never share passwords or one-time codes."
     },
     "support": {
       "title": "Customer Support",
@@ -573,7 +573,7 @@
       "kExt": "External bank account",
       "name": "Recipient name",
       "bank": "Bank name",
-      "routing": "ABA routing (or SIM- code in sandbox)",
+      "routing": "ABA routing",
       "acctNum": "Account number",
       "target": "Your target account",
       "addBtn": "Add beneficiary",
@@ -678,7 +678,7 @@
     "country": "Select a valid country.",
     "address": "Please provide your complete residential address.",
     "amount": "Enter a valid positive amount (up to 2 decimal places).",
-    "routing": "Enter a valid ABA routing number (or SIM- code in sandbox).",
+    "routing": "Enter a valid ABA routing number.",
     "code": "Enter a valid code.",
     "text": "Please check this text field."
   },

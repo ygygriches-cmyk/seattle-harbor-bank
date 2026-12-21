@@ -148,7 +148,7 @@
       "p2": "Bloquer, débloquer et modifier les plafonds",
       "p3": "Remplacements envoyés aux adaptateurs d’émetteurs",
       "warnTitle": "Statut d’émission : non connecté en production",
-      "warnBody": "Aucune carte n’est présentée comme émise sans retour actif d’un émetteur réel (ou du simulateur sandbox isolé).",
+      "warnBody": "Aucune carte n’est présentée comme émise sans retour actif d’un émetteur réel.",
       "cta": "Voir les contrôles de cartes"
     },
     "online": {
@@ -203,8 +203,8 @@
       "tag": "Engagement de transparence",
       "t1": "Aucun faux témoignage",
       "b1": "Seuls les témoignages enregistrés avec consentement client vérifié sont publiés.",
-      "t2": "Pas de faux solde de $800,000",
-      "b2": "Le montant de $800,000 n’existe que dans des comptes sandbox simulés clairement étiquetés.",
+      "t2": "Aucun solde inventé",
+      "b2": "Les soldes proviennent uniquement d’écritures confirmées — les comptes ne commencent jamais avec un argent présumé.",
       "t3": "Aucun faux partenariat ou prix",
       "b3": "Les récompenses comptent uniquement des attestations indépendantes vérifiées (aucune revendiquée).",
       "emptyLabel": "Témoignages clients vérifiés",
@@ -212,7 +212,7 @@
     },
     "faq": {
       "title": "Questions fréquentes",
-      "sub": "Des réponses directes sur les comptes, paiements, cartes et le sandbox.",
+      "sub": "Des réponses directes sur les comptes, paiements, cartes.",
       "q1": "Seattle Harbor Bank est-elle une banque agréée ?",
       "a1": "Non. Ce dépôt est une plateforme logicielle bancaire. Elle peut se connecter à des banques agréées via des adaptateurs, mais n’est pas une banque de charte et n’est pas assurée par la FDIC.",
       "q2": "Pourquoi un nouveau compte démarre-t-il à $0.00 ?",
@@ -220,7 +220,7 @@
       "q3": "Qu’est-ce que le Sandbox Explorer ?",
       "a3": "Lorsque le mode sandbox est activé en développement local, il crée un compte simulé isolé de $800,000.00 fictifs et 21 écritures d’exemple, clairement étiquetés non réels.",
       "q4": "Les cartes sont-elles de vraies cartes émises ?",
-      "a4": "Les cartes ne sont présentées comme émises que lorsqu’un émetteur réel est connecté. Le sandbox crée uniquement des cartes de test non utilisables.",
+      "a4": "Les cartes ne sont présentées comme émises que lorsqu’un émetteur réel est connecté.",
       "q5": "Comment fonctionnent les virements et paiements ?",
       "a5": "Les virements internes sont immédiats. Les paiements externes et retraits passent par le prestataire bancaire et restent en attente jusqu’au webhook de confirmation.",
       "q6": "Changer de pays change-t-il mon argent ?",
@@ -250,7 +250,7 @@
     "legal": "Informations sur la plateforme",
     "rights": "Tous droits réservés.",
     "openDashboard": "Ouvrir le tableau de bord",
-    "disclosure": "Cette application est un logiciel bancaire, ni une banque agréée ni assurée FDIC. Les paiements réels et l’émission de cartes exigent des prestataires autorisés. Les soldes et cartes sandbox sont des simulations."
+    "disclosure": "Cette application est un logiciel bancaire, ni une banque agréée ni assurée FDIC. Les paiements réels et l’émission de cartes exigent des prestataires autorisés."
   },
   "pages": {
     "personal": {
@@ -299,7 +299,7 @@
       "f3t": "Intégrité financière",
       "f3": "Les déclencheurs PostgreSQL garantissent l’équilibre comptable et l’immuabilité des écritures.",
       "cta": "Se connecter en sécurité",
-      "disclosure": "Ne partagez jamais vos mots de passe ni codes à usage unique. Les données sandbox n’ont aucune valeur monétaire."
+      "disclosure": "Ne partagez jamais vos mots de passe ni codes à usage unique."
     },
     "support": {
       "title": "Assistance clientèle",
@@ -573,7 +573,7 @@
       "kExt": "Compte bancaire externe",
       "name": "Nom du bénéficiaire",
       "bank": "Nom de la banque",
-      "routing": "Code ABA (ou code SIM- en sandbox)",
+      "routing": "Code ABA",
       "acctNum": "Numéro de compte",
       "target": "Votre compte destinataire",
       "addBtn": "Ajouter le bénéficiaire",
@@ -678,7 +678,7 @@
     "country": "Choisissez un pays valide.",
     "address": "Veuillez indiquer votre adresse de résidence complète.",
     "amount": "Saisissez un montant positif valide (2 décimales max.).",
-    "routing": "Saisissez un code ABA valide (ou code SIM- en sandbox).",
+    "routing": "Saisissez un code ABA valide.",
     "code": "Saisissez un code valide.",
     "text": "Vérifiez ce champ texte."
   },

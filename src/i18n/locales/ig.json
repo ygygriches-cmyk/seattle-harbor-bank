@@ -148,7 +148,7 @@
       "p2": "Achikọpụta, mepee na mezie oke",
       "p3": "Ndochi ebutere site na ihe nkwụnye onye na-enye",
       "warnTitle": "Ọkwa mbipụta: ejikọtaghi na ndabara",
-      "warnBody": "Agaghị egosi kaadị dị ka enyere ma ọ bụrụ na ezigbo onye na-eweta kaadị (ma ọ bụ simulator sandbox dịpụrụ adịpụ) weghachite ndekọ na-arụ ọrụ.",
+      "warnBody": "Agaghị egosi kaadị dị ka enyere ma ọ bụrụ na ezigbo onye na-eweta kaadị weghachite ndekọ na-arụ ọrụ.",
       "cta": "Lelee njikwa kaadị"
     },
     "online": {
@@ -203,8 +203,8 @@
       "tag": "Nkwenye nghọta",
       "t1": "Enweghị ihe akaebe echepụtara echepụta",
       "b1": "Ihe akaebe na-ebipụta naanị mgbe nkwenye ekwenyesiri ike dị na nchekwa data anyị.",
-      "t2": "Enweghị mkpesa $800,000 akwadoghị",
-      "b2": "Ọnụọgụ ahụ dị naanị n'ime akaụntụ Sandbox emepụtara akpọrọ nke ọma.",
+      "t2": "Ọ dịghị ntụle e chepụtara",
+      "b2": "Ntụle na-esite naanị na ndekọ akwụkwọ akpọrọ nke ọma — akaụntụ anaghị ebido na ego echere eche.",
       "t3": "Enweghị onyinye ma ọ bụ mmekọ adịgboroja",
       "b3": "Ihe nrite na-agụta naanị ndekọ ndị enwetara n'onwe ha na nchekwa data anyị (ọ nweghị onye kwuru ugbu a).",
       "emptyLabel": "Akaebe ndị ahịa ekwenyesiri ike",
@@ -212,7 +212,7 @@
     },
     "faq": {
       "title": "Ajụjụ a na-ajụkarị",
-      "sub": "Azịza ziri ezi gbasara akaụntụ, mmegharị ego, kaadị na Sandbox.",
+      "sub": "Azịza ziri ezi gbasara akaụntụ, mmegharị ego, kaadị.",
       "q1": "Seattle Harbor Bank ọ bụ ụlọ akụ nwere ikike?",
       "a1": "Mba. Nke a bụ ikpo okwu sọftụwia ụlọ akụ nke nwere ike jikọọ na ụlọ akụ nwere ikike site na nkwụnye ọkụ, mana ọ bụghị n'onwe ya bụ ụlọ akụ nwere ikike ma ọ bụ FDIC.",
       "q2": "Gịnị kpatara akaụntụ ọhụrụ ji amalite na $0.00?",
@@ -220,7 +220,7 @@
       "q3": "Kedu ihe bụ Sandbox Explorer?",
       "a3": "Ebe enyere ya aka na mmepe obodo, ọ na-emepụta akaụntụ emepụtara dịpụrụ adịpụ na-ejide kpọmkwem $800,000.00 na ego emepụtara na ndenye 21 na-edepụta nke ọma na ndenye akwụkwọ ndekọ na-abụghị ezigbo.",
       "q4": "Kaadị ndị ahụ a na-enye ezigbo kaadị?",
-      "a4": "Agaghị egosi kaadị dị ka enyere ruo mgbe ejikọrọ onye na-enye kaadị ndụ. Sandbox na-emepụta naanị kaadị ule anaghị arụ ọrụ akpọrọ nke ọma.",
+      "a4": "Agaghị egosi kaadị dị ka enyere ruo mgbe ejikọrọ onye na-enye kaadị ndụ.",
       "q5": "Kedu ka nnyefe na ịkwụ ụgwọ si arụ ọrụ?",
       "a5": "Nyefe n'ime n'etiti akaụntụ nke gị na-edozi ozugbo. Ịkwụ ụgwọ mpụga na-echere onye na-eweta ụlọ akụ gị ruo mgbe webhook kwadoro ya.",
       "q6": "Obodo na-agbanwe agbanwe ọ na-agbanwe ego m?",
@@ -250,7 +250,7 @@
     "legal": "Iwu & Mkpughe",
     "rights": "Edebere ikike niile.",
     "openDashboard": "Mepee Dashboard",
-    "disclosure": "Ngwa a bụ sọftụwia ụlọ akụ, ọ bụghị ụlọ akụ nwere ikike ma ọ bụ FDIC nwere mkpuchi. Ịkwụ ụgwọ ndụ na inye kaadị chọrọ ndị na-eweta ndị ọzọ ikike. Ntụle Sandbox na kaadị bụ naanị ịme anwansị."
+    "disclosure": "Ngwa a bụ sọftụwia ụlọ akụ, ọ bụghị ụlọ akụ nwere ikike ma ọ bụ FDIC nwere mkpuchi. Ịkwụ ụgwọ ndụ na inye kaadị chọrọ ndị na-eweta ndị ọzọ ikike."
   },
   "pages": {
     "personal": {
@@ -299,7 +299,7 @@
       "f3t": "Iguzosi ike n'ezi ego",
       "f3": "PostgreSQL na-akpali mmanye akwụkwọ akụkọ ziri ezi na ahịrị akwụkwọ ndekọ na-enweghị mgbanwe yana ndekọ nyocha.",
       "cta": "Banye na nzuzo",
-      "disclosure": "Ekekọrịtala okwuntughe ma ọ bụ koodu otu oge. Emebere data Sandbox na enweghị uru ego."
+      "disclosure": "Ekekọrịtala okwuntughe ma ọ bụ koodu otu oge."
     },
     "support": {
       "title": "Nkwado ndị ahịa",
@@ -573,7 +573,7 @@
       "kExt": "Akaụntụ ụlọ akụ mpụga",
       "name": "Aha nnata",
       "bank": "Aha ụlọ akụ",
-      "routing": "Ntụgharị ABA (ma ọ bụ koodu SIM- na Sandbox)",
+      "routing": "Ntụgharị ABA",
       "acctNum": "Nọmba akaụntụ",
       "target": "Akaụntụ ụlọ akụ ebe o na-aga",
       "addBtn": "Tinye onye nnata",
@@ -678,7 +678,7 @@
     "country": "Họrọ obodo bara uru.",
     "address": "Biko nye adreesị obibi gị zuru oke.",
     "amount": "Tinye ọnụ ego ziri ezi nke ka n'elu efu (ruo ebe iri 2).",
-    "routing": "Tinye nọmba ụzọ ABA dị irè (ma ọ bụ koodu SIM- na Sandbox).",
+    "routing": "Tinye nọmba ụzọ ABA dị irè.",
     "code": "Tinye koodu bara uru.",
     "text": "Biko lelee mpaghara ederede a."
   },
