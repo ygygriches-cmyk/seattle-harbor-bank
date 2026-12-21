@@ -1,0 +1,122 @@
+// Seattle Harbor Bank — Prisma schema
+// Local dev uses SQLite so the app runs instantly with zero setup.
+// For production PostgreSQL: change `provider` below to "postgresql",
+// set DATABASE_URL to your Postgres URL, then run `npx prisma db push`.
+// See prisma/schema.postgres.prisma for the production-ready copy.
+
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider = "sqlite"
+  url      = env("DATABASE_URL")
+}
+
+model User {
+  id             String   @id @default(cuid())
+  name           String
+  email          String   @unique
+  phone          String
+  passwordHash   String
+  address        String   @default("")
+  city           String   @default("")
+  state          String   @default("")
+  zip            String   @default("")
+  profileImage   String?  // data-URL (base64) for demo; use S3/Cloudinary in production
+  emailVerified  Boolean  @default(false)
+  verifyToken    String?  @unique
+  resetToken     String?  @unique
+  resetExpires   DateTime?
+  twoFactor      Boolean  @default(false)
+  emailNotifications Boolean @default(true)
+  smsNotifications Boolean @default(false)
+  createdAt      DateTime @default(now())
+  updatedAt      DateTime @updatedAt
+
+  accounts      Account[]
+  cards         Card[]
+  notifications Notification[]
+  beneficiaries Beneficiary[]
+}
+
+model Account {
+  id             String   @id @default(cuid())
+  userId         String
+  user           User     @relation(fields: [userId], references: [id], onDelete: Cascade)
+  accountNumber  String   @unique
+  type           String   @default("Premium Checking") // Premium Checking | Premium Savings
+  status         String   @default("Active")
+  openingBalance Float    @default(800000) // illustrative starting balance (USD)
+  createdAt      DateTime @default(now())
+
+  transactions Transaction[]
+
+  @@index([userId])
+}
+
+model Transaction {
+  id          String   @id @default(cuid())
+  accountId   String
+  account     Account  @relation(fields: [accountId], references: [id], onDelete: Cascade)
+  reference   String   @unique
+  description String
+  type        String   // DEBIT | CREDIT
+  amount      Float
+  date        DateTime @default(now())
+  status      String   @default("Completed") // Completed | Pending | Processing
+  category    String   @default("General")
+  simulated   Boolean  @default(true) // true until connected to a real ledger
+  createdAt   DateTime @default(now())
+
+  @@index([accountId, date])
+}
+
+model Card {
+  id         String   @id @default(cuid())
+  userId     String
+  user       User     @relation(fields: [userId], references: [id], onDelete: Cascade)
+  type       String   // VIRTUAL | PHYSICAL
+  last4      String
+  expiry     String
+  status     String   @default("Active") // Active | Frozen
+  limit      Float    @default(5000)
+  createdAt  DateTime @default(now())
+
+  @@index([userId])
+}
+
+model Notification {
+  id        String   @id @default(cuid())
+  userId    String
+  user      User     @relation(fields: [userId], references: [id], onDelete: Cascade)
+  title     String
+  message   String
+  read      Boolean  @default(false)
+  createdAt DateTime @default(now())
+
+  @@index([userId, createdAt])
+}
+
+model Beneficiary {
+  id            String   @id @default(cuid())
+  userId        String
+  user          User     @relation(fields: [userId], references: [id], onDelete: Cascade)
+  name          String
+  bank          String
+  accountNumber String
+  createdAt     DateTime @default(now())
+
+  @@index([userId])
+}
+
+model ContactMessage {
+  id        String   @id @default(cuid())
+  name      String
+  email     String
+  subject   String
+  message   String
+  createdAt DateTime @default(now())
+
+  @@index([createdAt])
+}
