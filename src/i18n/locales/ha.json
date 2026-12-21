@@ -148,7 +148,7 @@
       "p2": "Daskare, cire daskare kuma daidaita iyakoki",
       "p3": "Canje-canjen da aka bi ta hanyar adaftar masu fitarwa",
       "warnTitle": "Halin bayarwa: ba a haɗa shi ta tsohuwa",
-      "warnBody": "Ba a taɓa nuna katunan kamar yadda aka bayar sai dai idan mai bada katin gaske (ko keɓaɓɓen na'urar kwaikwayo ta Sandbox) ya dawo da rikodin aiki.",
+      "warnBody": "Ba a taɓa nuna katunan kamar yadda aka bayar sai dai idan mai bada katin gaske ya dawo da rikodin aiki.",
       "cta": "Duba sarrafa katin"
     },
     "online": {
@@ -203,8 +203,8 @@
       "tag": "sadaukarwar gaskiya",
       "t1": "Babu ƙagaggun shaidu",
       "b1": "Shaidar tana bugawa ne kawai idan an sami tabbataccen izini a cikin bayanan mu.",
-      "t2": "Babu da'awar $800,000 da ba a tantance ba",
-      "b2": "Wannan adadi yana wanzu ne kawai a cikin madaidaitan asusun Sandbox.",
+      "t2": "Babu ma'aunin ƙirƙira",
+      "b2": "Ma'auni sun fito ne daga ingantattun ayyukan littafi kawai — asusu ba ya fara da kuɗin zato.",
       "t3": "Babu lambobin yabo na karya ko haɗin gwiwa",
       "b3": "Kyaututtukan suna ƙididdige bayanan da aka tabbatar da kansu kawai a cikin bayanan mu (a halin yanzu babu wanda aka da'awar).",
       "emptyLabel": "Tabbatar da shaidar abokin ciniki",
@@ -212,7 +212,7 @@
     },
     "faq": {
       "title": "Tambayoyin da ake yawan yi",
-      "sub": "Amsoshi madaidaiciya game da asusu, motsin kuɗi, katunan da Sandbox.",
+      "sub": "Amsoshi madaidaiciya game da asusu, motsin kuɗi, katunan.",
       "q1": "Shin Seattle Harbor Bank banki ne mai lasisi?",
       "a1": "A'a. Wannan dandali ne na software na banki wanda zai iya haɗawa da bankuna masu lasisi ta hanyar adaftar, amma ba shi kansa banki mai haya ko FDIC ba.",
       "q2": "Me yasa sabon asusu ke farawa a $0.00?",
@@ -220,7 +220,7 @@
       "q3": "Menene Sandbox Explorer?",
       "a3": "Inda aka kunna shi a cikin ci gaban gida, yana ƙirƙirar keɓantaccen asusu mai riƙe da daidai $800,000.00 a cikin kuɗaɗen da aka kwaikwayi da kuma 21 masu lakabi a lissafi waɗanda ba na gaskiya ba.",
       "q4": "Shin katunan da aka bayar na gaske ne?",
-      "a4": "Ba a nuna katunan kamar yadda aka bayar har sai an haɗa mai bayarwa kai tsaye. Sandbox yana ƙirƙira a sarari katunan gwaji marasa aiki.",
+      "a4": "Ba a nuna katunan kamar yadda aka bayar har sai an haɗa mai bayarwa kai tsaye.",
       "q5": "Ta yaya canja wuri da biya ke aiki?",
       "a5": "Canje-canje na ciki tsakanin asusun ku yana daidaita nan da nan. Biyan kuɗi na waje yana jira tare da mai ba da kuɗin banki har sai an tabbatar da shi ta hanyar webhook.",
       "q6": "Shin canjin ƙasa yana canza kuɗina?",
@@ -250,7 +250,7 @@
     "legal": "Shari'a & Bayyanawa",
     "rights": "An kiyaye duk haƙƙoƙi.",
     "openDashboard": "Bude Dashboard",
-    "disclosure": "Wannan aikace-aikacen software ce ta banki, ba banki ce ta haya ko inshorar FDIC ba. Biyan kuɗi kai tsaye da bayarwa na kati suna buƙatar masu ba da izini na ɓangare na uku. Ma'auni na Sandbox da katunan kwaikwayo ne kawai."
+    "disclosure": "Wannan aikace-aikacen software ce ta banki, ba banki ce ta haya ko inshorar FDIC ba. Biyan kuɗi kai tsaye da bayarwa na kati suna buƙatar masu ba da izini na ɓangare na uku."
   },
   "pages": {
     "personal": {
@@ -299,7 +299,7 @@
       "f3t": "Mutuncin kuɗi",
       "f3": "PostgreSQL yana haifar da tilasta madaidaitan mujallu da layukan littatafan da ba za a iya canzawa ba da rajistan ayyukan tantancewa.",
       "cta": "Shiga Cikin Aminci",
-      "disclosure": "Kada a taɓa raba kalmomin shiga ko lambobin lokaci ɗaya. An kwaikwayi bayanan Sandbox kuma ba shi da ƙimar kuɗi."
+      "disclosure": "Kada a taɓa raba kalmomin shiga ko lambobin lokaci ɗaya."
     },
     "support": {
       "title": "Tallafin Abokin Ciniki",
@@ -573,7 +573,7 @@
       "kExt": "Asusun banki na waje",
       "name": "Sunan mai karɓa",
       "bank": "Sunan banki",
-      "routing": "ABA routing (ko lambar SIM- a cikin Sandbox)",
+      "routing": "ABA routing",
       "acctNum": "Lambar asusun",
       "target": "Asusun bankin da kuka nufa",
       "addBtn": "Ƙara mai karɓa",
@@ -678,7 +678,7 @@
     "country": "Zaɓi ƙasa mai aiki.",
     "address": "Da fatan za a ba da cikakken adireshin wurin zama.",
     "amount": "Shigar da ingantacciyar ƙima mai rai (har zuwa wurare 2 na ƙima).",
-    "routing": "Shigar da ingantacciyar lamba ta hanyar ABA (ko lambar SIM- a cikin Sandbox).",
+    "routing": "Shigar da ingantacciyar lamba ta hanyar ABA.",
     "code": "Shigar da ingantacciyar lamba.",
     "text": "Da fatan za a duba wannan filin rubutu."
   },
@@ -814,5 +814,9 @@
     "notifSupportBody": "An yi rikodin buƙatar tallafin ku.",
     "notifWelcomeTitle": "Barka da zuwa Seattle Harbor Bank",
     "notifWelcomeBody": "An tabbatar da imel ɗin ku kuma an shirya asusun littafan ku na sirri."
+  },
+  "chat": {
+    "report": "Rahoto matsala",
+    "escalated": "An miƙa wannan nan take ga ƙungiyar tallafinmu. Da fatan ka ajiye lambar manazarce ka lafiya."
   }
 }

@@ -335,11 +335,13 @@ async function runE2E(browser, launchEnv, managedByUs) {
       await page.emulateMedia({ reducedMotion: 'no-preference' });
     });
 
-    await step('Design targets 51,300/2,950/375/200 explicitly labeled targets only; no fabricated testimonials', async () => {
-      const note = await page.locator('[data-testid="stats-target-note"]').innerText();
-      if (!note.includes('51,300 / 2,950 / 375 / 200 are design targets only')) throw new Error(`Unexpected target note: ${note}`);
+    await step('Stats show live metrics only (no design-target block) and no fabricated-testimonial empty state', async () => {
+      const targetNote = await page.locator('[data-testid="stats-target-note"]').count();
+      if (targetNote !== 0) throw new Error('Design-target block still rendered');
+      const statsText = await page.locator('[data-testid="stats-section"]').innerText();
+      if (statsText.includes('51,300')) throw new Error('Fake target figure still visible in stats section');
       const trustText = await page.getByText('No verified customer testimonials have been published yet.').count();
-      if (trustText < 1) throw new Error('Verified testimonials empty-state honesty label missing');
+      if (trustText !== 0) throw new Error('Testimonial empty-state box still rendered');
     });
 
     await step('Country selector lists exactly 249 countries and language selector lists 14 languages', async () => {
@@ -800,6 +802,30 @@ async function runE2E(browser, launchEnv, managedByUs) {
       await pollPage(p2, async () => {
         return { done: document.querySelectorAll('[data-testid="ticket-detail"] .max-w-\\[88\\%\\]').length >= 2 };
       }, null, 45_000, 'ticket reply message rendered');
+    });
+
+
+    await step('Public live chat: "Report a problem" topic escalates into the support backend with a reference', async () => {
+      await page.goto(`${BASE_URL}/`);
+      await page.getByTestId('live-chat-btn').click();
+      await page.getByTestId('live-chat-panel').waitFor({ timeout: 30_000 });
+      await page.locator('#chat-name').fill('Chat Reporter');
+      await page.locator('#chat-email').fill(`chat-${Date.now()}@example.com`);
+      await page.locator('#chat-topic').selectOption('REPORT');
+      await page.locator('#chat-message').fill('I am reporting suspicious activity on my account and need urgent assistance from the support team.');
+      await page.getByTestId('chat-send').click();
+      await page.getByTestId('live-chat-success').waitFor({ timeout: 30_000 });
+      const ref = (await page.getByTestId('live-chat-reference').innerText()).trim();
+      if (!/^\S{4,}$/.test(ref)) throw new Error(`Chat returned no valid reference: ${ref}`);
+      const db = new Client({ connectionString: E2E_DB_URL });
+      await db.connect();
+      try {
+        const r = await db.query('SELECT category FROM "SupportTicket" WHERE reference = $1', [ref]);
+        if (r.rows.length !== 1) throw new Error(`Escalated chat ticket not persisted (rows=${r.rows.length})`);
+        if (r.rows[0].category !== 'REPORT') throw new Error(`Expected REPORT escalation category, got ${r.rows[0].category}`);
+      } finally {
+        await db.end();
+      }
     });
 
     await ctx2.close();

@@ -30,7 +30,7 @@
       "p1": "Awọn nọmba ti a bo titi di ijẹrisi titun",
       "p2": "Di, tu ati ṣatunṣe awọn opin",
       "cta": "Wo awọn iṣakoso kaadi",
-      "warnBody": "Awọn kaadi kii ṣe afihan bi a ti gbejade ayafi ti olupese kaadi gidi kan (tabi simulator Sandbox ti a ya sọtọ) da igbasilẹ ti n ṣiṣẹ pada.",
+      "warnBody": "Awọn kaadi kii ṣe afihan bi a ti gbejade ayafi ti olupese kaadi gidi kan da igbasilẹ ti n ṣiṣẹ pada.",
       "sub": "Awọn igbasilẹ kaadi ti ara, ti foju ati ti debiti ti a fi nọmba ti a bo nipasẹ aiyipada pẹlu awọn iṣakoso ti olufun kaadi n ṣe.",
       "title": "Iṣakoso kaadi ti a kọ lori awọn oluyipada olufun kaadi gidi",
       "warnTitle": "Ipo ipinfunni: ko ti sopọ nipasẹ aiyipada",
@@ -80,10 +80,10 @@
       "b1": "Awọn ijẹrisi n jade nikan nigbati ifọwọsi ti a rii daju ba wa ninu data wa.",
       "sub": "A ko kọ awọn gbolohun onibara nihinlẹ. Awọn ijẹrisi ti a rii daju han nikan nigbati o fipamọ pẹlu ifọwọsi alabara gidi — titi di igba naa, eyi ni bii a ṣe ni igbẹkẹle.",
       "title": "Igbekele ti a kọ lori akoyawo",
-      "t2": "Ko si ẹtọ $800,000 ti a ko rii daju",
+      "t2": "Ko si iwontunwọnsi ti a ṣe",
       "t1": "Ko si awọn ijẹrisi iro",
       "t3": "Ko si awọn ẹbun iro tabi awọn ajọṣepọ iro",
-      "b2": "Nọmba yẹn wa ninu awọn akaunti Sandbox ti afarawe ti a tọka wọn kedere nikan.",
+      "b2": "Awọn iwontunwọnsi nikan ni o wa lati awọn igbasilẹ ti a fọwọsi — awọn akaunti ko bẹrẹ pẹlu owo ti a ro.",
       "b3": "Awọn ẹbun n ka awọn igbasilẹ ti a ti rii daju lọtọ nikan ninu data wa (layi ko si ẹnikan ti a ko ri)."
     },
     "contact": {
@@ -104,7 +104,7 @@
       "title": "Ti a ṣe apẹrẹ fun awọn eniyan agbaye"
     },
     "faq": {
-      "a4": "A ko fi awọn kaadi han bi awọn ti a ti gbejade titi olufun kaadi laaye kan yoo sopọ. Sandbox n ṣẹda awọn kaadi idanwo ti kii ṣiṣẹ ti a tọka kedere nikan.",
+      "a4": "A ko fi awọn kaadi han bi awọn ti a ti gbejade titi olufun kaadi laaye kan yoo sopọ.",
       "a6": "Rara. Iyipada orilẹ-ede tabi ede n ṣe imudojuiwọn awọn ọna kika, awọn agbegbe akoko ati ede wiwo nikan.",
       "q5": "Bawo ni awọn gbigbe ati awọn sisanwo ṣe n ṣiṣẹ?",
       "q3": "Kini Sandbox Explorer?",
@@ -112,7 +112,7 @@
       "title": "Awọn ibeere ti a beere nigbagbogbo",
       "a5": "Awọn gbigbe inu laarin awọn akaunti tirẹ n gba ipo lẹsẹkẹsẹ. Awọn sisanwo ita n duro pẹlu olupese ile-ifowopamọ rẹ titi a fi jẹri nipasẹ webhook.",
       "a1": "Rara. Eyi jẹ pẹpẹ sọfitiwia ile-ifowopamọ ti o le sopọ si awọn banki ti o ni iwe-aṣẹ nipasẹ awọn oluyipada, ṣugbọn kii ṣe funrararẹ jẹ banki ti o ni adehun tabi bima FDIC.",
-      "sub": "Awọn idahun taara nipa awọn akaunti, gbigbe owo, awọn kaadi ati Sandbox.",
+      "sub": "Awọn idahun taara nipa awọn akaunti, gbigbe owo, awọn kaadi.",
       "a2": "Awọn akaunti gidi ko gba awọn owo ti a ṣe nihinlẹ. Awọn owo ti a fi sii n han nikan lẹhin olupese ti a fun ni aṣẹ ti o jẹrisi ipinnu nipasẹ webhook ti o fowo si ati iwe ohun-ini ti o bamu.",
       "q2": "Kini idi ti akaunti tuntun kan fi n bẹrẹ ni $0.00?",
       "q6": "Njẹ iyipada orilẹ-ede n yi owo mi pada?",
@@ -364,7 +364,7 @@
       "archive": "Ifipamọ faili",
       "liveNote": "Awọn olugba ita nilo ijẹrisi olupese ṣaaju awọn sisanwo ita.",
       "add": "Fi olugba kan kun",
-      "routing": "ABA afisona (tabi koodu SIM- ninu Sandbox)",
+      "routing": "ABA afisona",
       "title": "Awọn olugba",
       "sub": "Ṣakoso awọn asopọ inu ati awọn olugba sisanwo ita.",
       "kInt": "Akaunti tirẹ inu",
@@ -578,7 +578,7 @@
       "f1": "Ijẹrisi imeeli, titiipa lẹhin awọn ikuna leralera, ìkóọdù BCrypt ati ijẹrisi ifosiwewe meji TOTP.",
       "f2t": "Idaabobo data",
       "cta": "Wọle Ni aabo",
-      "disclosure": "Maṣe pin awọn ọrọ igbaniwọle tabi awọn koodu igba kan. Awọn data Sandbox jẹ afarawe ko si ni iye owo.",
+      "disclosure": "Maṣe pin awọn ọrọ igbaniwọle tabi awọn koodu igba kan.",
       "title": "Aabo ati Idaabobo lodi si Jegudujera",
       "f1t": "Idaabobo akaunti"
     },
@@ -777,7 +777,7 @@
     "required": "A nilo aaye yii.",
     "email": "Tẹ adirẹsi imeeli to wulo.",
     "phone": "Tẹ nọmba foonu to wulo fun orilẹ-ede ti o yan.",
-    "routing": "Tẹ nọmba afisona ABA to wulo (tabi koodu SIM- ninu Sandbox).",
+    "routing": "Tẹ nọmba afisona ABA to wulo.",
     "address": "Jọwọ pese pipe adirẹsi ibugbe rẹ."
   },
   "brand": {
@@ -804,7 +804,7 @@
   "footer": {
     "legal": "Ofin ati Awọn ifihan",
     "rights": "Gbogbo ẹtọ wa ni ipamọ.",
-    "disclosure": "Ohun elo yii jẹ sọfitiwia banki, kii ṣe banki ti a fun ni iwe aṣẹ tabi ti FDIC bima. Awọn sisanwo laaye ati ipinfunni kaadi nilo awọn olupese ẹnikẹta ti a fun ni aṣẹ. Owo to ku ati awọn kaadi Sandbox jẹ afarawe nikan.",
+    "disclosure": "Ohun elo yii jẹ sọfitiwia banki, kii ṣe banki ti a fun ni iwe aṣẹ tabi ti FDIC bima. Awọn sisanwo laaye ati ipinfunni kaadi nilo awọn olupese ẹnikẹta ti a fun ni aṣẹ.",
     "openDashboard": "Ṣii Dasibodu",
     "colProducts": "Banki",
     "tagline": "Sọfitiwia banki ori ayelujara ti iwe akaunti ṣe atilẹyin fun awọn ẹni kọọkan, awọn iṣowo ati awọn oniṣe ọna kika.",
@@ -814,5 +814,9 @@
   "meta": {
     "name": "Yorùbá",
     "dir": "ltr"
+  },
+  "chat": {
+    "report": "Jabo iṣoro kan",
+    "escalated": "A ti gbe eyi lọ si ẹgbẹ atilẹyin wa lesekese. Jọwọ pa nọmba itọkasi rẹ mọ daradara."
   }
 }

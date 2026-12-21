@@ -178,7 +178,9 @@ export default function TransfersPage() {
             </button>
           </form>
 
-          <p className="mt-4 text-[11px] text-navy-500">{dict.dash.transfers.note}</p>
+          {accounts.some((a) => a.isSandbox) && (
+            <p className="mt-4 text-[11px] text-navy-500">{dict.dash.transfers.note}</p>
+          )}
           <Link href="/dashboard/accounts" className="mt-3 inline-block text-xs font-bold text-navy-800 underline underline-offset-4">
             {dict.dash.accounts.openTitle}
           </Link>

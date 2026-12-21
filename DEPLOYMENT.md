@@ -1,124 +1,89 @@
-# Deploying Seattle Harbor Bank for real users (not the demo)
+# Deploying Seattle Harbor Bank — free public sign-up
 
-This guide puts the platform on the public internet where **real people can
-register, verify their email, and sign in**. The recommended stack is:
+This guide takes you from zero to a live site where anyone can register, sign in (session cookie saved in their browser), reach the dashboard, and reset a forgotten password. Everything is free tier.
 
-- **Vercel** — hosts the Next.js app (this repo already has `vercel.json`)
-- **Neon** — managed PostgreSQL (serverless-friendly, pooled connections)
-- **Resend** — sends the verification / password-reset emails people need to sign in
+**Stack:** Vercel (hosting) · Neon (PostgreSQL) · Resend (email). Money movement and card issuing remain honestly "provider not configured" until you integrate a licensed banking/card provider — sign-up, login, dashboard, support chat and password reset all work for real once the steps below are done.
 
-> **Honesty note (unchanged in production):** this is banking *software*, not a
-> licensed or FDIC-insured bank. With the steps below, sign-up/sign-in works for
-> real (accounts open at a true `$0.00`), but moving real money and issuing real
-> cards still requires contracts with licensed banking/card providers — see
-> "Going further" at the end. The sandbox simulator is automatically disabled
-> on Vercel and must stay off: there is no demo money in production.
-
-Estimated time: ~20 minutes, mostly waiting for DNS checks.
+**Your email — what I need from you (one decision):**
+- You must give the site a sending address and a notification inbox. Recommended: create a free Resend account, verify a domain you own (or use Resend's shared `onboarding@resend.dev` sender for testing — it can only email your own Resend account address).
+- Set `EMAIL_FROM=noreply@yourdomain.com` (verified domain, required for public traffic) and `ADMIN_ALERT_EMAIL=you@youremail.com` — this is where live-chat reports/escalations are emailed to you instantly.
+- I cannot invent your email or verify your domain — account ownership stays with you. I only need you to paste the values into Vercel (step 4) and optionally tell me the `ADMIN_ALERT_EMAIL` you chose so I can confirm the wiring.
 
 ---
 
-## 1. Merge the code to `main`
+## 1. Create the Neon database (free)
 
-The working branch is `arena/cffcc414-seattle-harbor-bank`. On GitHub, open a
-pull request from it into `main` and merge — or simply deploy that branch from
-Vercel as a preview first and promote later. Production deploys below assume
-Vercel's production branch is `main`.
+1. Go to [neon.tech](https://neon.tech) → Sign up (free) → Create project `seattle-harbor-bank`.
+2. Neon gives you a **connection string** like `postgresql://user:password@ep-cool-pond.us-east-2.aws.neon.tech/neondb?sslmode=require`. Copy the **pooled** one for runtime and the **direct** (unpooled, `-pooler` removed) one for migrations.
+3. On your own machine (or in this sandbox with the values as env vars), apply migrations once:
 
-## 2. Create the production database (Neon)
+   ```bash
+   DATABASE_URL="postgresql://...direct...?sslmode=require" npm run db:deploy
+   ```
 
-1. Create a free account at [neon.tech](https://neon.tech) and a project.
-2. Copy two connection strings:
-   - the **pooled** string (contains `-pooler`) → this becomes `DATABASE_URL`
-     on Vercel. Append `?pgbouncer=true` if it doesn't already end with it.
-   - the **direct / unpooled** string → used once, locally, to run migrations.
+   This creates all tables. Do not edit the committed migrations.
 
-## 3. Create email sending (Resend) — required for sign-in
+## 2. Create the Resend email account (free)
 
-Without email credentials, registration correctly fails with
-`502 EMAIL_DELIVERY_FAILED` (the app never fakes a verification link in
-production), so people can't finish signing up. Do this first:
+1. Go to [resend.com](https://resend.com) → Sign up → API Keys → Create key. Copy `RESEND_API_KEY` (starts `re_...`).
+2. **Domains** → Add Domain → enter your domain → add the DNS records Resend shows (SPF/DKIM TXT) at your domain registrar → wait for Verified.
+3. Your sending address becomes `EMAIL_FROM=noreply@yourdomain.com`.
+   - *Fast test mode instead:* skip domain verification and use `EMAIL_FROM=onboarding@resend.dev`. Resend will only deliver to the email address you signed up with (`ADMIN_ALERT_EMAIL` must be that same address in test mode). Fine for a first smoke test.
 
-1. Create an account at [resend.com](https://resend.com).
-2. Add your domain and add the SPF/DKIM DNS records Resend gives you; wait for
-   "Verified".
-3. Create an API key. You'll set:
-   - `RESEND_API_KEY` = the key
-   - `EMAIL_FROM` = `Seattle Harbor Bank <noreply@your-domain.com>`
-     (must be on the verified domain)
+## 3. Import the repo into Vercel
 
-   (SMTP works too: `SMTP_HOST/SMTP_USER/SMTP_PASS` — Resend is simplest.)
+1. [vercel.com](https://vercel.com) → Sign up with the same GitHub as this repo (`ygygriches-cmyk/seattle-harbor-bank`).
+2. **Add New → Project → Import** that repository. Framework: Next.js (auto-detected). Root directory: `./`. Leave the rest default.
+3. Before the first deploy, add the **Environment Variables** in step 4 (Vercel lets you add them during import too — Production + Preview).
 
-## 4. Apply the database migrations (once)
+## 4. Environment variables (Vercel → Settings → Environment Variables)
 
-From your own machine, inside a clone of this repo with dependencies installed:
+| Variable | Value | Notes |
+|---|---|---|
+| `DATABASE_URL` | Neon **pooled** string | Runtime connections |
+| `DIRECT_URL` | Neon **direct** string | Used by `prisma migrate deploy` if you run it in CI/build |
+| `AUTH_SECRET` | long random string (≥32 chars) | Signs session cookies. Generate: `openssl rand -base64 48` |
+| `APP_ENCRYPTION_KEY` | another long random string (≥32 chars) | Encrypts card numbers at rest. Must never change after first deploy |
+| `BANKING_PROVIDER_WEBHOOK_SECRET` | another random string | Reserved for future provider webhooks |
+| `RESEND_API_KEY` | from step 2 (`re_...`) | Email sending |
+| `EMAIL_FROM` | `noreply@yourdomain.com` | Verified sender (step 2) |
+| `ADMIN_ALERT_EMAIL` | **your email** | Live-chat escalations + reports land here instantly |
+| `ALLOW_SANDBOX_PROVIDER` | `false` | Public deployment: sandbox stays off (also hard-disabled on Vercel) |
+| `EXPOSE_DEV_EMAIL_LINKS` | `false` | Never expose verification/reset links in production |
+| `NEXT_PUBLIC_APP_URL` | `https://your-domain.vercel.app` (or your custom domain) | Canonical app URL |
 
-```bash
-DATABASE_URL="<your-direct-unpooled-neon-url>" npm run db:deploy
-```
+Secrets stay in Vercel only — never commit `.env*` files (`.env.example` documents names only).
 
-You should see the three migrations (`..._init`, `..._ledger_integrity`,
-`..._user_roles`) applied. Re-running is safe — applied ones are skipped.
+## 5. Deploy
 
-## 5. Import the repo into Vercel and set environment variables
+Vercel builds on push/merge to `main`. Merging this branch's PR into `main` triggers the production deploy. Build runs `scripts/prisma.mjs generate && next build` (see `vercel.json`); no DB migration runs on Vercel automatically — run step 1.3 against the same Neon DB once.
 
-1. In [Vercel](https://vercel.com), **Add New → Project**, import
-   `ygygriches-cmyk/seattle-harbor-bank`. Framework is auto-detected
-   (`vercel.json` pins the build to `npm run build`).
-2. Before the first deploy, add these **Production** environment variables:
+After deploy, open your Vercel URL and test:
 
-| Variable | Value |
-| --- | --- |
-| `DATABASE_URL` | Neon **pooled** string (step 2) |
-| `AUTH_SECRET` | `node -e "console.log(require('crypto').randomBytes(32).toString('hex'))"` |
-| `APP_ENCRYPTION_KEY` | same command, run again (64 hex chars) |
-| `NEXT_PUBLIC_APP_URL` | `https://your-domain.com` (your Vercel URL until the domain is attached) |
-| `RESEND_API_KEY` | from step 3 |
-| `EMAIL_FROM` | `Seattle Harbor Bank <noreply@your-domain.com>` |
-| `PRISMA_CLIENT_ENGINE_TYPE` | `client` |
-| `ALLOW_SANDBOX_PROVIDER` | `false`  ← production is never the sandbox |
-| `EXPOSE_DEV_EMAIL_LINKS` | `false`  ← never leak verification links |
-| `ALLOW_LOCAL_PRIVATE_STORAGE` | `false` |
+1. **Register** at `/register` → you get a verification email from Resend → click the link → account verified.
+2. **Sign in** at `/login` → a session cookie is saved in your browser → you land on `/dashboard`. Refresh the page: you stay signed in.
+3. **Forgot password** at `/login` → "Forgot password?" → reset email arrives → set a new password → sign in works with the new password.
+4. **Live chat** (bottom-right bubble, every public page): pick a topic — including **Report a problem** — type your message → you get a reference number and you are told the report was escalated. You (`ADMIN_ALERT_EMAIL`) receive an alert email immediately.
 
-   Optional: `BLOB_READ_WRITE_TOKEN` (Vercel → Storage → Blob) if you want
-   profile-photo uploads; leave the banking/card provider variables blank
-   until you have licensed providers (see below).
+## 6. Replying from live chat (owner inbox)
 
-3. Click **Deploy**.
+1. Create your owner account via `/register` with your `ADMIN_ALERT_EMAIL` address, verify it like anyone else.
+2. Make yourself staff in Neon (SQL editor): `UPDATE "User" SET role='ADMIN' WHERE email='you@youremail.com';`
+3. Sign in → **Dashboard → Support**. The **ADMIN inbox** section lists every ticket, including anonymous live-chat reports (badged red when escalated). Open one and reply: signed-in customers see the reply in their thread; anonymous chat customers receive it by email at the address they typed in the chat.
 
-## 6. Attach your domain (optional but recommended)
+## How sign-up / session / reset actually work
 
-Vercel → Project → Settings → Domains → add your domain and follow the DNS
-prompt. Afterwards update `NEXT_PUBLIC_APP_URL` to `https://your-domain.com`
-and redeploy (Deployments → ⋯ → Redeploy). Email links use this URL, so it
-must match the site people actually visit.
+- **Registration:** password hashed (scrypt + per-user salt), confirmation email sent via Resend. Unverified accounts cannot sign in.
+- **Session:** after login the server sets an `httpOnly`, `Secure`, `SameSite=Lax` cookie (`shb_session`) holding a signed token. It survives page refreshes and browser restarts until expiry/logout. Works on the Vercel domain and any custom domain you attach.
+- **Password reset:** `/forgot-password` emails a one-time, expiring link (token stored hashed). `EXPOSE_DEV_EMAIL_LINKS=false` guarantees links are never shown on screen in production.
+- **Live chat escalations:** topic "Report a problem" is stored as category `REPORT`; the backend emails `ADMIN_ALERT_EMAIL` the moment the ticket is created. Without `ADMIN_ALERT_EMAIL`, tickets are still saved and visible in the dashboard inbox — the email alert is additive, never blocking.
 
-## 7. Smoke-test like a real user
+## Honest limits (unchanged by this guide)
 
-1. Open your site → confirm the "banking software, not a licensed bank"
-   disclosure is visible.
-2. `GET https://your-domain.com/api/public/capabilities` should show
-   `"sandboxAvailable": false` and (with Resend set)
-   `"emailDeliveryConfigured": true`.
-3. Register with a real email address → the verification email should arrive
-   from Resend → click it → sign in. The new account shows **$0.00** — that's
-   correct; real balances only change through the ledger.
-4. In the dashboard → Security, enable two-factor authentication as a test.
+- The app is **banking software, not a chartered/FDIC-insured bank** — the footer says so.
+- External payments and card issuing need licensed providers; until configured they refuse honestly (`BANKING_PROVIDER_NOT_CONFIGURED`, cards stay pending/unissued) instead of faking success.
+- Sandbox/simulated money is hard-disabled on Vercel (`VERCEL=1`) and `ALLOW_SANDBOX_PROVIDER=false` keeps it off in production.
 
-## Going further (real money movement & cards)
+## Local development (unchanged)
 
-The app is provider-ready but honestly inert until you plug in partners:
-
-- `BANKING_PROVIDER_API_URL`, `BANKING_PROVIDER_API_KEY`,
-  `BANKING_PROVIDER_WEBHOOK_SECRET` — with these set, capabilities flips to
-  `externalBankingMode: "live"` and external transfers run through your
-  licensed provider (settlement arrives via signed webhooks).
-- `CARD_PROVIDER_API_URL`, `CARD_PROVIDER_API_KEY` — same idea for card
-  issuance; until then real card requests stay `PENDING` with no card number.
-
-## Day-to-day
-
-- Pushing to `main` auto-deploys production; other branches get preview URLs.
-- Backups: Neon provides point-in-time restore on paid plans; `npm run backup`
-  dumps the local/self-hosted Postgres.
-- Local development stays as in `README.md` (`npm run dev`).
+`npm run dev` with a local Postgres (see `.env.example`); `npm run start:local` forces `ALLOW_SANDBOX_PROVIDER=true` for isolated simulator testing on your own machine only.

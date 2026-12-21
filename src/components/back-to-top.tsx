@@ -29,7 +29,7 @@ export function BackToTop() {
         const reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
         window.scrollTo({ top: 0, behavior: reduce ? 'auto' : 'smooth' });
       }}
-      className={`fixed bottom-5 end-5 z-40 inline-flex h-11 w-11 items-center justify-center rounded-full border border-gold-300/60 text-gold-200 shadow-soft transition-all duration-500 hover:-translate-y-0.5 hover:text-white ${
+      className={`fixed bottom-24 end-5 z-40 inline-flex h-11 w-11 items-center justify-center rounded-full border border-gold-300/60 text-gold-200 shadow-soft transition-all duration-500 hover:-translate-y-0.5 hover:text-white ${
         show ? 'pointer-events-auto translate-y-0 opacity-100' : 'pointer-events-none translate-y-3 opacity-0'
       }`}
       style={{ background: 'linear-gradient(150deg, #143c75 0%, #06162c 100%)' }}

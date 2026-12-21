@@ -203,8 +203,8 @@
       "tag": "Ahadi yetu ya uwazi",
       "t1": "Hakuna ushuhuda bandia",
       "b1": "Ushuhuda huonekana tu ikiwa ridhaa ya mteja imethibitishwa kwenye msingi wa data.",
-      "t2": "Hakuna dai bandia la $800,000",
-      "b2": "Kiasi hicho kipo tu ndani ya akaunti za sandbox zenye lebo wazi za simulizi.",
+      "t2": "Hakuna salio la kubuni",
+      "b2": "Salio hutokana na maingizo yaliyothibitishwa pekee — akaunti huanza kamwe kwa pesa inayodhaniwa.",
       "t3": "Hakuna tuzo wala ushirika bandia",
       "b3": "Tuzo huhesabiwa kutoka tu kwa rekodi zilizothibitishwa (kwa sasa hatudai hata moja).",
       "emptyLabel": "Ushuhuda halisi wa wateja uliothibitishwa",
@@ -212,7 +212,7 @@
     },
     "faq": {
       "title": "Maswali yanayoulizwa mara kwa mara",
-      "sub": "Majibu moja kwa moja kuhusu akaunti, pesa, kadi na sandbox.",
+      "sub": "Majibu moja kwa moja kuhusu akaunti, pesa, kadi.",
       "q1": "Je, Seattle Harbor Bank ni benki yenye leseni?",
       "a1": "Hapana. Hii ni jukwaa la programu ya kifedha ambalo linaweza kuunganishwa na benki halisi kupitia viunganishi (adapters), lakini si benki yenye leseni yenyewe wala inalindwa na bima ya FDIC.",
       "q2": "Kwa nini akaunti mpya huanza na $0.00?",
@@ -250,7 +250,7 @@
     "legal": "Hati za kisheria na taarifa za ukweli",
     "rights": "Haki zote zimehifadhiwa.",
     "openDashboard": "Fungua dashibodi",
-    "disclosure": "Programu hii ni programu ya kifedha, si benki iliyopewa leseni au iliyo na bima ya FDIC. Malipo halisi na kutoa kadi kunahitaji watoa huduma walioidhinishwa. Salio na kadi za sandbox ni simulizi pekee."
+    "disclosure": "Programu hii ni programu ya kifedha, si benki iliyopewa leseni au iliyo na bima ya FDIC. Malipo halisi na kutoa kadi kunahitaji watoa huduma walioidhinishwa."
   },
   "pages": {
     "personal": {
@@ -299,7 +299,7 @@
       "f3t": "Utu halisi wa kifedha",
       "f3": "Kanuni za PostgreSQL hulazimisha daftari kulingana, mistari isiyobadilika na kumbukumbu zisizofutwa.",
       "cta": "Ingia kwa usalama",
-      "disclosure": "Usishiriki kamwe nenosiri au nambari za muda. Taarifa za sandbox hazina thamani ya pesa."
+      "disclosure": "Usishiriki kamwe nenosiri au nambari za muda."
     },
     "support": {
       "title": "Huduma kwa wateja",
@@ -573,7 +573,7 @@
       "kExt": "Akaunti ya benki ya nje",
       "name": "Jina la mlengwa",
       "bank": "Jina la benki",
-      "routing": "Msimbo wa ABA routing (au SIM- katika sandbox)",
+      "routing": "Msimbo wa ABA routing",
       "acctNum": "Namba ya akaunti",
       "target": "Akaunti yako unayopeleka",
       "addBtn": "Ongeza mlengwa",
@@ -678,7 +678,7 @@
     "country": "Chagua nchi sahihi.",
     "address": "Tafadhali weka anwani yako kamili ya makazi.",
     "amount": "Andika kiasi sahihi zaidi ya sifuri (desimali 2 hivi).",
-    "routing": "Andika msimbo wa ABA routing sahihi (au SIM- katika sandbox).",
+    "routing": "Andika msimbo wa ABA routing sahihi.",
     "code": "Andika nambari sahihi.",
     "text": "Tafadhali angalia neno hili."
   },
@@ -814,5 +814,9 @@
     "notifSupportBody": "Ombi lako la usaidizi limeandikwa.",
     "notifWelcomeTitle": "Karibu kwenye Seattle Harbor Bank",
     "notifWelcomeBody": "Barua pepe yako imethibitishwa na akaunti yako ya daftari iko tayari."
+  },
+  "chat": {
+    "report": "Ripoti tatizo",
+    "escalated": "Hili limepelekwa mara moja kwa timu yetu ya usaidizi. Tafadhali tunza nambari yako ya kumbukumbu."
   }
 }

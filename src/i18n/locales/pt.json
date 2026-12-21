@@ -148,7 +148,7 @@
       "p2": "Bloquear, desbloquear e ajustar limites",
       "p3": "Substituições enviadas aos adaptadores do emissor",
       "warnTitle": "Emissão de cartões: não ligada por predefinição",
-      "warnBody": "Os cartões nunca são mostrados como emitidos sem um registo ativo de um emissor real (ou do simulador sandbox isolado).",
+      "warnBody": "Os cartões nunca são mostrados como emitidos sem um registo ativo de um emissor real.",
       "cta": "Ver controlos de cartões"
     },
     "online": {
@@ -203,8 +203,8 @@
       "tag": "Compromisso de transparência",
       "t1": "Sem depoimentos inventados",
       "b1": "Os depoimentos só são publicados com consentimento verificado na base de dados.",
-      "t2": "Sem falsos $800,000",
-      "b2": "Esse valor existe apenas em contas sandbox simuladas claramente identificadas.",
+      "t2": "Sem saldos inventados",
+      "b2": "Os saldos vêm apenas de lançamentos confirmados — as contas nunca começam com dinheiro presumido.",
       "t3": "Sem prémios nem parcerias falsas",
       "b3": "Os prémios contam apenas registos verificados (atualmente nenhum).",
       "emptyLabel": "Testemunhos de clientes verificados",
@@ -212,7 +212,7 @@
     },
     "faq": {
       "title": "Perguntas frequentes",
-      "sub": "Respostas diretas sobre contas, pagamentos, cartões e sandbox.",
+      "sub": "Respostas diretas sobre contas, pagamentos, cartões.",
       "q1": "A Seattle Harbor Bank é um banco licenciado?",
       "a1": "Não. É uma plataforma de software bancário que pode ligar a bancos autorizados, mas não é um banco licenciado nem tem seguro FDIC.",
       "q2": "Porque começa uma conta nova com $0.00?",
@@ -220,7 +220,7 @@
       "q3": "O que é o Sandbox Explorer?",
       "a3": "Em desenvolvimento local ativado, cria uma conta simulada isolada com $800,000.00 simulados e 21 lançamentos claramente marcados como não reais.",
       "q4": "Os cartões são cartões reais emitidos?",
-      "a4": "Não são mostrados como emitidos até ligar um emissor real. O sandbox cria apenas cartões de teste não funcionais.",
+      "a4": "Não são mostrados como emitidos até ligar um emissor real.",
       "q5": "Como funcionam as transferências e os pagamentos?",
       "a5": "Transferências internas liquidam de imediato. Pagamentos externos ficam pendentes junto do banco até confirmação por webhook.",
       "q6": "Mudar de país muda o meu dinheiro?",
@@ -250,7 +250,7 @@
     "legal": "Termos e divulgações",
     "rights": "Todos os direitos reservados.",
     "openDashboard": "Abrir painel",
-    "disclosure": "Esta aplicação é software bancário, não um banco licenciado nem segurado pela FDIC. Pagamentos reais e emissão de cartões exigem fornecedores autorizados. Saldos e cartões sandbox são simulações."
+    "disclosure": "Esta aplicação é software bancário, não um banco licenciado nem segurado pela FDIC. Pagamentos reais e emissão de cartões exigem fornecedores autorizados."
   },
   "pages": {
     "personal": {
@@ -299,7 +299,7 @@
       "f3t": "Integridade financeira",
       "f3": "Triggers do PostgreSQL impõem lançamentos equilibrados e linhas imutáveis.",
       "cta": "Iniciar sessão com segurança",
-      "disclosure": "Nunca partilhe palavras-passe ou códigos únicos. Dados sandbox não têm valor monetário."
+      "disclosure": "Nunca partilhe palavras-passe ou códigos únicos."
     },
     "support": {
       "title": "Apoio ao cliente",
@@ -573,7 +573,7 @@
       "kExt": "Conta bancária externa",
       "name": "Nome do beneficiário",
       "bank": "Nome do banco",
-      "routing": "ABA routing (ou código SIM- no sandbox)",
+      "routing": "ABA routing",
       "acctNum": "Número de conta",
       "target": "A sua conta de destino",
       "addBtn": "Adicionar beneficiário",
@@ -678,7 +678,7 @@
     "country": "Selecione um país válido.",
     "address": "Indique a sua morada completa.",
     "amount": "Introduza um montante positivo válido (até 2 casas decimais).",
-    "routing": "Introduza um código ABA válido (ou SIM- no sandbox).",
+    "routing": "Introduza um código ABA válido.",
     "code": "Introduza um código válido.",
     "text": "Verifique este campo de texto."
   },
@@ -814,5 +814,9 @@
     "notifSupportBody": "O seu pedido de apoio foi registado.",
     "notifWelcomeTitle": "Bem-vindo à Seattle Harbor Bank",
     "notifWelcomeBody": "O seu e-mail está verificado e a conta pessoal pronta."
+  },
+  "chat": {
+    "report": "Reportar um problema",
+    "escalated": "Isto foi escalado de imediato para a nossa equipa de apoio. Guarde o seu número de referência."
   }
 }
