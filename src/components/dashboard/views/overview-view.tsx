@@ -2,7 +2,7 @@
 
 import { useEffect, useState } from 'react';
 import Link from 'next/link';
-import { ArrowLeftRight, Send, CreditCard, FileText, CheckCircle2, ArrowUpRight, ArrowDownRight, Banknote } from 'lucide-react';
+import { ArrowLeftRight, Send, CreditCard, FileText, ArrowUpRight, ArrowDownRight, Banknote } from 'lucide-react';
 import { useApp } from '@/components/app-provider';
 import { apiFetch, errorMessage } from '@/lib/client-api';
 import { accountTypeLabel, txKindLabel, type AccountSummary, type TxItem } from '../shared';
@@ -83,14 +83,7 @@ export default function OverviewView() {
           </p>
           <LiveDateTime timeZone={data.user.timezone} testId="overview-clock" className="mt-1 block text-xs font-semibold tabular-nums text-navy-500" />
         </div>
-        <div className="flex items-center gap-2 text-xs font-semibold text-emerald-700">
-          {data.totals.allReconciled && (
-            <span className="badge bg-emerald-100 text-emerald-800">
-              <CheckCircle2 className="h-3 w-3" aria-hidden="true" />
-              {dict.dash.accounts.reconciled}
-            </span>
-          )}
-        </div>
+   
       </div>
 
       {/* Hero balance + KPI grid */}
@@ -98,7 +91,7 @@ export default function OverviewView() {
         <div className="harbor-hero-bg relative overflow-hidden rounded-3xl p-6 text-white shadow-soft sm:p-7">
           <div className="flex flex-wrap items-center justify-between gap-2">
             <p className="flex items-center gap-2 text-xs font-bold uppercase tracking-widest text-gold-300">
-              {dict.dash.overview.totalAvailable}
+              AVAILABLE BALANCE
               <span className="inline-flex items-center gap-1.5 rounded-full bg-emerald-400/20 px-2 py-0.5 text-[10px] font-extrabold uppercase tracking-wider text-emerald-300" data-testid="account-active-badge">
                 <span className="h-2 w-2 animate-pulse rounded-full bg-emerald-400" aria-hidden="true" />
                 {dict.common.active}
