@@ -75,23 +75,23 @@
   },
   "home": {
     "hero": {
-      "eyebrow": "Programu ya benki inayotegemea daftari kuu",
+      "eyebrow": "Everyday banking, clear and secure",
       "title": "Uwazi wa kibenki kwa dunia ya kisasa",
-      "sub": "Jukwaa la benki lenye daftari maradufu lisilobadilika, usalama wa hatua mbili (2FA) na rekodi halisi kwenye PostgreSQL. Fedha za nje hupokelewa au kutolewa tu baada ya mtoa huduma aliyekubaliwa kuthibitisha kupitia webhook.",
+      "sub": "A calm, secure banking experience with a clear record of every transaction. External money movement settles only when your authorized banking provider confirms it.",
       "primary": "Fungua akaunti",
       "secondary": "Ingia",
       "sandbox": "Jaribu Sandbox",
-      "t1": "Daftari kuu lisilobadilika",
-      "t2": "Ulinzi wa 2FA wa TOTP",
+      "t1": "Balanced, accurate records",
+      "t2": "Two-factor sign-in protection",
       "t3": "Lugha 14 na Kiarabu RTL",
       "previewLabel": "Muhtasari wa akaunti",
-      "previewNote": "Salio lililolingana na daftari kuu"
+      "previewNote": "Available balance"
     },
     "intro": {
-      "title": "Imejengwa kwa nidhamu ya daftari maradufu",
-      "sub": "Seattle Harbor Bank ni programu ya benki yenye hifadhi halisi ya PostgreSQL, vitendo vinavyokubaliana na sheria na kumbukumbu za uhasibu zinazoongezwa tu.",
-      "p1": "Kila rekodi inalingana senti kwa senti",
-      "p2": "Mistari ya daftari kuu haiwezi kubadilishwa wala kufutwa",
+      "title": "Clear records you can trust",
+      "sub": "Seattle Harbor Bank keeps careful, accurate records of every transaction, with verified sign-in and protected access to your accounts.",
+      "p1": "Every transaction is recorded accurately",
+      "p2": "Posted records cannot be changed or deleted",
       "p3": "Fedha za nje hupokelewa au kutolewa tu baada ya uthibitisho wa mtoa huduma"
     },
     "personal": {
@@ -100,53 +100,53 @@
       "f1": "Akaunti ya sasa",
       "b1": "Akaunti halisi hufunguliwa na $0.00 na huongezeka tu kwa amana zilizothibitishwa na uhamisho halali.",
       "f2": "Malengo ya akiba",
-      "b2": "Unganisha malengo yako na salio halisi la daftari kuu bila ahadi za riba zisizothibitishwa.",
+      "b2": "Organize savings accounts with goals linked directly to your savings.",
       "f3": "Taarifa zenye uwazi",
       "b3": "Pakua taarifa sahihi za PDF na CSV zenye salio linalokumbana kwenye kila mstari.",
       "cta": "Huduma kwa binafsi"
     },
     "business": {
       "title": "Muundo wa programu kwa biashara zenye matarajio",
-      "sub": "Daftari kuu nyingi za akaunti, orodha za walengwa na mfuatano wa ukaguzi kwa shughuli za biashara.",
-      "f1": "Daftari tofauti za biashara",
+      "sub": "Separate accounts for each part of your business, with clear records and controls for your team.",
+      "f1": "Separate business accounts",
       "b1": "Fungua akaunti maalumu za biashara zenye ufuatiliaji wa kujitegemea.",
       "f2": "Udhibiti wa walengwa",
-      "b2": "Kagua taarifa za benki kupitia mtoa huduma kabla ya malipo ya nje.",
+      "b2": "Beneficiary details are carefully checked before any external payout.",
       "f3": "Rekodi tayari kwa ukaguzi",
-      "b3": "Kumbukumbu zisizobadilika huandika kila kitendo cha kiutawala.",
+      "b3": "A secure record of important activity is kept for every account.",
       "cta": "Huduma kwa biashara"
     },
     "checking": {
       "title": "Akaunti zinazolingana senti kwa senti",
-      "sub": "Salio hulinganishwa na daftari kuu, wakati fedha zinazosimamishwa kwa muda (holds) hupunguza kiasi kinachopatikana.",
+      "sub": "Your current and available balances always match your confirmed transactions, and pending holds reduce available funds.",
       "p1": "Salio la sasa na linalopatikana pembezoni mwa mwingine",
       "p2": "Mabadiliko ya malipo yanayoonekana papo hapo",
       "p3": "Nambari ya rejea kamili kwenye kila mstari"
     },
     "savings": {
       "title": "Akaunti zilizoundwa kwa ajili ya malengo yako",
-      "sub": "Tenganisha akiba na matumizi ya kila siku na uunganishe malengo na salio halisi la akaunti yako ya akiba.",
-      "p1": "Akaunti maalumu za akiba kwenye daftari kuu",
+      "sub": "Keep savings separate from daily spending and link savings goals to your real savings balances.",
+      "p1": "Dedicated savings accounts",
       "p2": "Uhamisho wa papo hapo kati ya akaunti zako",
       "p3": "Maendeleo yanayoonekana kwa kila lengo la akiba"
     },
     "benefits": {
-      "title": "Faida unazoweza kuona wazi",
+      "title": "Benefits you can see and trust",
       "t1": "Uhamisho wa ndani wa papo hapo",
-      "b1": "Uhamisho kati ya akaunti zako hufanyika papo hapo na salama kwenye daftari kuu.",
+      "b1": "Transfers between your own accounts complete instantly and are recorded right away.",
       "t2": "Hali za malipo zenye ukweli",
-      "b2": "Malipo ya nje hubaki kusubiri uthibitisho wa mtoa huduma kupitia webhook yenye saini.",
-      "t3": "Lugha na mila za dunia nzima",
-      "b3": "Nchi na lugha unazochagua kamwe hazibadilishi pesa yako au sarafu yako.",
+      "b2": "External payments stay pending until your provider confirms them.",
+      "t3": "Available worldwide",
+      "b3": "Country and language preferences never affect your money.",
       "t4": "Udhibiti wa usalama wa kadi",
-      "b4": "Simamisha kadi, badilisha vikomo na linda taarifa kwa uthibitisho wa ziada."
+      "b4": "Freeze cards, adjust limits and protect details with extra confirmation."
     },
     "cards": {
-      "title": "Usimamizi wa kadi unaotegemea programu halisi za watoa kadi",
-      "sub": "Orodha ya kadi, vikomo na rekodi zilizofichwa kwa usalama.",
+      "title": "Card controls with honest status",
+      "sub": "Physical, virtual and debit card records with masked numbers by default and clear controls.",
       "p1": "Namba zinafichwa mpaka uthibitisho wa hivi karibuni",
       "p2": "Simamisha, funguwa simamisho na badilisha vikomo",
-      "p3": "Hakuna mtoa kadi halisi aliyeunganishwa. Ombi lako limehifadhiwa kama ombi la PENDING ambalo halijatolewa.",
+      "p3": "Replacement requests handled through your card provider",
       "warnTitle": "Hali ya kutoa kadi: Mtoa kadi halisi hajaunganishwa",
       "warnBody": "Hakuna mtoa kadi halisi aliyeunganishwa. Ombi lako limehifadhiwa kama ombi la PENDING ambalo halijatolewa.",
       "cta": "Tazama usimamizi wa kadi"
@@ -154,7 +154,7 @@
     "online": {
       "title": "Dashibodi inayofanya kazi vizuri kwenye kila skrini",
       "sub": "Mpangilio unaobadilika kulingana na skrini, rafiki kwa kugusa na upataji rahisi kwenye simu, kompyuta kibao na kompyuta.",
-      "p1": "Kiolesura cha simu kisichosogea pembeni",
+      "p1": "Mobile menu that fits any screen",
       "p2": "Mapinduzi laini na vichujio vya haraka",
       "mTitle": "Udhibiti popote ulipo",
       "mBody": "Hamisha pesa ndani ya akaunti zako, simamisha kadi, soma arifa na pakua taarifa kutoka kwenye kifaa chochote."
@@ -167,11 +167,11 @@
       "p3": "Kubadilisha nchi kamwe hubadilishi sarafu au pesa yako",
       "lLabel": "Lugha 14 za kiolesura",
       "cLabel": "Nchi 249 unazoweza kuchagua",
-      "note": "Malipo kuvuka mipaka yanahitaji mtoa huduma aliyeidhinishwa na webhook zenye saini."
+      "note": "Cross-border payouts require a live, authorized provider."
     },
     "marquee": {
-      "label": "Milango na teknolojia za jukwaa",
-      "note": "Alama za asili zinazowakilisha uwezo na teknolojia huria — si ushuhuda wa benki wala washirika."
+      "label": "Scroll to explore",
+      "note": "Clear records, protected sign-in and honest balances — the way banking should feel."
     },
     "stats": {
       "title": "Malengo yaliyo mbele yetu",
@@ -186,16 +186,16 @@
     },
     "security": {
       "title": "Ulinzi wa tabaka nyingi katika kila ngazi",
-      "sub": "Ulinzi wa usalama upo kwenye seva na kwenye msingi wa data, si kwenye kivinjari pekee.",
+      "sub": "Layered protection for your account, your sign-in and your money.",
       "t1": "Uthibitishaji wa hatua mbili",
       "b1": "Nambari za muda mfupi (TOTP) na nambari za uhuja za kutumika mara moja tu.",
       "t2": "Usimbaji nambari na ulinzi wa nenosiri",
-      "b2": "Usimbaji wa nenosiri kwa BCrypt na usimbaji wa taarifa nyeti kwa AES-256-GCM.",
-      "t3": "Ulinzi wa CSRF na mipango ya kupunguza ombi tele",
-      "b3": "Tokeni za CSRF, ukaguzi wa asili ya ombi (origin) na mipaka inayohifadhiwa kwenye msingi wa data.",
-      "t4": "Kumbukumbu za ukaguzi na uthibitisho mpya",
-      "b4": "Kumbukumbu zisizobadilika na uthibitisho wa nenosiri au 2FA kwa vitendo visivyo salama.",
-      "note": "Kurasa na API zilizolindwa huhakikisha umiliki wa mtumiaji kwenye kila ombi."
+      "b2": "Strong password protection and encrypted sensitive details.",
+      "t3": "Protection from abuse",
+      "b3": "Protection against forged requests and too many attempts.",
+      "t4": "Activity record & extra confirmation",
+      "b4": "A secure activity record and extra confirmation for sensitive actions.",
+      "note": "Your session is checked on every protected page and request."
     },
     "trust": {
       "title": "Uaminifu uliojengwa juu ya uwazi",
@@ -204,7 +204,7 @@
       "t1": "Hakuna ushuhuda bandia",
       "b1": "Ushuhuda huonekana tu ikiwa ridhaa ya mteja imethibitishwa kwenye msingi wa data.",
       "t2": "Hakuna salio la kubuni",
-      "b2": "Salio hutokana na maingizo yaliyothibitishwa pekee — akaunti huanza kamwe kwa pesa inayodhaniwa.",
+      "b2": "Balances come only from confirmed transactions — accounts never start with assumed money.",
       "t3": "Hakuna tuzo wala ushirika bandia",
       "b3": "Tuzo huhesabiwa kutoka tu kwa rekodi zilizothibitishwa (kwa sasa hatudai hata moja).",
       "emptyLabel": "Ushuhuda halisi wa wateja uliothibitishwa",
@@ -214,15 +214,15 @@
       "title": "Maswali yanayoulizwa mara kwa mara",
       "sub": "Majibu moja kwa moja kuhusu akaunti, pesa, kadi.",
       "q1": "Je, Seattle Harbor Bank ni benki yenye leseni?",
-      "a1": "Hapana. Hii ni jukwaa la programu ya kifedha ambalo linaweza kuunganishwa na benki halisi kupitia viunganishi (adapters), lakini si benki yenye leseni yenyewe wala inalindwa na bima ya FDIC.",
+      "a1": "No. This is banking software that can connect to licensed providers, but it is not itself a chartered or FDIC-insured bank.",
       "q2": "Kwa nini akaunti mpya huanza na $0.00?",
-      "a2": "Akaunti halisi kamwe hazipewi pesa za kubuni. Amana huonekana tu baada ya mtoa huduma kuthibitisha kupitia webhook yenye saini na kuandikwa kwenye daftari.",
+      "a2": "Real accounts never receive fabricated funds. Deposits appear only after an authorized provider confirms settlement and the entry is recorded.",
       "q3": "Sandbox Explorer ni nini?",
-      "a3": "Katika mazingira ya maendeleo ambapo imewezeshwa, huunda akaunti ya kujaribu iliyotengwa yenye $800,000.00 za simulizi na rekodi 21 zilizo na lebo wazi za si halisi.",
+      "a3": "Where enabled in local development, it creates an isolated simulated account holding exactly $800,000.00 in simulated funds and 21 clearly labeled non-real transactions.",
       "q4": "Je, kadi hizi ni kadi halisi zilizotolewa?",
       "a4": "Hakuna mtoa kadi halisi aliyeunganishwa. Ombi lako limehifadhiwa kama ombi la PENDING ambalo halijatolewa.",
       "q5": "Uhamishaji na malipo hufanya kazi vipi?",
-      "a5": "Uhamishaji kati ya akaunti zako hufanyika papo hapo. Malipo ya nje hupelekwa kwa mtoa huduma wako wa benki na kusubiri uthibitisho kupitia webhook kabla ya kukamilika.",
+      "a5": "Internal transfers between your own accounts settle immediately. External payments wait until your provider confirms them.",
       "q6": "Je, kubadilisha nchi hubadilisha pesa yangu?",
       "a6": "Kamwe. Kubadilisha nchi au lugha hubadilisha tu mpangilio wa tarehe, majira na lugha."
     },
@@ -238,7 +238,7 @@
       "title": "Wasiliana nasi",
       "sub": "Una swali kuhusu jukwaa, viunganishi au uwezo wake? Tutumie ujumbe.",
       "cta": "Tuma ujumbe",
-      "note": "Ujumbe huhifadhiwa salama kwenye PostgreSQL pamoja na nambari ya rejea.",
+      "note": "Messages are stored securely with a tracking reference.",
       "title2": "Fomu ya ujumbe"
     }
   },
@@ -255,7 +255,7 @@
   "pages": {
     "personal": {
       "title": "Huduma kwa binafsi",
-      "sub": "Dhibiti akaunti za sasa na za akiba, tenganisha salio la sasa na salio linalopatikana, kisha fuatilia kila muamala.",
+      "sub": "Personal checking, savings and everyday money management with a clear record of every transaction.",
       "f1t": "Akaunti ya sasa",
       "f1": "Akaunti halisi hufunguliwa na $0.00 na huongezeka tu kwa amana zilizothibitishwa na uhamisho halali.",
       "f2t": "Malengo ya akiba",
@@ -267,11 +267,11 @@
     },
     "business": {
       "title": "Huduma kwa biashara",
-      "sub": "Daftari kuu nyingi za akaunti, orodha za walengwa na mfuatano wa ukaguzi kwa shughuli za biashara.",
-      "f1t": "Daftari tofauti za biashara",
-      "f1": "Fungua akaunti maalumu za biashara zenye ufuatiliaji wa kujitegemea.",
+      "sub": "Account structures for companies, teams and builders.",
+      "f1t": "Business accounts",
+      "f1": "Open separate business accounts with unique account numbers and independent balances.",
       "f2t": "Udhibiti wa walengwa",
-      "f2": "Kagua taarifa za benki kupitia mtoa huduma kabla ya malipo ya nje.",
+      "f2": "External transfers and bills wait in pending status until your provider confirms settlement.",
       "f3t": "Rekodi tayari kwa ukaguzi",
       "f3": "Kumbukumbu zisizobadilika huandika kila kitendo cha kiutawala.",
       "cta": "Huduma kwa biashara",
@@ -279,11 +279,11 @@
     },
     "about": {
       "title": "Kuhusu sisi",
-      "sub": "Uhandisi mwaminifu kwa programu ya benki ya mtandaoni.",
+      "sub": "A straightforward approach to online banking.",
       "f1t": "Ukweli kabla ya mapambo",
       "f1": "Hatuaonyeshi kamwe salio lisilothibitishwa, wateja wa kubuni, tuzo za kubuni au kadi ambazo hazijatolewa kama halisi.",
-      "f2t": "Viunganishi visivyotegemea mtoa huduma mmoja",
-      "f2": "Viunganishi safi hutenga API za benki na kadi na mahesabu ya daftari maradufu.",
+      "f2t": "Secure, checked connections",
+      "f2": "Our banking and card services are connected through secure, carefully checked processes.",
       "f3t": "Inafikika kila mahali duniani",
       "f3": "Lugha 14 kamili ikijumuisha Kiarabu RTL, Kiyoruba, Kiigbo, Kihausa na Kiswahili.",
       "cta": "Fungua akaunti",
@@ -291,13 +291,13 @@
     },
     "security": {
       "title": "Usalama na ulinzi dhidi ya udanganyifu",
-      "sub": "Jinsi akaunti, vikao, data na rekodi za uhasibu vinavyolindwa.",
+      "sub": "How your accounts, sign-in and data are protected.",
       "f1t": "Ulinzi wa akaunti",
-      "f1": "Uthibitisho wa barua pepe kabla ya kuingia, kuzuia majaribio mengi yasiyofanikiwa, usimbaji BCrypt na TOTP.",
+      "f1": "Email verification, temporary lockout after repeated failed attempts, strong password protection and two-factor authentication.",
       "f2t": "Ulinzi wa taarifa",
-      "f2": "Namba za akaunti na taarifa za benki zimesimbwa kwa AES-256-GCM na zimefichwa kwenye violesura.",
+      "f2": "Sensitive account details are encrypted and masked in responses.",
       "f3t": "Utu halisi wa kifedha",
-      "f3": "Kanuni za PostgreSQL hulazimisha daftari kulingana, mistari isiyobadilika na kumbukumbu zisizofutwa.",
+      "f3": "Balanced, unchangeable records and a secure activity log protect every transaction.",
       "cta": "Ingia kwa usalama",
       "disclosure": "Usishiriki kamwe nenosiri au nambari za muda."
     },
@@ -406,7 +406,8 @@
       "profile": "Wasifu",
       "security": "Usalama",
       "support": "Huduma kwa wateja",
-      "logout": "Toka"
+      "logout": "Toka",
+      "loan": "Mikopo"
     },
     "c": {
       "welcomeBack": "Karibu tena",
@@ -426,7 +427,13 @@
       "typeChecking": "Akaunti ya sasa",
       "typeSavings": "Akaunti ya akiba",
       "typeBusiness": "Akaunti ya biashara",
-      "memo": "Kumbusho / sababu"
+      "memo": "Kumbusho / sababu",
+      "hideBalance": "Ficha salio",
+      "showBalance": "Onyesha salio",
+      "printReceipt": "Chapisha risiti",
+      "shareWhatsApp": "WhatsApp",
+      "shareTelegram": "Telegram",
+      "shareReceipt": "Shiriki risiti"
     },
     "overview": {
       "title": "Muhtasari",
@@ -627,7 +634,14 @@
       "postal": "Namba ya posta",
       "save": "Hifadhi mabadiliko",
       "saved": "Wasifu umebadilishwa.",
-      "info": "Taarifa za akaunti"
+      "info": "Taarifa za akaunti",
+      "nickname": "Jina la utani (hiari)",
+      "newEmail": "Anwani ya barua pepe mpya",
+      "emailHint": "Tunatuma kiungo cha uthibitisho kwa anwani mpya. Barua pepe yako ya sasa itabaki hai hadi uthibitishe mpya.",
+      "emailCurrentPw": "Nenosiri la sasa",
+      "emailSendVerify": "Tuma barua pepe ya uthibitisho",
+      "emailPending": "Barua pepe ya uthibitisho imetumwa. Thibitisha kupitia kiungo katika barua pepe hiyo kukamilisha mabadiliko.",
+      "emailPendingLabel": "Barua pepe mpya inayosubiri"
     },
     "sec": {
       "title": "Usalama",
@@ -667,6 +681,30 @@
       "reopen": "Fungua tena tiketi",
       "empty": "Hakuna tiketi za usaidizi bado.",
       "team": "Timu ya usaidizi"
+    },
+    "loan": {
+      "title": "Mikopo",
+      "sub": "Omba mkopo. Maombi yanakaguliwa na timu yetu — kuomba hakuhakikishii idhini au ufadhili.",
+      "amount": "Kiasi kinachoombwa (USD)",
+      "purpose": "Madhumuni (hiari)",
+      "account": "Akaunti iliyounganishwa",
+      "applyBtn": "Wasilisha ombi la mkopo",
+      "notApproved": "Haijaidhinishwa kwa sasa. Ombi lako linakaguliwa.",
+      "submitted": "Ombi la mkopo limewasilishwa.",
+      "yours": "Maombi yako",
+      "statusSubmitted": "Imewasilishwa",
+      "statusReview": "Inakaguliwa",
+      "statusNotApproved": "Haijaidhinishwa kwa sasa",
+      "adminTitle": "Maombi ya mkopo (admin)",
+      "adminEdit": "Hariri ombi",
+      "saveAdmin": "Hifadhi mabadiliko",
+      "saved": "Ombi la mkopo limesasishwa.",
+      "adminNote": "Dokezo la ndani (mmiliki pekee)",
+      "applicant": "Jina la mwombaji",
+      "acctNumber": "Nambari ya akaunti",
+      "address": "Anwani",
+      "empty": "Bado hujaomba mkopo.",
+      "amountInvalid": "Weka kiasi halali kikubwa kuliko $0.00."
     }
   },
   "validation": {

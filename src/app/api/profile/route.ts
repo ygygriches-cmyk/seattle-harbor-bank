@@ -1,7 +1,10 @@
 import { db } from '@/lib/db';
 import { apiRoute, parseJsonBody } from '@/lib/api';
 import { auditLog, requireAuth } from '@/lib/auth';
-import { normalizePhone } from '@/lib/validation';
+import { normalizePhone, emailSchema, cleanText } from '@/lib/validation';
+import { verifyPassword } from '@/lib/crypto';
+import { issueVerificationToken } from '@/lib/auth-tokens';
+import { sendAuthEmail } from '@/lib/email';
 import { ApiError } from '@/lib/errors';
 import { getCountry, isCountryCode } from '@/lib/countries';
 
@@ -19,6 +22,8 @@ export const GET = apiRoute(async (req) => {
     profile: {
       id: user.id,
       fullName: user.fullName,
+      nickname: user.nickname || '',
+      pendingEmail: user.pendingEmail || null,
       email: user.email,
       emailVerifiedAt: user.emailVerifiedAt?.toISOString() ?? null,
       phone: user.phone,
@@ -105,7 +110,54 @@ export const PATCH = apiRoute(async (req) => {
     }
   }
 
+  if (body.nickname !== undefined) {
+    const nickname = typeof body.nickname === 'string' ? cleanText(body.nickname, 40) : '';
+    if (nickname.length > 40) {
+      throw new ApiError(400, 'VALIDATION_FAILED', { fieldErrors: { nickname: 'validationText' } });
+    }
+    data.nickname = nickname || null;
+  }
+
+  // Verified email change: never switch the sign-in email until the new
+  // address confirms via the emailed link (see /api/auth/verify-email).
+  let emailChange: { newEmail: string; devPath?: string } | null = null;
+  if (body.email !== undefined) {
+    const parsed = emailSchema.safeParse(body.email);
+    if (!parsed.success) {
+      throw new ApiError(400, 'VALIDATION_FAILED', { fieldErrors: { email: 'validationEmail' } });
+    }
+    const newEmail = parsed.data;
+    if (newEmail !== user.email.toLowerCase()) {
+      const clash = await db().user.findUnique({ where: { email: newEmail }, select: { id: true } });
+      if (clash && clash.id !== user.id) throw new ApiError(409, 'EMAIL_ALREADY_REGISTERED');
+      const currentPassword = typeof body.currentPassword === 'string' ? body.currentPassword : '';
+      if (!currentPassword || !(await verifyPassword(currentPassword, user.passwordHash))) {
+        throw new ApiError(403, 'INVALID_CURRENT_PASSWORD', { fieldErrors: { currentPassword: 'validationRequired' } });
+      }
+      emailChange = { newEmail };
+      data.pendingEmail = newEmail;
+    }
+  }
+
   const updated = await db().user.update({ where: { id: user.id }, data: data as never });
+
+  if (emailChange) {
+    const token = await issueVerificationToken({ userId: user.id, email: emailChange.newEmail, type: 'EMAIL_VERIFICATION' });
+    try {
+      const sent = await sendAuthEmail({ to: emailChange.newEmail, token, kind: 'verify' });
+      if (sent.devPath) emailChange.devPath = sent.devPath;
+    } catch {
+      await db().user.update({ where: { id: user.id }, data: { pendingEmail: null } }).catch(() => undefined);
+      throw new ApiError(502, 'EMAIL_DELIVERY_FAILED');
+    }
+    await auditLog({
+      userId: user.id,
+      action: 'PROFILE_EMAIL_CHANGE_REQUESTED',
+      entityType: 'User',
+      entityId: user.id,
+      metadata: { pendingEmail: emailChange.newEmail },
+    });
+  }
   await auditLog({
     userId: user.id,
     action: 'PROFILE_UPDATED',
@@ -116,8 +168,12 @@ export const PATCH = apiRoute(async (req) => {
 
   return {
     ok: true,
+    ...(emailChange ? { emailChangePending: true, pendingEmail: emailChange.newEmail, ...(emailChange.devPath ? { devPath: emailChange.devPath } : {}) } : {}),
     profile: {
       fullName: updated.fullName,
+      nickname: updated.nickname || '',
+      pendingEmail: updated.pendingEmail || null,
+      email: updated.email,
       phone: updated.phone,
       country: updated.country,
       language: updated.language,

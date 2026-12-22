@@ -75,23 +75,23 @@
   },
   "home": {
     "hero": {
-      "eyebrow": "Kontoführungssystem der nächsten Generation",
+      "eyebrow": "Alltägliches Banking, klar und sicher",
       "title": "Bankensoftware mit kompromissloser Klarheit.",
-      "sub": "Ein hochwertiges Banking-Erlebnis mit unveränderlichem Doppelbuchhaltungssystem, Zwei-Faktor-Schutz und echten Datenbankdaten. Externe Zahlungen werden erst mit Bestätigung Ihres Bankanbieters wirksam.",
+      "sub": "Ein ruhiges, sicheres Bankerlebnis mit einer klaren Aufzeichnung jeder Transaktion. Externes Geld wird nur dann gebucht, wenn Ihr autorisierter Anbieter dies bestätigt.",
       "primary": "Konto eröffnen",
       "secondary": "Anmelden",
       "sandbox": "Sandbox testen",
-      "t1": "Unveränderliches Kontoblatt in doppelter Buchführung",
-      "t2": "TOTP-Zwei-Faktor-Schutz",
+      "t1": "Ausgeglichene, genaue Aufzeichnungen",
+      "t2": "Schutz durch Zwei-Faktor-Anmeldung",
       "t3": "14 Sprachen, Arabisch RTL",
       "previewLabel": "Kontoübersicht",
-      "previewNote": "Buchungstechnisch geprüfter Saldo"
+      "previewNote": "Verfügbares Guthaben"
     },
     "intro": {
-      "title": "Auf Buchhaltungsdisziplin gebaut",
-      "sub": "Seattle Harbor Bank ist Banking-Software mit echter PostgreSQL-Speicherung, geprüften Sitzungen und manipulationssicheren Buchungssätzen.",
-      "p1": "Jede Buchung ist auf den Cent ausgeglichen",
-      "p2": "Buchungszeilen lassen sich weder ändern noch löschen",
+      "title": "Klare Aufzeichnungen, denen Sie vertrauen können",
+      "sub": "Seattle Harbor Bank führt sorgfältige, genaue Aufzeichnungen jeder Transaktion, mit verifizierter Anmeldung und geschütztem Zugang zu Ihren Konten.",
+      "p1": "Jede Transaktion wird genau aufgezeichnet",
+      "p2": "Gebuchte Aufzeichnungen können nicht geändert oder gelöscht werden",
       "p3": "Externe Gelder fließen erst nach Bestätigung des Anbieters"
     },
     "personal": {
@@ -100,15 +100,15 @@
       "f1": "Girokonto",
       "b1": "Echte Konten starten mit $0.00 und wachsen nur durch bestätigte Gutschriften und interne Überweisungen.",
       "f2": "Sparziele",
-      "b2": "Verknüpfen Sie Sparziele direkt mit echten Kontoständen im Hauptbuch.",
+      "b2": "Organisieren Sie Sparkonten mit Zielen, die direkt mit Ihrem Ersparten verbunden sind.",
       "f3": "Klare Kontoauszüge",
       "b3": "Laden Sie exakte PDF- und CSV-Auszüge mit fortlaufendem Saldo herunter.",
       "cta": "Privatkunden"
     },
     "business": {
       "title": "Softwarearchitektur für ehrgeizige Unternehmen",
-      "sub": "Mehrkonten-Hauptbücher, Begünstigtenverwaltung und Prüfpfade für Geschäftsprozesse.",
-      "f1": "Getrennte Firmenkonten",
+      "sub": "Getrennte Konten für jeden Teil Ihres Unternehmens, mit klaren Aufzeichnungen und Kontrollen für Ihr Team.",
+      "f1": "Getrennte Geschäftskonten",
       "b1": "Eröffnen Sie eigene Geschäftskonten mit isolierter Saldenverwaltung.",
       "f2": "Begünstigtenkontrolle",
       "b2": "Prüfen Sie Kontodaten über Anbieter-Adapter vor externen Auszahlungen.",
@@ -118,22 +118,22 @@
     },
     "checking": {
       "title": "Konten, die auf den Cent abgestimmt sind",
-      "sub": "Saldi werden laufend mit Soll- und Habenbuchungen abgeglichen; aktive Reservierungen mindern das verfügbare Guthaben.",
+      "sub": "Ihre aktuellen und verfügbaren Guthaben stimmen immer mit Ihren bestätigten Transaktionen überein, und ausstehende Vormerkungen reduzieren das verfügbare Guthaben.",
       "p1": "Gebuchter und verfügbarer Saldo nebeneinander",
       "p2": "Aktive Reservierungen sofort sichtbar",
       "p3": "Aussagekräftige Referenz in jeder Zeile"
     },
     "savings": {
       "title": "Gezielt sparen für Ihre Ziele",
-      "sub": "Trennen Sie Ihr Sparguthaben vom Alltag und verknüpfen Sie Ziele mit echten Ledger-Salden.",
-      "p1": "Eigene Sparkonten im Hauptbuch",
+      "sub": "Halten Sie Ersparnisse getrennt von täglichen Ausgaben und verknüpfen Sie Sparziele mit Ihren echten Guthaben.",
+      "p1": "Dedizierte Sparkonten",
       "p2": "Sofortige Überweisungen zwischen Ihren Konten",
       "p3": "Anschaulicher Fortschritt für jedes Sparziel"
     },
     "benefits": {
       "title": "Nachprüfbare Vorteile",
       "t1": "Sofortige interne Überweisungen",
-      "b1": "Überweisungen zwischen Ihren Konten buchen atomar im Hauptbuch.",
+      "b1": "Überweisungen zwischen Ihren eigenen Konten sind sofort abgeschlossen und werden sofort aufgezeichnet.",
       "t2": "Ehrliche Zahlungsstatus",
       "b2": "Externe Zahlungen bleiben ausstehend, bis ein signierter Webhook sie bestätigt.",
       "t3": "Weltweite Lokalisierung",
@@ -170,8 +170,8 @@
       "note": "Grenzüberschreitende Zahlungen erfordern einen echten autorisierten Anbieter und Webhook-Bestätigung."
     },
     "marquee": {
-      "label": "Plattformbereiche und Technologien",
-      "note": "Originale Zeichen für Fähigkeiten und offene Technologien — keine Banken- oder Partnerschaftsbekundungen."
+      "label": "Scrollen Sie, um zu entdecken",
+      "note": "Klare Aufzeichnungen, geschützte Anmeldung und ehrliche Guthaben."
     },
     "stats": {
       "title": "Ziele für die Zukunft",
@@ -186,15 +186,15 @@
     },
     "security": {
       "title": "Mehrschichtiger Schutz in jeder Ebene",
-      "sub": "Sicherheitsmechanismen greifen auf Server- und Datenbankebene, nicht nur im Browser.",
+      "sub": "Schichtenweiser Schutz für Ihr Konto, Ihre Anmeldung und Ihr Geld.",
       "t1": "Zwei-Faktor-Authentifizierung",
       "b1": "Zeitbasierte Einmalkennwörter und Einmal-Wiederherstellungscodes.",
       "t2": "Verschlüsselung und sichere Hashes",
-      "b2": "BCrypt-Passwort-Hashing und AES-256-GCM-Feldverschlüsselung.",
+      "b2": "Starker Passwortschutz und verschlüsselte sensible Daten.",
       "t3": "CSRF-Schutz und Ratenbegrenzung",
-      "b3": "Double-Submit-Tokens, Herkunftsprüfung und Datenbank-Ratenlimits.",
+      "b3": "Schutz vor gefälschten Anfragen und zu vielen Versuchen.",
       "t4": "Audit-Protokolle & Bestätigung",
-      "b4": "Unveränderliche Logs und frische Passwort- oder 2FA-Prüfung für sensible Aktionen.",
+      "b4": "Eine sichere Aktivitätsaufzeichnung und zusätzliche Bestätigung für sensible Aktionen.",
       "note": "Geschützte Bereiche und APIs prüfen die Sitzung bei jeder Anfrage."
     },
     "trust": {
@@ -204,7 +204,7 @@
       "t1": "Keine erfundenen Stimmen",
       "b1": "Testimonials werden nur mit verifizierter Kundeneinwilligung veröffentlicht.",
       "t2": "Keine erfundenen Kontostände",
-      "b2": "Kontostände stammen nur aus bestätigten Buchungen — Konten beginnen nie mit angenommenem Geld.",
+      "b2": "Guthaben stammen nur aus bestätigten Transaktionen — Konten beginnen nie mit angenommenem Geld.",
       "t3": "Keine erfundenen Preise oder Partner",
       "b3": "Auszeichnungen zählen nur unabhängig geprüfte Einträge (derzeit keine).",
       "emptyLabel": "Verifizierte Kundenstimmen",
@@ -218,7 +218,7 @@
       "q2": "Warum beginnt ein neues Konto mit $0.00?",
       "a2": "Echte Konten erhalten niemals erfundene Guthaben. Gutschriften erscheinen erst nach Bestätigung durch Ihren Anbieter per signiertem Webhook und ausgeglichener Buchung.",
       "q3": "Was ist der Sandbox Explorer?",
-      "a3": "In aktivierter lokaler Entwicklung erzeugt er ein isoliertes simuliertes Konto mit genau $800,000.00 Testgeld und 21 klar gekennzeichneten Testbuchungen.",
+      "a3": "Wenn in der lokalen Entwicklung aktiviert, erstellt er ein isoliertes simuliertes Konto mit genau $800,000.00 an simulierten Mitteln und 21 klar gekennzeichneten nicht echten Transaktionen.",
       "q4": "Sind die Karten echte ausgegebene Karten?",
       "a4": "Karten gelten erst als ausgegeben, wenn ein echter Kartenaussteller angebunden ist.",
       "q5": "Wie funktionieren Überweisungen und Zahlungen?",
@@ -238,7 +238,7 @@
       "title": "Kontaktieren Sie uns",
       "sub": "Fragen zur Plattform, zu Integrationen oder Funktionen? Schreiben Sie uns.",
       "cta": "Nachricht senden",
-      "note": "Nachrichten werden sicher in PostgreSQL mit Referenznummer gespeichert.",
+      "note": "Nachrichten werden sicher mit einer Referenznummer gespeichert.",
       "title2": "Nachrichtenformular"
     }
   },
@@ -255,7 +255,7 @@
   "pages": {
     "personal": {
       "title": "Privatkunden",
-      "sub": "Verwalten Sie Giro- und Sparkonten, trennen Sie verfügbaren und buchhalterischen Saldo und prüfen Sie klare Verläufe.",
+      "sub": "Girokonto, Sparen und tägliche Geldverwaltung mit klarer Aufzeichnung jeder Transaktion.",
       "f1t": "Girokonto",
       "f1": "Echte Konten starten mit $0.00 und wachsen nur durch bestätigte Gutschriften und interne Überweisungen.",
       "f2t": "Sparziele",
@@ -267,11 +267,11 @@
     },
     "business": {
       "title": "Firmenkunden",
-      "sub": "Mehrkonten-Hauptbücher, Begünstigtenverwaltung und Prüfpfade für Geschäftsprozesse.",
-      "f1t": "Getrennte Firmenkonten",
-      "f1": "Eröffnen Sie eigene Geschäftskonten mit isolierter Saldenverwaltung.",
+      "sub": "Kontostrukturen für Unternehmen, Teams und Ersteller.",
+      "f1t": "Geschäftskonten",
+      "f1": "Öffnen Sie getrennte Geschäftskonten mit eindeutigen Kontonummern und unabhängigen Guthaben.",
       "f2t": "Begünstigtenkontrolle",
-      "f2": "Prüfen Sie Kontodaten über Anbieter-Adapter vor externen Auszahlungen.",
+      "f2": "Externe Überweisungen und Rechnungen bleiben ausstehend, bis Ihr Anbieter die Abwicklung bestätigt.",
       "f3t": "Prüfungsfeste Daten",
       "f3": "Unveränderliche Audit-Logs dokumentieren administrative Vorgänge.",
       "cta": "Firmenkunden",
@@ -283,7 +283,7 @@
       "f1t": "Ehrlich durch Konzept",
       "f1": "Niemals zeigen wir ungeprüfte Salden, erfundene Kunden, falsche Preise oder nicht ausgegebene Karten als echt.",
       "f2t": "Anbieterunabhängige Adapter",
-      "f2": "Saubere Adapter trennen Bank- und Karten-HTTP-APIs von der doppelten Buchhaltung.",
+      "f2": "Unsere Banking- und Kartendienstleistungen sind über sichere, sorgfältig geprüfte Prozesse verbunden.",
       "f3t": "Weltweit zugänglich",
       "f3": "Vierzehn vollständige Sprachen inklusive Arabisch RTL, Yoruba, Igbo, Hausa und Swahili.",
       "cta": "Konto eröffnen",
@@ -291,13 +291,13 @@
     },
     "security": {
       "title": "Sicherheit & Betrugsschutz",
-      "sub": "Wie Konten, Sitzungen, Daten und Buchungen geschützt werden.",
+      "sub": "Wie Ihre Konten, Ihre Anmeldung und Ihre Daten geschützt werden.",
       "f1t": "Kontoschutz",
-      "f1": "E-Mail-Bestätigung, Sperre nach Fehlversuchen, BCrypt und TOTP-2FA.",
+      "f1": "E-Mail-Bestätigung, vorübergehende Sperrung nach wiederholten Fehlversuchen, starker Passwortschutz und Zwei-Faktor-Authentifizierung.",
       "f2t": "Datenschutz",
-      "f2": "Konto- und Routingnummern sind mit AES-256-GCM verschlüsselt und werden maskiert.",
+      "f2": "Sensible Kontodaten werden verschlüsselt und in Antworten maskiert.",
       "f3t": "Finanzielle Integrität",
-      "f3": "PostgreSQL-Trigger erzwingen ausgeglichene Buchungen und unveränderliche Einträge.",
+      "f3": "Ausgeglichene, unveränderliche Aufzeichnungen und ein sicheres Aktivitätsprotokoll schützen jede Transaktion.",
       "cta": "Sicher anmelden",
       "disclosure": "Teilen Sie niemals Passwörter oder Einmalcodes."
     },
@@ -406,7 +406,8 @@
       "profile": "Profil",
       "security": "Sicherheit",
       "support": "Kundensupport",
-      "logout": "Abmelden"
+      "logout": "Abmelden",
+      "loan": "Kredite"
     },
     "c": {
       "welcomeBack": "Willkommen zurück",
@@ -426,7 +427,13 @@
       "typeChecking": "Girokonto",
       "typeSavings": "Sparkonto",
       "typeBusiness": "Geschäftskonto",
-      "memo": "Verwendungszweck"
+      "memo": "Verwendungszweck",
+      "hideBalance": "Guthaben ausblenden",
+      "showBalance": "Guthaben anzeigen",
+      "printReceipt": "Beleg drucken",
+      "shareWhatsApp": "WhatsApp",
+      "shareTelegram": "Telegram",
+      "shareReceipt": "Beleg teilen"
     },
     "overview": {
       "title": "Übersicht",
@@ -627,7 +634,14 @@
       "postal": "Postleitzahl",
       "save": "Änderungen speichern",
       "saved": "Profil aktualisiert.",
-      "info": "Kontoinformationen"
+      "info": "Kontoinformationen",
+      "nickname": "Spitzname (optional)",
+      "newEmail": "Neue E-Mail-Adresse",
+      "emailHint": "Wir senden einen Bestätigungslink an die neue Adresse. Ihre aktuelle E-Mail bleibt aktiv, bis Sie die neue bestätigen.",
+      "emailCurrentPw": "Aktuelles Passwort",
+      "emailSendVerify": "Bestätigungs-E-Mail senden",
+      "emailPending": "Bestätigungs-E-Mail gesendet. Bestätigen Sie über den Link in dieser E-Mail, um die Änderung abzuschließen.",
+      "emailPendingLabel": "Ausstehende neue E-Mail"
     },
     "sec": {
       "title": "Sicherheit",
@@ -667,6 +681,30 @@
       "reopen": "Erneut öffnen",
       "empty": "Noch keine Support-Anfragen.",
       "team": "Support-Team"
+    },
+    "loan": {
+      "title": "Kredite",
+      "sub": "Beantragen Sie einen Kredit. Anträge werden von unserem Team geprüft — ein Antrag garantiert weder Genehmigung noch Finanzierung.",
+      "amount": "Beantragter Betrag (USD)",
+      "purpose": "Zweck (optional)",
+      "account": "Verknüpftes Konto",
+      "applyBtn": "Kreditantrag einreichen",
+      "notApproved": "Zu diesem Zeitpunkt nicht genehmigt. Ihr Antrag wird geprüft.",
+      "submitted": "Kreditantrag eingereicht.",
+      "yours": "Ihre Anträge",
+      "statusSubmitted": "Eingereicht",
+      "statusReview": "In Prüfung",
+      "statusNotApproved": "Zu diesem Zeitpunkt nicht genehmigt",
+      "adminTitle": "Kreditanträge (Admin)",
+      "adminEdit": "Antrag bearbeiten",
+      "saveAdmin": "Änderungen speichern",
+      "saved": "Kreditantrag aktualisiert.",
+      "adminNote": "Interne Notiz (nur Eigentümer)",
+      "applicant": "Antragstellername",
+      "acctNumber": "Kontonummer",
+      "address": "Adresse",
+      "empty": "Sie haben noch keinen Kredit beantragt.",
+      "amountInvalid": "Geben Sie einen gültigen Betrag über $0.00 ein."
     }
   },
   "validation": {

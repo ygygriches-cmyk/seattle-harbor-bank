@@ -26,7 +26,6 @@ import { SandboxExploreButton } from '@/components/sandbox-button';
 import { Reveal } from '@/components/reveal';
 import {
   HeroPreviewVisual,
-  CapabilityMarquee,
   MetricsAndTargetsSection,
   TrustSection,
   FaqSection,
@@ -145,14 +144,11 @@ export default function HomeView() {
         </div>
       </section>
 
-      {/* CAPABILITY MARQUEE */}
-      <CapabilityMarquee />
-
       {/* INTRO / LEDGER */}
       <section className="py-14 sm:py-20">
         <div className="container-harbor grid items-center gap-12 lg:grid-cols-2">
           <Reveal>
-            <span className="badge bg-navy-50 text-navy-700">01 · Ledger</span>
+            <span className="badge bg-navy-50 text-navy-700">01 · Clear records</span>
             <h2 className="mt-4 font-display text-3xl font-bold tracking-tight text-navy-950 sm:text-4xl">{t.intro.title}</h2>
             <p className="mt-4 text-base leading-relaxed text-navy-700">{t.intro.sub}</p>
             <ul className="mt-6 space-y-3">
@@ -275,7 +271,7 @@ export default function HomeView() {
               alt="Business owner working on a laptop in a modern office"
               fill
               sizes="100vw"
-              className="object-cover object-[center_28%] transition-transform duration-700 ease-out group-hover:scale-105"
+              className="object-cover object-[center_45%] transition-transform duration-700 ease-out group-hover:scale-105"
             />
             <div className="absolute inset-0 bg-gradient-to-t from-navy-950/35 via-transparent to-transparent" aria-hidden="true" />
           </Reveal>

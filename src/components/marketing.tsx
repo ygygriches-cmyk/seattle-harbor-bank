@@ -6,14 +6,8 @@ import {
   ShieldCheck,
   Layers,
   Scale,
-  Database,
   Lock,
-  KeyRound,
   Webhook,
-  Globe,
-  ScrollText,
-  FileCheck2,
-  Languages,
   ArrowRight,
   CheckCircle2,
   Quote,
@@ -113,62 +107,7 @@ export function HeroPreviewVisual() {
           </div>
         </div>
       </div>
-      <div className="animate-float-slow absolute -bottom-4 start-6 hidden items-center gap-2 rounded-full border border-gold-300/40 bg-navy-950/90 px-4 py-2 text-[11px] font-bold text-gold-200 shadow-soft backdrop-blur sm:inline-flex">
-        <Lock className="h-3.5 w-3.5 shrink-0" aria-hidden="true" />
-        <span className="max-w-[240px] truncate">{dict.home.intro.p2}</span>
-      </div>
     </div>
-  );
-}
-
-export function CapabilityMarquee() {
-  const { dict } = useApp();
-  const items = [
-    { name: 'PostgreSQL', sub: 'ACID transactions', icon: Database },
-    { name: 'Double-Entry Ledger', sub: 'Balanced journals', icon: Scale },
-    { name: 'Prisma', sub: 'Typed data layer', icon: Layers },
-    { name: 'AES-256-GCM', sub: 'Field encryption', icon: Lock },
-    { name: 'BCrypt', sub: 'Password hashing', icon: KeyRound },
-    { name: 'TOTP 2FA', sub: 'Two-factor auth', icon: ShieldCheck },
-    { name: 'HMAC Webhooks', sub: 'Signed settlement', icon: Webhook },
-    { name: 'Audit Trail', sub: 'Append-only logs', icon: ScrollText },
-    { name: 'Reconciliation', sub: 'Cent-exact checks', icon: FileCheck2 },
-    { name: '14 Languages', sub: 'Arabic RTL included', icon: Languages },
-    { name: 'Next.js', sub: 'App architecture', icon: Globe },
-  ];
-
-  const renderRow = (duplicate: boolean) => (
-    <div className="flex shrink-0 items-center gap-4 pe-4" aria-hidden={duplicate || undefined}>
-      {items.map((item) => (
-        <div
-          key={`${item.name}-${duplicate ? 'b' : 'a'}`}
-          className="flex w-60 shrink-0 items-center gap-3.5 card-premium rounded-2xl border border-navy-100 bg-white px-4 py-3.5 shadow-card"
-        >
-          <div className="flex h-11 w-11 shrink-0 items-center justify-center rounded-xl bg-navy-900 text-gold-300">
-            <item.icon className="h-5 w-5" aria-hidden="true" />
-          </div>
-          <div className="min-w-0">
-            <p className="truncate font-display text-sm font-bold text-navy-950">{item.name}</p>
-            <p className="truncate text-[11px] font-semibold text-navy-500">{item.sub}</p>
-          </div>
-        </div>
-      ))}
-    </div>
-  );
-
-  return (
-    <section id="platform" className="scroll-mt-28 py-14" aria-label={dict.home.marquee.label}>
-      <div className="container-harbor text-center">
-        <p className="text-xs font-extrabold uppercase tracking-[0.22em] text-gold-700">{dict.home.marquee.label}</p>
-      </div>
-      <div className="marquee-mask mt-7 py-1">
-        <div className="marquee-track">
-          {renderRow(false)}
-          {renderRow(true)}
-        </div>
-      </div>
-      <p className="container-harbor mt-5 text-center text-xs text-navy-600">{dict.home.marquee.note}</p>
-    </section>
   );
 }
 

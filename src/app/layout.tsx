@@ -21,7 +21,7 @@ export const metadata: Metadata = {
     template: '%s · Seattle Harbor Bank',
   },
   description:
-    'Ledger-native online banking software with double-entry accounting, TOTP security, and 14 complete languages. Banking software, not a licensed bank.',
+    'Online banking with strong security and 14 complete languages. Banking software, not a licensed bank.',
   icons: { icon: '/icon.svg' },
 };
 

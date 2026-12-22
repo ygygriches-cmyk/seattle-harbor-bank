@@ -75,23 +75,23 @@
   },
   "home": {
     "hero": {
-      "eyebrow": "Software bancário com núcleo em razão contabilística",
+      "eyebrow": "Bancário do dia a dia, claro e seguro",
       "title": "Clareza bancária para o mundo moderno",
-      "sub": "Uma experiência refinada assente num razão em partidas dobradas imutável, segurança de dois fatores e dados reais em PostgreSQL. Movimentos externos só liquidam quando o seu banco autorizado confirmar.",
+      "sub": "Uma experiência bancária calma e segura, com um registo claro de cada transação. O dinheiro externo só é liquidado quando o seu fornecedor autorizado o confirma.",
       "primary": "Criar conta",
       "secondary": "Iniciar sessão",
       "sandbox": "Explorar o sandbox",
-      "t1": "Razão em partidas dobradas imutável",
-      "t2": "Proteção 2FA com TOTP",
+      "t1": "Registos equilibrados e precisos",
+      "t2": "Proteção de acesso em duas etapas",
       "t3": "14 idiomas, árabe RTL",
       "previewLabel": "Visão da conta",
-      "previewNote": "Saldo verificado no razão"
+      "previewNote": "Saldo disponível"
     },
     "intro": {
-      "title": "Construído com disciplina de partida dobrada",
-      "sub": "Seattle Harbor Bank é software bancário com armazenamento PostgreSQL real, sessões verificadas e registos contabilísticos de apenas acréscimo.",
-      "p1": "Cada lançamento equilibra ao cêntimo",
-      "p2": "As linhas do razão não podem ser editadas ou apagadas",
+      "title": "Registos claros em que pode confiar",
+      "sub": "O Seattle Harbor Bank mantém registos precisos de cada transação, com acesso verificado e protegido às suas contas.",
+      "p1": "Cada transação é registada com exatidão",
+      "p2": "Os registos publicados não podem ser alterados nem eliminados",
       "p3": "Fundos externos liquidam só após confirmação do fornecedor"
     },
     "personal": {
@@ -100,15 +100,15 @@
       "f1": "Conta à ordem",
       "b1": "As contas reais abrem com $0.00 e só crescem com créditos confirmados e transferências internas.",
       "f2": "Objetivos de poupança",
-      "b2": "Organize contas de poupança com metas ligadas aos saldos do razão.",
+      "b2": "Organize as suas contas poupança com objetivos ligados diretamente às suas poupanças.",
       "f3": "Extratos claros",
       "b3": "Transfira extratos PDF e CSV exatos com saldo corrido.",
       "cta": "Explorar banca pessoal"
     },
     "business": {
       "title": "Arquitetura para empresas ambiciosas",
-      "sub": "Razões de várias contas, beneficiários e trilhos de auditoria desenhados para operações empresariais.",
-      "f1": "Razões empresariais separados",
+      "sub": "Contas separadas para cada parte do seu negócio, com registos claros e controlos para a sua equipa.",
+      "f1": "Contas comerciais separadas",
       "b1": "Abra contas de empresa dedicadas com controlo isolado de saldo.",
       "f2": "Controlo de beneficiários",
       "b2": "Verifique dados bancários através de adaptadores antes de pagamentos externos.",
@@ -118,22 +118,22 @@
     },
     "checking": {
       "title": "Contas que reconciliam ao cêntimo",
-      "sub": "Os saldos são reconciliados continuamente com débitos e créditos, enquanto retenções reduzem o disponível.",
+      "sub": "Os seus saldos atual e disponível correspondem sempre às suas transações confirmadas, e as retenções pendentes reduzem o saldo disponível.",
       "p1": "Saldo contabilístico e disponível lado a lado",
       "p2": "Retenções ativas refletidas de imediato",
       "p3": "Referência detalhada em cada linha"
     },
     "savings": {
       "title": "Contas criadas para os seus objetivos",
-      "sub": "Separe a poupança dos gastos diários e ligue metas a saldos reais do razão.",
-      "p1": "Contas de poupança dedicadas no razão",
+      "sub": "Mantenha as poupanças separadas das despesas diárias e ligue os seus objetivos aos seus saldos reais.",
+      "p1": "Contas poupança dedicadas",
       "p2": "Transferências instantâneas entre as suas contas",
       "p3": "Progresso visual de cada meta de poupança"
     },
     "benefits": {
       "title": "Vantagens que pode inspecionar",
       "t1": "Transferências internas imediatas",
-      "b1": "Transferências entre as suas contas liquidam atomicamente no razão.",
+      "b1": "As transferências entre as suas próprias contas são instantâneas e registadas de imediato.",
       "t2": "Estados de pagamento honestos",
       "b2": "Pagamentos externos aguardam até o webhook assinado do fornecedor.",
       "t3": "Localização global",
@@ -170,8 +170,8 @@
       "note": "Pagamentos transfronteiriços exigem fornecedor real autorizado e webhook assinado."
     },
     "marquee": {
-      "label": "Domínios e tecnologias da plataforma",
-      "note": "Marcas originais de capacidades e tecnologias abertas — não endossos de bancos ou parceiros."
+      "label": "Desloque para explorar",
+      "note": "Registos claros, acesso protegido e saldos honestos."
     },
     "stats": {
       "title": "Marcos no horizonte",
@@ -186,15 +186,15 @@
     },
     "security": {
       "title": "Proteção em camadas em cada ponto",
-      "sub": "Os controlos de segurança estão no servidor e na base de dados, não só no navegador.",
+      "sub": "Proteção em camadas para a sua conta, o seu acesso e o seu dinheiro.",
       "t1": "Autenticação de dois fatores",
       "b1": "Palavras-passe temporárias TOTP e códigos de recuperação de uso único.",
       "t2": "Encriptação e hashes seguros",
-      "b2": "Hash BCrypt de palavras-passe e encriptação AES-256-GCM de campos sensíveis.",
+      "b2": "Proteção forte de palavras-passe e encriptação de dados sensíveis.",
       "t3": "Defesa CSRF e limites de pedidos",
-      "b3": "Tokens CSRF, verificação de origem e limites guardados na base de dados.",
+      "b3": "Proteção contra pedidos falsificados e tentativas excessivas.",
       "t4": "Auditoria e verificação reforçada",
-      "b4": "Registos imutáveis e validação recente de palavra-passe ou 2FA em ações sensíveis.",
+      "b4": "Um registo de atividade seguro e confirmação adicional para ações sensíveis.",
       "note": "Rotas e APIs protegidas verificam a sessão a cada pedido."
     },
     "trust": {
@@ -204,7 +204,7 @@
       "t1": "Sem depoimentos inventados",
       "b1": "Os depoimentos só são publicados com consentimento verificado na base de dados.",
       "t2": "Sem saldos inventados",
-      "b2": "Os saldos vêm apenas de lançamentos confirmados — as contas nunca começam com dinheiro presumido.",
+      "b2": "Os saldos vêm apenas de transações confirmadas — as contas nunca começam com dinheiro presumido.",
       "t3": "Sem prémios nem parcerias falsas",
       "b3": "Os prémios contam apenas registos verificados (atualmente nenhum).",
       "emptyLabel": "Testemunhos de clientes verificados",
@@ -218,7 +218,7 @@
       "q2": "Porque começa uma conta nova com $0.00?",
       "a2": "Contas reais nunca recebem dinheiro inventado. Depósitos surgem só após confirmação do banco por webhook assinado e lançamento equilibrado.",
       "q3": "O que é o Sandbox Explorer?",
-      "a3": "Em desenvolvimento local ativado, cria uma conta simulada isolada com $800,000.00 simulados e 21 lançamentos claramente marcados como não reais.",
+      "a3": "Quando ativado em desenvolvimento local, cria uma conta simulada isolada com exatamente $800,000.00 em fundos simulados e 21 transações não reais claramente rotuladas.",
       "q4": "Os cartões são cartões reais emitidos?",
       "a4": "Não são mostrados como emitidos até ligar um emissor real.",
       "q5": "Como funcionam as transferências e os pagamentos?",
@@ -238,7 +238,7 @@
       "title": "Contacte-nos",
       "sub": "Tem dúvidas sobre a plataforma, integrações ou capacidades? Envie-nos uma mensagem.",
       "cta": "Enviar mensagem",
-      "note": "As mensagens ficam guardadas no PostgreSQL com referência única.",
+      "note": "As mensagens são guardadas em segurança com uma referência de seguimento.",
       "title2": "Formulário de contacto"
     }
   },
@@ -255,7 +255,7 @@
   "pages": {
     "personal": {
       "title": "Banca pessoal",
-      "sub": "Gira contas à ordem e poupança, acompanhe saldo disponível e contabilístico e consulte históricos claros.",
+      "sub": "Conta à ordem, poupança e gestão diária com um registo claro de cada transação.",
       "f1t": "Conta à ordem",
       "f1": "As contas reais abrem com $0.00 e só crescem com créditos confirmados e transferências internas.",
       "f2t": "Objetivos de poupança",
@@ -267,11 +267,11 @@
     },
     "business": {
       "title": "Banca empresarial",
-      "sub": "Razões de várias contas, beneficiários e trilhos de auditoria desenhados para operações empresariais.",
-      "f1t": "Razões empresariais separados",
-      "f1": "Abra contas de empresa dedicadas com controlo isolado de saldo.",
+      "sub": "Estruturas de contas para empresas, equipas e criadores.",
+      "f1t": "Contas comerciais",
+      "f1": "Abra contas comerciais separadas com números únicos e saldos independentes.",
       "f2t": "Controlo de beneficiários",
-      "f2": "Verifique dados bancários através de adaptadores antes de pagamentos externos.",
+      "f2": "As transferências externas e as faturas aguardam o estado pendente até o seu fornecedor confirmar a liquidação.",
       "f3t": "Registos prontos para auditoria",
       "f3": "Registos de auditoria imutáveis guardam cada ação administrativa.",
       "cta": "Explorar banca empresarial",
@@ -283,7 +283,7 @@
       "f1t": "Verdade por desenho",
       "f1": "Nunca mostramos saldos não verificados, clientes falsos, prémios inventados ou cartões não emitidos como reais.",
       "f2t": "Adaptadores independentes",
-      "f2": "Adaptadores claros separam APIs de bancos e cartões da lógica contabilística em partida dobrada.",
+      "f2": "Os nossos serviços bancários e de cartões estão ligados por processos seguros e cuidadosamente verificados.",
       "f3t": "Acessível no mundo inteiro",
       "f3": "Catorze idiomas completos, incluindo árabe RTL, iorubá, igbo, haússa e suaíli.",
       "cta": "Abrir conta",
@@ -291,13 +291,13 @@
     },
     "security": {
       "title": "Segurança e proteção antifraude",
-      "sub": "Como protegemos contas, sessões, dados e registos contabilísticos.",
+      "sub": "Como as suas contas, o seu acesso e os seus dados são protegidos.",
       "f1t": "Proteção da conta",
-      "f1": "Verificação de e-mail, bloqueio por tentativas falhadas, hash BCrypt e 2FA TOTP.",
+      "f1": "Verificação de e-mail, bloqueio temporário após tentativas falhadas repetidas, proteção forte de palavras-passe e autenticação em dois fatores.",
       "f2t": "Proteção de dados",
-      "f2": "Números de conta e routing são encriptados com AES-256-GCM e ocultados nas respostas.",
+      "f2": "Os detalhes sensíveis da conta são encriptados e mascarados nas respostas.",
       "f3t": "Integridade financeira",
-      "f3": "Triggers do PostgreSQL impõem lançamentos equilibrados e linhas imutáveis.",
+      "f3": "Registos equilibrados e inalteráveis e um registo de atividade seguro protegem cada transação.",
       "cta": "Iniciar sessão com segurança",
       "disclosure": "Nunca partilhe palavras-passe ou códigos únicos."
     },
@@ -406,7 +406,8 @@
       "profile": "Perfil",
       "security": "Segurança",
       "support": "Apoio ao cliente",
-      "logout": "Sair"
+      "logout": "Sair",
+      "loan": "Empréstimos"
     },
     "c": {
       "welcomeBack": "Bem-vindo de volta",
@@ -426,7 +427,13 @@
       "typeChecking": "À ordem",
       "typeSavings": "Poupança",
       "typeBusiness": "Empresa",
-      "memo": "Nota / descrição"
+      "memo": "Nota / descrição",
+      "hideBalance": "Ocultar saldo",
+      "showBalance": "Mostrar saldo",
+      "printReceipt": "Imprimir recibo",
+      "shareWhatsApp": "WhatsApp",
+      "shareTelegram": "Telegram",
+      "shareReceipt": "Partilhar recibo"
     },
     "overview": {
       "title": "Visão geral",
@@ -627,7 +634,14 @@
       "postal": "Código postal",
       "save": "Guardar alterações",
       "saved": "Perfil atualizado.",
-      "info": "Informação da conta"
+      "info": "Informação da conta",
+      "nickname": "Alcunha (opcional)",
+      "newEmail": "Novo endereço de e-mail",
+      "emailHint": "Enviamos uma ligação de verificação para o novo endereço. O seu e-mail atual permanece ativo até confirmar o novo.",
+      "emailCurrentPw": "Palavra-passe atual",
+      "emailSendVerify": "Enviar e-mail de verificação",
+      "emailPending": "E-mail de verificação enviado. Confirme através da ligação desse e-mail para concluir a alteração.",
+      "emailPendingLabel": "Novo e-mail pendente"
     },
     "sec": {
       "title": "Segurança",
@@ -667,6 +681,30 @@
       "reopen": "Reabrir pedido",
       "empty": "Sem pedidos de apoio.",
       "team": "Equipa de apoio"
+    },
+    "loan": {
+      "title": "Empréstimos",
+      "sub": "Peça um empréstimo. Os pedidos são analisados pela nossa equipa — pedir não garante aprovação nem financiamento.",
+      "amount": "Montante pedido (USD)",
+      "purpose": "Finalidade (opcional)",
+      "account": "Conta associada",
+      "applyBtn": "Submeter pedido de empréstimo",
+      "notApproved": "Não aprovado neste momento. O seu pedido está em análise.",
+      "submitted": "Pedido de empréstimo submetido.",
+      "yours": "Os seus pedidos",
+      "statusSubmitted": "Submetido",
+      "statusReview": "Em análise",
+      "statusNotApproved": "Não aprovado neste momento",
+      "adminTitle": "Pedidos de empréstimo (admin)",
+      "adminEdit": "Editar pedido",
+      "saveAdmin": "Guardar alterações",
+      "saved": "Pedido de empréstimo atualizado.",
+      "adminNote": "Nota interna (apenas proprietário)",
+      "applicant": "Nome do requerente",
+      "acctNumber": "Número de conta",
+      "address": "Endereço",
+      "empty": "Ainda não pediu um empréstimo.",
+      "amountInvalid": "Introduza um montante válido superior a $0.00."
     }
   },
   "validation": {

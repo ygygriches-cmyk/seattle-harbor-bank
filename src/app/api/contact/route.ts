@@ -3,6 +3,7 @@ import { apiRoute, newReference, parseJsonBody, enforceRateLimit, clientIp, getC
 import { cleanText, emailSchema } from '@/lib/validation';
 import { ApiError } from '@/lib/errors';
 import { auditLog } from '@/lib/auth';
+import { sendAlertEmail } from '@/lib/email';
 
 export const runtime = 'nodejs';
 export const dynamic = 'force-dynamic';
@@ -36,6 +37,15 @@ export const POST = apiRoute(async (req) => {
       country: typeof body.country === 'string' ? body.country.slice(0, 2) : null,
     },
   });
+  const adminEmail = process.env.ADMIN_ALERT_EMAIL?.trim();
+  if (adminEmail) {
+    await sendAlertEmail({
+      to: adminEmail,
+      subject: `New contact message ${saved.reference} — ${subject}`,
+      text: [`Reference: ${saved.reference}`, `Name: ${name}`, `Email: ${emailParsed.data}`, `Subject: ${subject}`, '', message].join('\n'),
+      replyTo: emailParsed.data,
+    }).catch(() => false);
+  }
   await auditLog({
     userId: null,
     action: 'CONTACT_MESSAGE_RECEIVED',

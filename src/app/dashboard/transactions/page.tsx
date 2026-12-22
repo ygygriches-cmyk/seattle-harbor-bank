@@ -1,7 +1,7 @@
 'use client';
 
 import { useCallback, useEffect, useState, type FormEvent } from 'react';
-import { Search, Download, X } from 'lucide-react';
+import { Search, Download, X, Printer, Share2, Check } from 'lucide-react';
 import { useApp } from '@/components/app-provider';
 import { apiFetch, errorMessage } from '@/lib/client-api';
 import { LoadingBlock, txKindLabel, StatusPill, accountTypeLabel, type AccountSummary, type TxItem } from '@/components/dashboard/shared';
@@ -24,6 +24,7 @@ export default function TransactionsPage() {
   const [filters, setFilters] = useState({ q: '', direction: '', kind: '', accountId: '', from: '', to: '', page: 1 });
   const [selected, setSelected] = useState<{ transaction: TxItem; accountName?: string } | null>(null);
   const [detailBusy, setDetailBusy] = useState(false);
+  const [shareMsg, setShareMsg] = useState('');
 
   useEffect(() => {
     apiFetch<{ accounts: AccountSummary[] }>('/api/accounts')
@@ -70,6 +71,53 @@ export default function TransactionsPage() {
       setError(errorMessage(dict, err));
     } finally {
       setDetailBusy(false);
+    }
+  }
+
+  function receiptText(t: TxItem): string {
+    const signed = t.direction === 'CREDIT' ? '+' : '-';
+    const last4 = t.accountNumber ? String(t.accountNumber).slice(-4) : '';
+    return [
+      'Seattle Harbor Bank — Receipt',
+      `${dict.common.description}: ${t.description}`,
+      `${dict.common.reference}: ${t.reference || t.id}`,
+      `${dict.common.amount}: ${signed}${money(t.amountCents, t.currency)}`,
+      `${dict.common.date}: ${dateTime(t.postedAt)}`,
+      `${dict.common.status}: ${t.status}`,
+      last4 ? `${dict.dash.c.acctNumber}: •••• ${last4}` : null,
+    ]
+      .filter(Boolean)
+      .join('\n');
+  }
+
+  function printReceipt(t: TxItem) {
+    const escapeHtml = (v: string) =>
+      v.replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
+    const win = window.open('', '_blank', 'noopener,width=640,height=760');
+    if (!win) return;
+    win.document.write(
+      `<html><head><title>Receipt ${escapeHtml(t.reference || t.id)}</title><style>body{font-family:Arial,sans-serif;color:#0a2242;padding:40px}h1{font-size:20px;letter-spacing:2px}.box{border:1px solid #d8e6f7;border-radius:16px;padding:20px;white-space:pre-line;line-height:1.7}</style></head><body><h1>SEATTLE HARBOR BANK</h1><div class="box">${escapeHtml(receiptText(t))}</div><script>window.onload=()=>window.print()<\/script></body></html>`,
+    );
+    win.document.close();
+  }
+
+  async function shareReceipt(t: TxItem) {
+    setShareMsg('');
+    const text = receiptText(t);
+    try {
+      if (navigator.share) {
+        await navigator.share({ title: 'Seattle Harbor Bank receipt', text });
+        return;
+      }
+      throw new Error('Web Share unavailable');
+    } catch (err) {
+      if ((err as Error)?.name === 'AbortError') return;
+      try {
+        await navigator.clipboard.writeText(text);
+        setShareMsg(dict.common.copied);
+      } catch {
+        setShareMsg(text);
+      }
     }
   }
 
@@ -276,12 +324,44 @@ export default function TransactionsPage() {
               ))}
             </dl>
             <div className="mt-6 flex flex-wrap gap-2">
-              <a href={`/api/transactions/${selected.transaction.id}/receipt?format=pdf`} className="btn-primary text-xs">
+              <a href={`/api/transactions/${selected.transaction.id}/receipt?format=pdf`} className="btn-primary text-xs" data-testid="receipt-download-pdf">
                 <Download className="h-3.5 w-3.5" aria-hidden="true" />
                 {dict.dash.c.downloadPdf}
               </a>
+              <button type="button" onClick={() => printReceipt(selected.transaction)} className="btn-outline text-xs" data-testid="receipt-print">
+                <Printer className="h-3.5 w-3.5" aria-hidden="true" />
+                {dict.dash.c.printReceipt}
+              </button>
+              <a
+                href={`https://wa.me/?text=${encodeURIComponent(receiptText(selected.transaction))}`}
+                target="_blank"
+                rel="noreferrer"
+                className="btn-outline text-xs"
+                data-testid="receipt-whatsapp"
+              >
+                {dict.dash.c.shareWhatsApp}
+              </a>
+              <a
+                href={`https://t.me/share/url?url=${encodeURIComponent(`${window.location.origin}/api/transactions/${selected.transaction.id}/receipt?format=pdf`)}&text=${encodeURIComponent(receiptText(selected.transaction))}`}
+                target="_blank"
+                rel="noreferrer"
+                className="btn-outline text-xs"
+                data-testid="receipt-telegram"
+              >
+                {dict.dash.c.shareTelegram}
+              </a>
+              <button type="button" onClick={() => void shareReceipt(selected.transaction)} className="btn-outline text-xs" data-testid="receipt-share">
+                <Share2 className="h-3.5 w-3.5" aria-hidden="true" />
+                {dict.dash.c.shareReceipt}
+              </button>
               <button type="button" onClick={() => setSelected(null)} className="btn-outline text-xs">{dict.common.close}</button>
             </div>
+            {shareMsg && (
+              <p role="status" className="mt-3 flex items-center gap-1.5 text-xs font-semibold text-emerald-700" data-testid="receipt-share-msg">
+                <Check className="h-3.5 w-3.5" aria-hidden="true" />
+                <span className="whitespace-pre-line">{shareMsg}</span>
+              </p>
+            )}
           </div>
         </div>
       )}

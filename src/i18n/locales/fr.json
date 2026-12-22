@@ -75,23 +75,23 @@
   },
   "home": {
     "hero": {
-      "eyebrow": "Logiciel bancaire fondé sur le grand livre",
+      "eyebrow": "Des opérations bancaires claires et sécurisées au quotidien",
       "title": "La clarté bancaire, pensée pour le monde moderne.",
-      "sub": "Une expérience bancaire raffinée adossée à un grand livre en partie double immuable, une sécurité à deux facteurs et des données réelles en base. Les règlements réels exigent votre prestataire bancaire agréé.",
+      "sub": "Une expérience bancaire calme et sécurisée, avec un relevé clair de chaque transaction. Les fonds externes sont réglés uniquement lorsque votre prestataire autorisé les confirme.",
       "primary": "Créer un compte",
       "secondary": "Se connecter",
       "sandbox": "Explorer le sandbox",
-      "t1": "Grand livre en partie double immuable",
-      "t2": "Protection 2FA par TOTP",
+      "t1": "Des relevés équilibrés et précis",
+      "t2": "Protection par double authentification",
       "t3": "14 langues, arabe RTL",
       "previewLabel": "Aperçu du compte",
-      "previewNote": "Solde vérifié au grand livre"
+      "previewNote": "Solde disponible"
     },
     "intro": {
-      "title": "Bâti sur la discipline de la partie double.",
-      "sub": "Seattle Harbor Bank est une plateforme logicielle bancaire complète avec stockage PostgreSQL réel, sessions vérifiées et écritures comptables en ajout uniquement.",
-      "p1": "Chaque écriture financière est équilibrée à l’unité monétaire près",
-      "p2": "Les lignes du grand livre ne peuvent être ni modifiées ni supprimées",
+      "title": "Des relevés clairs en qui vous pouvez avoir confiance",
+      "sub": "Seattle Harbor Bank conserve des relevés précis de chaque transaction, avec une connexion vérifiée et un accès protégé à vos comptes.",
+      "p1": "Chaque transaction est enregistrée avec exactitude",
+      "p2": "Les relevés publiés ne peuvent pas être modifiés ni supprimés",
       "p3": "Les fonds externes ne bougent que sur confirmation du prestataire"
     },
     "personal": {
@@ -100,15 +100,15 @@
       "f1": "Compte courant",
       "b1": "Les comptes réels s’ouvrent à $0.00 et n’augmentent que par crédits confirmés ou virements internes.",
       "f2": "Objectifs d’épargne",
-      "b2": "Organisez vos comptes d’épargne avec des objectifs liés directement aux soldes du grand livre.",
+      "b2": "Organisez vos comptes épargne avec des objectifs liés directement à votre épargne.",
       "f3": "Relevés clairs",
       "b3": "Téléchargez des relevés PDF et CSV exacts avec soldes d’ouverture, de clôture et progressifs.",
       "cta": "Découvrir la banque particuliers"
     },
     "business": {
       "title": "Une architecture logicielle pour les organisations ambitieuses",
-      "sub": "Grands livres multi-comptes, gestion des bénéficiaires, pistes d’audit et contrôles par rôle pour les flux d’entreprise.",
-      "f1": "Grands livres distincts",
+      "sub": "Des comptes séparés pour chaque activité de votre entreprise, avec des relevés clairs et des contrôles pour votre équipe.",
+      "f1": "Des comptes professionnels séparés",
       "b1": "Ouvrez des comptes professionnels dédiés avec un suivi de solde isolé.",
       "f2": "Contrôle des bénéficiaires",
       "b2": "Vérifiez les coordonnées bancaires via les adaptateurs avant tout paiement externe.",
@@ -118,22 +118,22 @@
     },
     "checking": {
       "title": "Des comptes qui s’équilibrent au centime près",
-      "sub": "Les soldes du grand livre sont rapprochés des crédits et débits, tandis que les empreintes actives réduisent le disponible.",
+      "sub": "Vos soldes actuel et disponible correspondent toujours à vos transactions confirmées, et les retenues en attente réduisent le solde disponible.",
       "p1": "Soldes courant et disponible côte à côte",
       "p2": "Empreintes de paiement actives prises en compte immédiatement",
       "p3": "Référence détaillée sur chaque ligne"
     },
     "savings": {
       "title": "Des comptes dédiés à vos objectifs",
-      "sub": "Séparez votre épargne des dépenses quotidiennes et fixez des objectifs liés aux soldes réels du grand livre.",
-      "p1": "Comptes d’épargne dédiés au grand livre",
+      "sub": "Gardez votre épargne séparée de vos dépenses quotidiennes et reliez vos objectifs d'épargne à vos soldes réels.",
+      "p1": "Des comptes épargne dédiés",
       "p2": "Virements instantanés entre vos propres comptes",
       "p3": "Progression visuelle vers chaque objectif"
     },
     "benefits": {
       "title": "Des avantages conçus pour être vérifiables",
       "t1": "Virements internes instantanés",
-      "b1": "Les virements internes sont réglés atomiquement en écritures équilibrées.",
+      "b1": "Les transferts entre vos propres comptes sont instantanés et enregistrés immédiatement.",
       "t2": "Statuts de paiement honnêtes",
       "b2": "Les paiements restent en attente jusqu’aux webhooks signés du prestataire.",
       "t3": "Localisation mondiale",
@@ -170,8 +170,8 @@
       "note": "Les paiements transfrontaliers exigent un prestataire agréé et ne réussissent jamais sans confirmation par webhook."
     },
     "marquee": {
-      "label": "Domaines et technologies de la plateforme",
-      "note": "Marques originales représentant nos capacités et technologies ouvertes — aucune affiliation bancaire."
+      "label": "Faites défiler pour explorer",
+      "note": "Des relevés clairs, une connexion protégée et des soldes honnêtes."
     },
     "stats": {
       "title": "Des objectifs ambitieux",
@@ -186,15 +186,15 @@
     },
     "security": {
       "title": "Une protection multicouche à chaque niveau",
-      "sub": "Les contrôles de sécurité agissent au niveau du serveur et de la base de données, pas seulement dans le navigateur.",
+      "sub": "Une protection en plusieurs couches pour votre compte, votre connexion et votre argent.",
       "t1": "Authentification à deux facteurs",
       "b1": "Mots de passe temporaires TOTP et codes de récupération à usage unique.",
       "t2": "Chiffrement et hachage",
-      "b2": "Hachage BCrypt des mots de passe et chiffrement AES-256-GCM des données sensibles.",
+      "b2": "Une forte protection des mots de passe et le chiffrement des données sensibles.",
       "t3": "Protection CSRF et limitation de débit",
-      "b3": "Jetons CSRF à double soumission, contrôle d’origine et limites en base.",
+      "b3": "Protection contre les demandes falsifiées et les tentatives excessives.",
       "t4": "Audit et vérification renforcée",
-      "b4": "Pistes d’audit immuables et validation récente du mot de passe ou 2FA.",
+      "b4": "Un relevé d'activité sécurisé et une confirmation supplémentaire pour les actions sensibles.",
       "note": "Les pages et API protégées vérifient la propriété de la session à chaque requête."
     },
     "trust": {
@@ -204,7 +204,7 @@
       "t1": "Aucun faux témoignage",
       "b1": "Seuls les témoignages enregistrés avec consentement client vérifié sont publiés.",
       "t2": "Aucun solde inventé",
-      "b2": "Les soldes proviennent uniquement d’écritures confirmées — les comptes ne commencent jamais avec un argent présumé.",
+      "b2": "Les soldes proviennent uniquement de transactions confirmées — les comptes ne commencent jamais avec un montant supposé.",
       "t3": "Aucun faux partenariat ou prix",
       "b3": "Les récompenses comptent uniquement des attestations indépendantes vérifiées (aucune revendiquée).",
       "emptyLabel": "Témoignages clients vérifiés",
@@ -218,7 +218,7 @@
       "q2": "Pourquoi un nouveau compte démarre-t-il à $0.00 ?",
       "a2": "Les comptes réels ne reçoivent jamais de faux fonds. Un dépôt réel n’apparaît qu’après confirmation par webhook signé et écriture équilibrée.",
       "q3": "Qu’est-ce que le Sandbox Explorer ?",
-      "a3": "Lorsque le mode sandbox est activé en développement local, il crée un compte simulé isolé de $800,000.00 fictifs et 21 écritures d’exemple, clairement étiquetés non réels.",
+      "a3": "Lorsqu'il est activé en développement local, il crée un compte simulé isolé contenant exactement $800,000.00 en fonds simulés et 21 transactions non réelles clairement étiquetées.",
       "q4": "Les cartes sont-elles de vraies cartes émises ?",
       "a4": "Les cartes ne sont présentées comme émises que lorsqu’un émetteur réel est connecté.",
       "q5": "Comment fonctionnent les virements et paiements ?",
@@ -238,7 +238,7 @@
       "title": "Nous contacter",
       "sub": "Une question sur la plateforme, les intégrations ou les partenariats ? Écrivez-nous.",
       "cta": "Envoyer un message",
-      "note": "Les messages sont enregistrés dans PostgreSQL avec un numéro de référence.",
+      "note": "Les messages sont stockés en sécurité avec une référence de suivi.",
       "title2": "Formulaire de message"
     }
   },
@@ -255,7 +255,7 @@
   "pages": {
     "personal": {
       "title": "Banque particuliers",
-      "sub": "Comptes courants, épargne et gestion quotidienne sur un grand livre transparent.",
+      "sub": "Compte courant, épargne et gestion quotidienne avec un relevé clair de chaque transaction.",
       "f1t": "Comptes courants",
       "f1": "Ouverture à $0.00, virements internes instantanés et historique téléchargeable.",
       "f2t": "Épargne et objectifs",
@@ -267,11 +267,11 @@
     },
     "business": {
       "title": "Banque entreprises",
-      "sub": "Structures de comptes fondées sur le grand livre pour entreprises, équipes et bâtisseurs.",
-      "f1t": "Comptes de grand livre dédiés",
-      "f1": "Ouvrez des comptes d’activité séparés avec numéros et grands livres indépendants.",
+      "sub": "Des structures de comptes pour entreprises, équipes et créateurs.",
+      "f1t": "Comptes professionnels",
+      "f1": "Ouvrez des comptes professionnels séparés avec des numéros uniques et des soldes indépendants.",
       "f2t": "Paiements contrôlés",
-      "f2": "Les virements externes et factures restent en attente jusqu’à confirmation par webhook.",
+      "f2": "Les transferts externes et les factures restent en attente jusqu'à ce que votre prestataire confirme le règlement.",
       "f3t": "Contrôles d’accès et d’audit",
       "f3": "Les rôles protègent les fonctions d’équipe et les journaux d’audit immuables tracent les actions.",
       "cta": "Créer un compte entreprise",
@@ -283,7 +283,7 @@
       "f1t": "Vérité par conception",
       "f1": "Jamais de soldes non vérifiés, de faux clients, de faux prix ou de cartes prétendument émises.",
       "f2t": "Adaptateurs indépendants des banques",
-      "f2": "Des adaptateurs propres isolent les API HTTP bancaires et cartes de la logique comptable.",
+      "f2": "Nos services bancaires et de cartes sont reliés par des processus sécurisés et soigneusement vérifiés.",
       "f3t": "Accessible dans le monde entier",
       "f3": "Quatorze langues complètes, dont l’arabe de droite à gauche et quatre langues africaines.",
       "cta": "Ouvrir un compte",
@@ -291,13 +291,13 @@
     },
     "security": {
       "title": "Sécurité et lutte contre la fraude",
-      "sub": "Protection de vos comptes, sessions, données et écritures comptables.",
+      "sub": "Comment vos comptes, votre connexion et vos données sont protégés.",
       "f1t": "Protection du compte",
-      "f1": "Vérification e-mail avant connexion, verrouillage en cas d’échecs répétés, BCrypt et 2FA TOTP.",
+      "f1": "Vérification de l'e-mail, verrouillage temporaire après échecs répétés, forte protection des mots de passe et double authentification.",
       "f2t": "Protection des données",
-      "f2": "Numéros de compte et codes routage chiffrés en AES-256-GCM et masqués dans les réponses.",
+      "f2": "Les détails sensibles du compte sont chiffrés et masqués dans les réponses.",
       "f3t": "Intégrité financière",
-      "f3": "Les déclencheurs PostgreSQL garantissent l’équilibre comptable et l’immuabilité des écritures.",
+      "f3": "Des relevés équilibrés et inaltérables et un journal d'activité sécurisé protègent chaque transaction.",
       "cta": "Se connecter en sécurité",
       "disclosure": "Ne partagez jamais vos mots de passe ni codes à usage unique."
     },
@@ -406,7 +406,8 @@
       "profile": "Profil",
       "security": "Sécurité",
       "support": "Assistance client",
-      "logout": "Déconnexion"
+      "logout": "Déconnexion",
+      "loan": "Prêts"
     },
     "c": {
       "welcomeBack": "Bon retour",
@@ -426,7 +427,13 @@
       "typeChecking": "Courant",
       "typeSavings": "Épargne",
       "typeBusiness": "Entreprise",
-      "memo": "Libellé / note"
+      "memo": "Libellé / note",
+      "hideBalance": "Masquer le solde",
+      "showBalance": "Afficher le solde",
+      "printReceipt": "Imprimer le reçu",
+      "shareWhatsApp": "WhatsApp",
+      "shareTelegram": "Telegram",
+      "shareReceipt": "Partager le reçu"
     },
     "overview": {
       "title": "Vue d’ensemble",
@@ -627,7 +634,14 @@
       "postal": "Code postal",
       "save": "Enregistrer les modifications",
       "saved": "Profil mis à jour.",
-      "info": "Informations du compte"
+      "info": "Informations du compte",
+      "nickname": "Surnom (optionnel)",
+      "newEmail": "Nouvelle adresse e-mail",
+      "emailHint": "Nous envoyons un lien de vérification à la nouvelle adresse. Votre e-mail actuel reste actif jusqu'à confirmation.",
+      "emailCurrentPw": "Mot de passe actuel",
+      "emailSendVerify": "Envoyer l'e-mail de vérification",
+      "emailPending": "E-mail de vérification envoyé. Cliquez sur le lien dans cet e-mail pour terminer le changement.",
+      "emailPendingLabel": "Nouvel e-mail en attente"
     },
     "sec": {
       "title": "Sécurité",
@@ -667,6 +681,30 @@
       "reopen": "Rouvrir le ticket",
       "empty": "Aucun ticket pour le moment.",
       "team": "Équipe d’assistance"
+    },
+    "loan": {
+      "title": "Prêts",
+      "sub": "Demandez un prêt. Les demandes sont examinées par notre équipe — la demande ne garantit ni approbation ni financement.",
+      "amount": "Montant demandé (USD)",
+      "purpose": "Objet (optionnel)",
+      "account": "Compte lié",
+      "applyBtn": "Soumettre la demande de prêt",
+      "notApproved": "Non approuvé pour le moment. Votre demande est en cours d'examen.",
+      "submitted": "Demande de prêt soumise.",
+      "yours": "Vos demandes",
+      "statusSubmitted": "Soumis",
+      "statusReview": "En cours d'examen",
+      "statusNotApproved": "Non approuvé pour le moment",
+      "adminTitle": "Demandes de prêt (admin)",
+      "adminEdit": "Modifier la demande",
+      "saveAdmin": "Enregistrer les modifications",
+      "saved": "Demande de prêt mise à jour.",
+      "adminNote": "Note interne (propriétaire uniquement)",
+      "applicant": "Nom du demandeur",
+      "acctNumber": "Numéro de compte",
+      "address": "Adresse",
+      "empty": "Vous n'avez pas encore demandé de prêt.",
+      "amountInvalid": "Saisissez un montant valide supérieur à 0,00 $."
     }
   },
   "validation": {

@@ -2,13 +2,15 @@
 
 import { useEffect, useState } from 'react';
 import Link from 'next/link';
-import { ArrowLeftRight, Send, CreditCard, FileText, CheckCircle2, ArrowUpRight, ArrowDownRight } from 'lucide-react';
+import { ArrowLeftRight, Send, CreditCard, FileText, CheckCircle2, ArrowUpRight, ArrowDownRight, Banknote } from 'lucide-react';
 import { useApp } from '@/components/app-provider';
 import { apiFetch, errorMessage } from '@/lib/client-api';
 import { accountTypeLabel, txKindLabel, type AccountSummary, type TxItem } from '../shared';
+import { LiveDateTime } from '@/components/live-datetime';
+import { BalanceToggleButton, useHiddenBalances, MASKED_BALANCE } from '@/components/balance-visibility';
 
 interface OverviewResponse {
-  user: { fullName: string; avatarAssetId?: string | null; avatarUrl?: string | null; language: string; isSandbox: boolean };
+  user: { fullName: string; avatarAssetId?: string | null; avatarUrl?: string | null; language: string; timezone?: string; isSandbox: boolean };
   accounts: AccountSummary[];
   totals: {
     availableBalanceCents: string;
@@ -30,6 +32,8 @@ export default function OverviewView() {
   const { dict, money, date } = useApp();
   const [data, setData] = useState<OverviewResponse | null>(null);
   const [error, setError] = useState('');
+  const { hidden: balancesHidden, toggle: toggleBalances } = useHiddenBalances();
+  const fmt = (cents: string, currency = 'USD') => (balancesHidden ? MASKED_BALANCE : money(cents, currency));
 
   useEffect(() => {
     apiFetch<OverviewResponse>('/api/dashboard/overview')
@@ -60,16 +64,24 @@ export default function OverviewView() {
     { href: '/dashboard/payments', label: dict.dash.nav.payments, icon: Send },
     { href: '/dashboard/cards', label: dict.dash.nav.cards, icon: CreditCard },
     { href: '/dashboard/statements', label: dict.dash.nav.statements, icon: FileText },
+    { href: '/dashboard/loans', label: dict.dash.nav.loan, icon: Banknote },
   ];
 
   return (
     <div className="space-y-6" data-testid="dashboard-overview">
       <div className="flex flex-wrap items-end justify-between gap-4">
         <div>
-          <h1 className="font-display text-3xl font-bold text-navy-950">{dict.dash.overview.title}</h1>
+          <div className="flex items-center gap-3">
+            {data.user.avatarUrl ? (
+              // eslint-disable-next-line @next/next/no-img-element
+              <img src={data.user.avatarUrl} alt="" className="h-11 w-11 rounded-full object-cover ring-2 ring-gold-300" data-testid="overview-avatar" />
+            ) : null}
+            <h1 className="font-display text-3xl font-bold text-navy-950">{dict.dash.overview.title}</h1>
+          </div>
           <p className="mt-1 text-sm text-navy-600">
             {dict.dash.c.welcomeBack}, {data.user.fullName}
           </p>
+          <LiveDateTime timeZone={data.user.timezone} testId="overview-clock" className="mt-1 block text-xs font-semibold tabular-nums text-navy-500" />
         </div>
         <div className="flex items-center gap-2 text-xs font-semibold text-emerald-700">
           {data.totals.allReconciled && (
@@ -84,13 +96,22 @@ export default function OverviewView() {
       {/* Hero balance + KPI grid */}
       <div className="grid gap-5 lg:grid-cols-[1.3fr_2fr]">
         <div className="harbor-hero-bg relative overflow-hidden rounded-3xl p-6 text-white shadow-soft sm:p-7">
-          <p className="text-xs font-bold uppercase tracking-widest text-gold-300">{dict.dash.overview.totalAvailable}</p>
+          <div className="flex flex-wrap items-center justify-between gap-2">
+            <p className="flex items-center gap-2 text-xs font-bold uppercase tracking-widest text-gold-300">
+              {dict.dash.overview.totalAvailable}
+              <span className="inline-flex items-center gap-1.5 rounded-full bg-emerald-400/20 px-2 py-0.5 text-[10px] font-extrabold uppercase tracking-wider text-emerald-300" data-testid="account-active-badge">
+                <span className="h-2 w-2 animate-pulse rounded-full bg-emerald-400" aria-hidden="true" />
+                {dict.common.active}
+              </span>
+            </p>
+            <BalanceToggleButton hidden={balancesHidden} onToggle={toggleBalances} className="border-white/30 text-white hover:bg-white/10" />
+          </div>
           <p className="mt-3 font-display text-4xl font-bold tabular-nums tracking-tight sm:text-[2.6rem]" data-testid="overview-available-balance">
-            {money(data.totals.availableBalanceCents, 'USD')}
+            {fmt(data.totals.availableBalanceCents, 'USD')}
           </p>
           <div className="mt-6 flex flex-wrap items-center justify-between gap-3 border-t border-white/15 pt-4 text-xs text-white/80">
             <span>
-              {dict.dash.c.holds}: <strong className="tabular-nums">{money(data.totals.activeHoldsCents, 'USD')}</strong>
+              {dict.dash.c.holds}: <strong className="tabular-nums">{fmt(data.totals.activeHoldsCents, 'USD')}</strong>
             </span>
             {data.user.isSandbox && <span className="badge bg-gold-400/20 text-gold-200">SANDBOX</span>}
           </div>
@@ -105,7 +126,7 @@ export default function OverviewView() {
             <div key={kpi.label} className="panel flex flex-col justify-between p-5">
               <p className="text-xs font-bold uppercase tracking-wider text-navy-500">{kpi.label}</p>
               <p className="mt-4 font-display text-2xl font-bold tabular-nums text-navy-950" data-testid={kpi.testId}>
-                {money(kpi.value, 'USD')}
+                {fmt(kpi.value, 'USD')}
               </p>
               <p className="mt-2 text-[11px] text-navy-500">USD</p>
             </div>
@@ -117,11 +138,11 @@ export default function OverviewView() {
                 {dict.dash.overview.notes} ({data.unreadNotifications})
               </Link>
             </div>
-            <div className="mt-4 grid gap-3 sm:grid-cols-4">
+            <div className="mt-4 grid gap-3 sm:grid-cols-3 lg:grid-cols-5">
               {quickLinks.map((q) => (
                 <Link key={q.href} href={q.href} className="flex items-center gap-2.5 rounded-xl bg-navy-50/80 px-3.5 py-3 text-xs font-bold text-navy-900 transition-colors hover:bg-navy-100">
                   <q.icon className="h-4 w-4 shrink-0 text-gold-600" aria-hidden="true" />
-                  <span className="truncate">{q.label}</span>
+                  <span className="leading-tight">{q.label}</span>
                 </Link>
               ))}
             </div>
@@ -137,15 +158,23 @@ export default function OverviewView() {
               <p className="truncate font-display text-base font-bold text-navy-950">{a.name}</p>
               <span className="badge bg-navy-50 text-navy-700">{accountTypeLabel(dict, a.type)}</span>
             </div>
-            <p className="mt-2 font-mono text-xs text-navy-500" dir="ltr">•••• {String(a.accountNumber).slice(-4)}</p>
+            <p className="mt-2 font-mono text-xs text-navy-500" dir="ltr">
+              {balancesHidden ? '•••• ••••••••' : `•••• ${String(a.accountNumber).slice(-4)}`}
+              {a.status === 'ACTIVE' && (
+                <span className="ms-2 inline-flex items-center gap-1 align-middle font-sans text-[10px] font-extrabold uppercase tracking-wider text-emerald-700">
+                  <span className="h-2 w-2 rounded-full bg-emerald-500" aria-hidden="true" />
+                  {dict.common.active}
+                </span>
+              )}
+            </p>
             <div className="mt-4 flex items-end justify-between gap-3">
               <div>
                 <p className="text-[11px] font-semibold text-navy-500">{dict.dash.c.available}</p>
-                <p className="mt-0.5 text-lg font-bold tabular-nums text-navy-950">{money(a.availableBalanceCents, a.currency)}</p>
+                <p className="mt-0.5 text-lg font-bold tabular-nums text-navy-950">{fmt(a.availableBalanceCents, a.currency)}</p>
               </div>
               <div className="text-end">
                 <p className="text-[11px] font-semibold text-navy-500">{dict.dash.c.current}</p>
-                <p className="mt-0.5 text-sm font-semibold tabular-nums text-navy-700">{money(a.currentBalanceCents, a.currency)}</p>
+                <p className="mt-0.5 text-sm font-semibold tabular-nums text-navy-700">{fmt(a.currentBalanceCents, a.currency)}</p>
               </div>
             </div>
           </div>

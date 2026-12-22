@@ -75,23 +75,23 @@
   },
   "home": {
     "hero": {
-      "eyebrow": "Ledger-native online banking software",
+      "eyebrow": "Everyday banking, clear and secure",
       "title": "Banking clarity, crafted for the modern world.",
-      "sub": "A refined banking experience backed by an immutable double-entry ledger, two-factor security and real database records. External money movement settles only when your authorized banking provider confirms it.",
+      "sub": "A calm, secure banking experience with a clear record of every transaction. External money movement settles only when your authorized banking provider confirms it.",
       "primary": "Create Account",
       "secondary": "Sign In",
       "sandbox": "Explore the Sandbox",
-      "t1": "Immutable double-entry ledger",
-      "t2": "TOTP two-factor protection",
+      "t1": "Balanced, accurate records",
+      "t2": "Two-factor sign-in protection",
       "t3": "14 languages, Arabic RTL",
       "previewLabel": "Account overview",
-      "previewNote": "Ledger-backed balance"
+      "previewNote": "Available balance"
     },
     "intro": {
-      "title": "Built on double-entry discipline",
-      "sub": "Seattle Harbor Bank is banking software with real PostgreSQL storage, verified sessions and append-only accounting records.",
-      "p1": "Every posting is balanced to the minor unit",
-      "p2": "Ledger lines cannot be edited or deleted",
+      "title": "Clear records you can trust",
+      "sub": "Seattle Harbor Bank keeps careful, accurate records of every transaction, with verified sign-in and protected access to your accounts.",
+      "p1": "Every transaction is recorded accurately",
+      "p2": "Posted records cannot be changed or deleted",
       "p3": "External funds settle only after provider confirmation"
     },
     "personal": {
@@ -100,53 +100,53 @@
       "f1": "Personal checking",
       "b1": "Real accounts open at $0.00 and grow only through confirmed credits and internal transfers.",
       "f2": "Savings goals",
-      "b2": "Organize savings accounts with targets linked directly to ledger balances.",
+      "b2": "Organize savings accounts with goals linked directly to your savings.",
       "f3": "Clear statements",
       "b3": "Download exact PDF and CSV statements with running balances.",
       "cta": "Explore personal banking"
     },
     "business": {
       "title": "Software architecture for ambitious organizations",
-      "sub": "Multi-account ledgers, beneficiary workflows, audit trails and role-based controls designed for business banking workflows.",
-      "f1": "Separate business ledgers",
+      "sub": "Separate accounts for each part of your business, with clear records and controls for your team.",
+      "f1": "Separate business accounts",
       "b1": "Open dedicated business accounts with isolated balance tracking.",
       "f2": "Beneficiary controls",
-      "b2": "Verify beneficiary details through provider adapters before external payouts.",
+      "b2": "Beneficiary details are carefully checked before any external payout.",
       "f3": "Audit-ready records",
-      "b3": "Append-only audit logs capture administrative and security events.",
+      "b3": "A secure record of important activity is kept for every account.",
       "cta": "Explore business banking"
     },
     "checking": {
       "title": "Accounts that reconcile to the cent",
-      "sub": "Ledger balances are continuously reconciled against credit and debit lines, while active holds reduce available funds.",
+      "sub": "Your current and available balances always match your confirmed transactions, and pending holds reduce available funds.",
       "p1": "Current and available balances side by side",
       "p2": "Active payment holds reflected immediately",
       "p3": "Detailed reference on every line"
     },
     "savings": {
       "title": "Purpose-built accounts for your goals",
-      "sub": "Keep savings separate from daily spending and link savings goals to real savings ledger balances.",
-      "p1": "Dedicated savings ledger accounts",
+      "sub": "Keep savings separate from daily spending and link savings goals to your real savings balances.",
+      "p1": "Dedicated savings accounts",
       "p2": "Instant transfers between your own accounts",
       "p3": "Visual progress toward each savings target"
     },
     "benefits": {
-      "title": "Engineered benefits you can inspect",
+      "title": "Benefits you can see and trust",
       "t1": "Instant internal transfers",
-      "b1": "Transfers between your own accounts settle atomically in the ledger.",
+      "b1": "Transfers between your own accounts complete instantly and are recorded right away.",
       "t2": "Honest payment states",
-      "b2": "External payments stay pending until signed provider webhooks settle them.",
-      "t3": "Global localization",
+      "b2": "External payments stay pending until your provider confirms them.",
+      "t3": "Available worldwide",
       "b3": "Country and language preferences never affect your money.",
       "t4": "Secure card controls",
-      "b4": "Freeze cards, adjust limits and protect details with step-up verification."
+      "b4": "Freeze cards, adjust limits and protect details with extra confirmation."
     },
     "cards": {
-      "title": "Card management built on real issuer adapters",
-      "sub": "Physical, virtual and debit card records with masked numbers by default and issuer-driven controls.",
+      "title": "Card controls with honest status",
+      "sub": "Physical, virtual and debit card records with masked numbers by default and clear controls.",
       "p1": "Numbers masked until fresh verification",
       "p2": "Freeze, unfreeze and adjust limits",
-      "p3": "Replacements routed through issuer adapters",
+      "p3": "Replacement requests handled through your card provider",
       "warnTitle": "Issuance status: not connected by default",
       "warnBody": "Cards are never shown as issued unless a real card provider returns an active record.",
       "cta": "View card controls"
@@ -154,7 +154,7 @@
     "online": {
       "title": "A dashboard that works beautifully on every screen",
       "sub": "Responsive layouts, touch-friendly navigation and fast updates across phone, tablet, laptop and desktop.",
-      "p1": "Mobile menu with zero horizontal overflow",
+      "p1": "Mobile menu that fits any screen",
       "p2": "Smooth transitions and instant filters",
       "mTitle": "On-the-go control",
       "mBody": "Move money internally, lock cards, review notifications and download statements from any device."
@@ -167,11 +167,11 @@
       "p3": "Changing country never changes your currency or funds",
       "lLabel": "14 interface languages",
       "cLabel": "249 selectable countries",
-      "note": "Cross-border payouts require a live authorized provider and signed webhook confirmation."
+      "note": "Cross-border payouts require a live, authorized provider."
     },
     "marquee": {
-      "label": "Platform domains & technology capabilities",
-      "note": "Original marks representing platform capabilities and open technologies — not partner or bank endorsements."
+      "label": "Scroll to explore",
+      "note": "Clear records, protected sign-in and honest balances — the way banking should feel."
     },
     "stats": {
       "title": "Milestones on the horizon",
@@ -186,16 +186,16 @@
     },
     "security": {
       "title": "Layered protection at every boundary",
-      "sub": "Security controls live in the server and database layers, not just in the browser interface.",
+      "sub": "Layered protection for your account, your sign-in and your money.",
       "t1": "Two-factor authentication",
       "b1": "Time-based one-time passwords and single-use recovery codes.",
       "t2": "Encryption & hashed secrets",
-      "b2": "BCrypt password hashing and AES-256-GCM field encryption.",
-      "t3": "CSRF & rate limiting",
-      "b3": "Double-submit tokens, origin checks and database-backed rate limits.",
-      "t4": "Audit logs & step-up auth",
-      "b4": "Immutable audit trails and fresh password or 2FA verification for sensitive actions.",
-      "note": "Protected routes and APIs verify session ownership on every request."
+      "b2": "Strong password protection and encrypted sensitive details.",
+      "t3": "Protection from abuse",
+      "b3": "Protection against forged requests and too many attempts.",
+      "t4": "Activity record & extra confirmation",
+      "b4": "A secure activity record and extra confirmation for sensitive actions.",
+      "note": "Your session is checked on every protected page and request."
     },
     "trust": {
       "title": "Trust built on transparency",
@@ -204,7 +204,7 @@
       "t1": "No fabricated testimonials",
       "b1": "Testimonials publish only when verified consent exists in our database.",
       "t2": "No invented balances",
-      "b2": "Balances come only from confirmed ledger entries — accounts never start with assumed money.",
+      "b2": "Balances come only from confirmed transactions — accounts never start with assumed money.",
       "t3": "No fake awards or partnerships",
       "b3": "Awards count only independently verified records in our database (currently none claimed).",
       "emptyLabel": "Verified customer testimonials",
@@ -214,15 +214,15 @@
       "title": "Frequently asked questions",
       "sub": "Straight answers about accounts, money movement, cards.",
       "q1": "Is Seattle Harbor Bank a licensed bank?",
-      "a1": "No. This is a banking software platform that can connect to licensed banks through adapters, but it is not itself a chartered or FDIC-insured bank.",
+      "a1": "No. This is banking software that can connect to licensed providers, but it is not itself a chartered or FDIC-insured bank.",
       "q2": "Why does a new account start at $0.00?",
-      "a2": "Real accounts never receive fabricated funds. Deposits appear only after an authorized provider confirms settlement by signed webhook and a balanced journal.",
+      "a2": "Real accounts never receive fabricated funds. Deposits appear only after an authorized provider confirms settlement and the entry is recorded.",
       "q3": "What is the Sandbox Explorer?",
-      "a3": "Where enabled in local development, it creates an isolated simulated account holding exactly $800,000.00 in simulated funds and 21 clearly labeled non-real ledger entries.",
+      "a3": "Where enabled in local development, it creates an isolated simulated account holding exactly $800,000.00 in simulated funds and 21 clearly labeled non-real transactions.",
       "q4": "Are the cards real issued cards?",
       "a4": "Cards are not shown as issued until a live card issuer is connected.",
       "q5": "How do transfers and payments work?",
-      "a5": "Internal transfers between your own accounts settle immediately. External payments wait with your banking provider until confirmed by webhook.",
+      "a5": "Internal transfers between your own accounts settle immediately. External payments wait until your provider confirms them.",
       "q6": "Does changing country change my money?",
       "a6": "Never. Changing country or language only updates formats, time zones and interface language."
     },
@@ -238,7 +238,7 @@
       "title": "Contact us",
       "sub": "Have a question about the platform, integrations or capabilities? Send a message to our team.",
       "cta": "Send a message",
-      "note": "Messages are stored securely in PostgreSQL with a tracking reference.",
+      "note": "Messages are stored securely with a tracking reference.",
       "title2": "Message form"
     }
   },
@@ -255,7 +255,7 @@
   "pages": {
     "personal": {
       "title": "Personal Banking",
-      "sub": "Personal checking, savings and everyday money management on a transparent ledger.",
+      "sub": "Personal checking, savings and everyday money management with a clear record of every transaction.",
       "f1t": "Checking accounts",
       "f1": "Open at $0.00 with instant internal transfers between your own accounts and downloadable history.",
       "f2t": "Savings & goals",
@@ -267,11 +267,11 @@
     },
     "business": {
       "title": "Business Banking",
-      "sub": "Ledger-driven account structures for companies, teams and builders.",
-      "f1t": "Business ledger accounts",
-      "f1": "Open separate business accounts with unique account numbers and independent ledgers.",
+      "sub": "Account structures for companies, teams and builders.",
+      "f1t": "Business accounts",
+      "f1": "Open separate business accounts with unique account numbers and independent balances.",
       "f2t": "Controlled payouts",
-      "f2": "External transfers and bills wait in pending status until provider webhooks confirm settlement.",
+      "f2": "External transfers and bills wait in pending status until your provider confirms settlement.",
       "f3t": "Access & audit controls",
       "f3": "Role-based access controls protect staff endpoints and immutable logs track actions.",
       "cta": "Create Business Account",
@@ -279,11 +279,11 @@
     },
     "about": {
       "title": "About Us",
-      "sub": "An engineering-first approach to online banking software.",
+      "sub": "A straightforward approach to online banking.",
       "f1t": "Truthful by design",
       "f1": "We never display unverified balances, fake customers, made-up awards or unissued cards as real.",
-      "f2t": "Provider-agnostic adapters",
-      "f2": "Clean adapters isolate banking and card HTTP APIs from double-entry ledger logic.",
+      "f2t": "Secure, checked connections",
+      "f2": "Our banking and card services are connected through secure, carefully checked processes.",
       "f3t": "Accessible worldwide",
       "f3": "Fourteen complete languages including Arabic RTL, Yoruba, Igbo, Hausa and Swahili.",
       "cta": "Open an Account",
@@ -291,13 +291,13 @@
     },
     "security": {
       "title": "Security & Fraud Protection",
-      "sub": "How accounts, sessions, data and ledger records are protected.",
+      "sub": "How your accounts, sign-in and data are protected.",
       "f1t": "Account protection",
-      "f1": "Email verification, lockout after repeated failures, BCrypt hashing and TOTP two-factor authentication.",
+      "f1": "Email verification, temporary lockout after repeated failed attempts, strong password protection and two-factor authentication.",
       "f2t": "Data protection",
-      "f2": "Account and routing numbers are encrypted with AES-256-GCM and masked in responses.",
+      "f2": "Sensitive account details are encrypted and masked in responses.",
       "f3t": "Financial integrity",
-      "f3": "PostgreSQL triggers enforce balanced journals and immutable ledger lines and audit logs.",
+      "f3": "Balanced, unchangeable records and a secure activity log protect every transaction.",
       "cta": "Sign In Securely",
       "disclosure": "Never share passwords or one-time codes."
     },
@@ -406,7 +406,8 @@
       "profile": "Profile",
       "security": "Security",
       "support": "Customer Support",
-      "logout": "Logout"
+      "logout": "Logout",
+      "loan": "Loans"
     },
     "c": {
       "welcomeBack": "Welcome back",
@@ -426,7 +427,13 @@
       "typeChecking": "Checking",
       "typeSavings": "Savings",
       "typeBusiness": "Business",
-      "memo": "Memo / note"
+      "memo": "Memo / note",
+      "hideBalance": "Hide balance",
+      "showBalance": "Show balance",
+      "printReceipt": "Print receipt",
+      "shareWhatsApp": "WhatsApp",
+      "shareTelegram": "Telegram",
+      "shareReceipt": "Share receipt"
     },
     "overview": {
       "title": "Overview",
@@ -627,7 +634,14 @@
       "postal": "Postal code",
       "save": "Save changes",
       "saved": "Profile updated successfully.",
-      "info": "Account information"
+      "info": "Account information",
+      "nickname": "Nickname (optional)",
+      "newEmail": "New email address",
+      "emailHint": "We send a verification link to the new address. Your current email stays active until you confirm the new one.",
+      "emailCurrentPw": "Current password",
+      "emailSendVerify": "Send verification email",
+      "emailPending": "Verification email sent. Confirm via the link in that email to complete the change.",
+      "emailPendingLabel": "Pending new email"
     },
     "sec": {
       "title": "Security",
@@ -667,6 +681,30 @@
       "reopen": "Reopen ticket",
       "empty": "No support tickets yet.",
       "team": "Support team"
+    },
+    "loan": {
+      "title": "Loans",
+      "sub": "Apply for a loan. Applications are reviewed by our team — applying does not guarantee approval or funding.",
+      "amount": "Amount requested (USD)",
+      "purpose": "Purpose (optional)",
+      "account": "Linked account",
+      "applyBtn": "Submit loan application",
+      "notApproved": "Not approved at this time. Your application is under review.",
+      "submitted": "Loan application submitted.",
+      "yours": "Your applications",
+      "statusSubmitted": "Submitted",
+      "statusReview": "Under review",
+      "statusNotApproved": "Not approved at this time",
+      "adminTitle": "Loan applications (admin)",
+      "adminEdit": "Edit application",
+      "saveAdmin": "Save changes",
+      "saved": "Loan application updated.",
+      "adminNote": "Internal note (owner only)",
+      "applicant": "Applicant name",
+      "acctNumber": "Account number",
+      "address": "Address",
+      "empty": "You have not applied for a loan yet.",
+      "amountInvalid": "Enter a valid amount greater than $0.00."
     }
   },
   "validation": {

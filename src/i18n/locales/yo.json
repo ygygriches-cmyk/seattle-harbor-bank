@@ -21,8 +21,8 @@
     },
     "savings": {
       "p3": "Ilọsiwaju ti a le wo lodi si ibi-afẹde ifowopamọ kọọkan",
-      "p1": "Awọn akaunti iwe akaunti ti a ya sọtọ fun ifowopamọ",
-      "sub": "Jẹ ki ifowopamọ ya sọtọ lati inawo ojoojumọ ki o so awọn ibi-afẹde ifowopamọ mọ awọn owo to ku lori iwe akaunti gidi.",
+      "p1": "Dedicated savings accounts",
+      "sub": "Keep savings separate from daily spending and link savings goals to your real savings balances.",
       "p2": "Awọn gbigbe lẹsẹkẹsẹ laarin awọn akaunti tirẹ",
       "title": "Awọn akaunti ti a ṣe pataki fun awọn ero rẹ"
     },
@@ -31,40 +31,40 @@
       "p2": "Di, tu ati ṣatunṣe awọn opin",
       "cta": "Wo awọn iṣakoso kaadi",
       "warnBody": "Awọn kaadi kii ṣe afihan bi a ti gbejade ayafi ti olupese kaadi gidi kan da igbasilẹ ti n ṣiṣẹ pada.",
-      "sub": "Awọn igbasilẹ kaadi ti ara, ti foju ati ti debiti ti a fi nọmba ti a bo nipasẹ aiyipada pẹlu awọn iṣakoso ti olufun kaadi n ṣe.",
-      "title": "Iṣakoso kaadi ti a kọ lori awọn oluyipada olufun kaadi gidi",
+      "sub": "Physical, virtual and debit card records with masked numbers by default and clear controls.",
+      "title": "Card controls with honest status",
       "warnTitle": "Ipo ipinfunni: ko ti sopọ nipasẹ aiyipada",
-      "p3": "Awọn iyipada ti a ran nipasẹ awọn oluyipada olufun kaadi"
+      "p3": "Replacement requests handled through your card provider"
     },
     "security": {
       "t2": "Ìsekóòdù ati asiri ti a kọọda",
-      "b4": "Awọn itọpa iṣayẹwo ti ko yipada ati ijẹrisi ọrọ igbaniwọle tuntun tabi 2FA fun awọn iṣe ifura.",
-      "t4": "Awọn akọsile iṣayẹwo ati ijẹrisi igbesẹ-soke",
-      "b3": "Awọn ami ifisilẹ lẹẹmeji, awọn ayẹwo ipilẹṣẹ ati awọn opin oṣuwọn ti data ṣe atilẹyin.",
-      "sub": "Awọn iṣakoso aabo n wa ninu olupin ati awọn ipele data, kii ṣe ninu wiwo ẹrọ aṣawakiri nikan.",
+      "b4": "A secure activity record and extra confirmation for sensitive actions.",
+      "t4": "Activity record & extra confirmation",
+      "b3": "Protection against forged requests and too many attempts.",
+      "sub": "Layered protection for your account, your sign-in and your money.",
       "b1": "Awọn ọrọ igbaniwọle ti o da lori akoko ti a n lo fun igba kan ati awọn koodu imularada lilo ẹyọkan.",
       "t1": "Ijẹrisi ifosiwewe meji",
-      "b2": "Ìkóọdù ọrọ igbaniwọle BCrypt ati ìsekóòdù aaye AES-256-GCM.",
-      "note": "Awọn ipa-ọna ti a daabobo ati awọn API n jẹrisi nini igba lori gbogbo ibeere.",
-      "t3": "CSRF ati idiwọn oṣuwọn",
+      "b2": "Strong password protection and encrypted sensitive details.",
+      "note": "Your session is checked on every protected page and request.",
+      "t3": "Protection from abuse",
       "title": "Idaabobo orun lori gbogbo aala"
     },
     "hero": {
       "previewLabel": "Akopọ akaunti",
       "t3": "Ede 14, Ede Larabaa RTL",
       "sandbox": "Ye Sandbox",
-      "t1": "Iwe akaunti ilọpo meji ti ko le yipada",
+      "t1": "Balanced, accurate records",
       "title": "Iye aabo banki pẹlu idaniloju fun ayé ode oni.",
-      "sub": "Iriri ile-ifowopamọ ti a ṣe da nipa iwe akaunti ilọpo meji ti ko le yipada, aabo ifosiwewe meji ati awọn igbasilẹ data gidi. Gbigbe owo ita n ṣe iduroṣinṣin nikan nigbati olupese ile-ifowopamọ ti a fun ni aṣẹ jẹrisi rẹ.",
+      "sub": "A calm, secure banking experience with a clear record of every transaction. External money movement settles only when your authorized banking provider confirms it.",
       "primary": "Ṣii akaunti",
       "secondary": "Wọle",
-      "previewNote": "Owo to ku lori iwe akaunti",
-      "t2": "Idaabobo TOTP fun ifosiwewe meji",
-      "eyebrow": "Sọfitiwia banki ti o gbe lori iwe akaunti"
+      "previewNote": "Available balance",
+      "t2": "Two-factor sign-in protection",
+      "eyebrow": "Everyday banking, clear and secure"
     },
     "personal": {
       "title": "Awọn akaunti lojoojumọ pẹlu alaye ti o han gbangba",
-      "b2": "Ṣeto awọn akaunti ifowopamọ pẹlu awọn ibi-afẹde ti a so taara mọ owo to ku lori iwe akaunti.",
+      "b2": "Organize savings accounts with goals linked directly to your savings.",
       "cta": "Ṣawari ile-ifowopamọ ti ara ẹni",
       "b3": "Ṣe igbasilẹ awọn iroyin akaunti PDF ati CSV ti o deede pẹlu owo to ku lori gbogbo ila.",
       "f2": "Awọn ibi-afẹde ifowopamọ",
@@ -83,19 +83,19 @@
       "t2": "Ko si iwontunwọnsi ti a ṣe",
       "t1": "Ko si awọn ijẹrisi iro",
       "t3": "Ko si awọn ẹbun iro tabi awọn ajọṣepọ iro",
-      "b2": "Awọn iwontunwọnsi nikan ni o wa lati awọn igbasilẹ ti a fọwọsi — awọn akaunti ko bẹrẹ pẹlu owo ti a ro.",
+      "b2": "Balances come only from confirmed transactions — accounts never start with assumed money.",
       "b3": "Awọn ẹbun n ka awọn igbasilẹ ti a ti rii daju lọtọ nikan ninu data wa (layi ko si ẹnikan ti a ko ri)."
     },
     "contact": {
       "title": "Kan si wa",
-      "note": "A n fi awọn ifiranṣẹ pamọ ni aabo ni PostgreSQL pẹlu itọkasi ipasẹ.",
+      "note": "Messages are stored securely with a tracking reference.",
       "cta": "Fi ifiranṣẹ ranṣẹ",
       "title2": "Fọọmu ifiranṣẹ",
       "sub": "Ṣe ibeere kan nipa pẹpẹ, awọn iṣọpọ tabi awọn agbara rẹ? Fi ifiranṣẹ ranṣẹ si ẹgbẹ wa."
     },
     "international": {
       "p1": "Awọn ọna kika foonu, nọmba ati ọjọ ti agbegbe",
-      "note": "Awọn sisanwo kọja aala nilo olupese laaye ti a fun ni aṣẹ ati ijẹrisi webhook ti o fowo si.",
+      "note": "Cross-border payouts require a live, authorized provider.",
       "p3": "Iyipada orilẹ-ede ko yi iru owo tabi owo rẹ pada",
       "cLabel": "Awọn orilẹ-ede 249 ti a le yan",
       "p2": "Idarukọ orilẹ-ede ati ede funrararẹ pẹlu afọwọṣe idobale",
@@ -110,25 +110,25 @@
       "q3": "Kini Sandbox Explorer?",
       "q4": "Njẹ awọn kaadi yii jẹ awọn kaadi gidi ti a ti gbejade?",
       "title": "Awọn ibeere ti a beere nigbagbogbo",
-      "a5": "Awọn gbigbe inu laarin awọn akaunti tirẹ n gba ipo lẹsẹkẹsẹ. Awọn sisanwo ita n duro pẹlu olupese ile-ifowopamọ rẹ titi a fi jẹri nipasẹ webhook.",
-      "a1": "Rara. Eyi jẹ pẹpẹ sọfitiwia ile-ifowopamọ ti o le sopọ si awọn banki ti o ni iwe-aṣẹ nipasẹ awọn oluyipada, ṣugbọn kii ṣe funrararẹ jẹ banki ti o ni adehun tabi bima FDIC.",
+      "a5": "Internal transfers between your own accounts settle immediately. External payments wait until your provider confirms them.",
+      "a1": "No. This is banking software that can connect to licensed providers, but it is not itself a chartered or FDIC-insured bank.",
       "sub": "Awọn idahun taara nipa awọn akaunti, gbigbe owo, awọn kaadi.",
-      "a2": "Awọn akaunti gidi ko gba awọn owo ti a ṣe nihinlẹ. Awọn owo ti a fi sii n han nikan lẹhin olupese ti a fun ni aṣẹ ti o jẹrisi ipinnu nipasẹ webhook ti o fowo si ati iwe ohun-ini ti o bamu.",
+      "a2": "Real accounts never receive fabricated funds. Deposits appear only after an authorized provider confirms settlement and the entry is recorded.",
       "q2": "Kini idi ti akaunti tuntun kan fi n bẹrẹ ni $0.00?",
       "q6": "Njẹ iyipada orilẹ-ede n yi owo mi pada?",
-      "a3": "Nibi ti a ti mu ṣiṣẹ ni idagbasoke agbegbe, o n ṣẹda akaunti afarawe ti a ya sọtọ ti o ni deede $800,000.00 ninu owo ti kii ṣe gidi ati awọn titẹ sii iwe akaunti 21 ti a tọka wọn kedere bi ohun ti kii ṣe gidi.",
+      "a3": "Where enabled in local development, it creates an isolated simulated account holding exactly $800,000.00 in simulated funds and 21 clearly labeled non-real transactions.",
       "q1": "Njẹ Seattle Harbor Bank jẹ banki ti o ni iwe-aṣẹ?"
     },
     "business": {
-      "f1": "Awọn iwe akaunti iṣowo lọtọ",
+      "f1": "Separate business accounts",
       "b1": "Ṣii awọn akaunti iṣowo ti a ya sọtọ pẹlu itọpa owo to ku ti o yatọ.",
       "f2": "Awọn iṣakoso olugba",
       "f3": "Awọn igbasilẹ ti o ṣetan fun iṣayẹwo",
       "cta": "Ṣawari ile-ifowopamọ iṣowo",
-      "sub": "Awọn iwe akaunti ọpọ, iṣẹ ọlọgba ti a n ṣe, awọn itọpa iṣayẹwo ati awọn iṣakoso ipa ti a ṣe apẹrẹ fun iṣẹ banki iṣowo.",
+      "sub": "Separate accounts for each part of your business, with clear records and controls for your team.",
       "title": "Ilana sọfitiwia fun awọn ajo ti o ni ero nla",
-      "b2": "Jẹrisi awọn alaye olugba nipasẹ awọn oluyipada olupese ṣaaju awọn sisanwo ita.",
-      "b3": "Awọn akọsile iṣayẹwo ti a n fi kun nikan n gba awọn iṣẹlẹ abojuto ati aabo."
+      "b2": "Beneficiary details are carefully checked before any external payout.",
+      "b3": "A secure record of important activity is kept for every account."
     },
     "online": {
       "title": "Dasibodu ti o n ṣiṣẹ ni ẹwa lori gbogbo iboju",
@@ -136,36 +136,36 @@
       "mBody": "Gbe owo si inu, pa awọn kaadi, wo awọn iwifunni ki o si gba awọn iroyin sile lati ibikibi ti o fẹ.",
       "p2": "Awọn iyipada ti o rọrun ati awọn filter lẹsẹkẹsẹ",
       "sub": "Awọn apẹrẹ ti o n ṣiṣẹ fun iboju, lilọ kiri ti o rọrun pẹlu fọwọkan ati awọn imudojuiwọn iyara kọja foonu, tabulẹti, laptop ati kọǹpútà tabili.",
-      "p1": "Akojọ foonu ti ko ni gbigbe si eti ọwọ ko si ni pẹlu"
+      "p1": "Mobile menu that fits any screen"
     },
     "intro": {
       "p3": "Awọn owo ita n gba idaniloju lẹhin ijẹrisi olupese",
-      "sub": "Seattle Harbor Bank jẹ sọfitiwia ile-ifowopamọ pẹlu ibi ipamọ PostgreSQL gidi, awọn igba ti a rii daju ati awọn igbasilẹ iṣiro ti a n fi kun ara wọn nikan.",
-      "p1": "Gbogbo idarukọ owo n bamu senti nikan",
-      "title": "Ti a kọ lori iwa iwe akaunti ilọpo meji",
-      "p2": "Awọn ila iwe akaunti ko le ṣe atunkọ tabi paarẹ"
+      "sub": "Seattle Harbor Bank keeps careful, accurate records of every transaction, with verified sign-in and protected access to your accounts.",
+      "p1": "Every transaction is recorded accurately",
+      "title": "Clear records you can trust",
+      "p2": "Posted records cannot be changed or deleted"
     },
     "checking": {
-      "sub": "Awọn owo to ku lori iwe akaunti n bamu laini awọn owo ti a fi sii ati awọn ti a gbe kuro nigbagbogbo, lakoko ti awọn idaduro owo n dinku owo ti o wa.",
+      "sub": "Your current and available balances always match your confirmed transactions, and pending holds reduce available funds.",
       "p2": "Awọn idaduro owo ti o ṣiṣẹ ti o han ni kete kete",
       "p3": "Itọkasi alaye kikun lori gbogbo ila",
       "p1": "Owo to ku loni ati owo ti o le lo ti o han sinu ẹgbẹẹni",
       "title": "Awọn akaunti ti o bamu iwe akaunti titi di ogorun senti"
     },
     "benefits": {
-      "b4": "Di awọn kaadi, ṣatunṣe awọn opin ki o si daabobo awọn alaye pẹlu ijẹrisi igbesẹ-soke.",
-      "b1": "Awọn gbigbe laarin awọn akaunti tirẹ n gba ipo nigbakanna ninu iwe akaunti.",
+      "b4": "Freeze cards, adjust limits and protect details with extra confirmation.",
+      "b1": "Transfers between your own accounts complete instantly and are recorded right away.",
       "t4": "Awọn iṣakoso kaadi ti o ni aabo",
       "t2": "Ipinlẹ isanwo otitọ",
-      "b2": "Awọn sisanwo ita wa ni ipo n duro titi awọn webhook olupese ti o fowo si yoo da wọn padà.",
-      "t3": "Itọju agbaye",
-      "title": "Awọn anfani ti a ṣe gangan ti o le ṣayẹwo",
-      "b3": "Awọn ayanfẹ orilẹ-ede ati ede ko kan owo rẹ rara.",
+      "b2": "External payments stay pending until your provider confirms them.",
+      "t3": "Available worldwide",
+      "title": "Benefits you can see and trust",
+      "b3": "Country and language preferences never affect your money.",
       "t1": "Awọn gbigbe inu lẹsẹkẹsẹ"
     },
     "marquee": {
-      "label": "Awọn aye pẹpẹ ati awọn agbara imọ-ẹrọ",
-      "note": "Awọn aami atilẹba ti o n soju awọn agbara pẹpẹ ati awọn imọ-ẹrọ ṣiṣi — kii ṣe alabaṣepọ tabi awọn ifọwọsi banki."
+      "label": "Scroll to explore",
+      "note": "Clear records, protected sign-in and honest balances — the way banking should feel."
     }
   },
   "dash": {
@@ -218,7 +218,8 @@
       "statements": "Awọn iroyin akaunti",
       "profile": "Profaili",
       "beneficiaries": "Awọn olugba",
-      "overview": "Akopọ"
+      "overview": "Akopọ",
+      "loan": "Awọn gbese"
     },
     "transfers": {
       "internal": "Gbigbe inu",
@@ -392,7 +393,13 @@
       "sandboxNote": "Awọn owo ti kii ṣe gidi ti afarawe nikan — rara awọn idogo alabara gidi tabi awọn ohun elo sisanwo ti a ti gbejade.",
       "typeChecking": "Akaunti ojoojumọ",
       "memo": "Akọsilẹ / orọ-ìsípò",
-      "typeSavings": "Akaunti ifowopamọ"
+      "typeSavings": "Akaunti ifowopamọ",
+      "hideBalance": "Pa owó ìṣúra pamọ́",
+      "showBalance": "Fi owó ìṣúra hàn",
+      "printReceipt": "Tẹ̀jáde rísíètì",
+      "shareWhatsApp": "WhatsApp",
+      "shareTelegram": "Telegram",
+      "shareReceipt": "Ṣe rísíètì náà"
     },
     "stmt": {
       "cTotal": "Lapapọ owo ti a fi sii",
@@ -426,7 +433,14 @@
       "remove": "Yọ fọto kuro",
       "addr1": "Laini adirẹsi 1",
       "photo": "Fọto profaili",
-      "save": "Fipamọ awọn ayipada"
+      "save": "Fipamọ awọn ayipada",
+      "nickname": "Orúkọ abánikẹ́dẹ (àṣàyàn)",
+      "newEmail": "Adirẹsi ímeèlì tuntun",
+      "emailHint": "A ó fi ọna ìfẹ́rànsí ránṣẹ́ si adirẹsi tuntun. Ímeèlì rẹ lọ́wọ́lọ́wọ́ yóò dúró sí i títí o fi fìdí tuntun rẹ̀ múlẹ̀.",
+      "emailCurrentPw": "Ọ̀rọ̀ ìkọ̀kọ̀ lọ́wọ́lọ́wọ́",
+      "emailSendVerify": "Fi ímeèlì ìfẹ́rànsí ránṣẹ́",
+      "emailPending": "A ti fi ímeèlì ìfẹ́rànsí ránṣẹ́. Jọ̀wọ́ fìdí rẹ̀ múlẹ̀ pẹ̀lú ọna abuja nínú ímeèlì náà láti parí ìyípadà náà.",
+      "emailPendingLabel": "Ímeèlì tuntun tí ó ń dúró"
     },
     "sup": {
       "yours": "Awọn tikẹti rẹ",
@@ -444,6 +458,30 @@
       "category": "Ẹka",
       "msg": "Báwo la ṣe lè ṣèrànwọ́?",
       "replyBtn": "Fi ifiranṣẹ ranṣẹ"
+    },
+    "loan": {
+      "title": "Awọn gbese",
+      "sub": "Fi ìbéèrè gbese sílẹ̀. Ẹgbẹ́ wa yóò ṣàyẹ̀wò ìbéèrè náà — fífí sílẹ̀ kò ṣe ìdánilójú ìfọwọ́sowọ́pọ̀ tàbí owó.",
+      "amount": "Iye tí o béèrè fún (USD)",
+      "purpose": "Idi (àṣàyàn)",
+      "account": "Akáàntì tí ó sopọ̀",
+      "applyBtn": "Fi ìbéèrè gbese sílẹ̀",
+      "notApproved": "Wọn kò tíì fọwọ́ sí nígbà yìí. Ìbéèrè rẹ ń ṣàyẹ̀wò.",
+      "submitted": "A ti fi ìbéèrè gbese sílẹ̀.",
+      "yours": "Àwọn ìbéèrè rẹ",
+      "statusSubmitted": "Ti fi sílẹ̀",
+      "statusReview": "Ní ìṣàyẹ̀wò",
+      "statusNotApproved": "Wọn kò tíì fọwọ́ sí nígbà yìí",
+      "adminTitle": "Àwọn ìbéèrè gbese (admin)",
+      "adminEdit": "Ṣàtúnkọ ìbéèrè",
+      "saveAdmin": "Fipamọ́ àwọn ìyípadà",
+      "saved": "A ti tún ìbéèrè gbese ṣe.",
+      "adminNote": "Akiyesi inú (olówó nìkan)",
+      "applicant": "Orúkọ olùbéèrè",
+      "acctNumber": "Nọ́mbà akáàntì",
+      "address": "Adirẹsi",
+      "empty": "O kò tíì fi ìbéèrè gbese sílẹ̀.",
+      "amountInvalid": "Fi iye tó tọ́ tí ó tóbi ju $0.00 sílẹ̀."
     }
   },
   "auth": {
@@ -571,11 +609,11 @@
   },
   "pages": {
     "security": {
-      "f3": "Awọn okunfa PostgreSQL fi agbara mu awọn iwe ohun-ini ti o bamu ati awọn ila iwe akaunti ti ko le yipada ati awọn akọsile iṣayẹwo.",
-      "sub": "Bii awọn akaunti, awọn igba, data ati awọn igbasilẹ iwe akaunti ṣe n ni aabo.",
-      "f2": "Awọn nọmba akaunti ati ipa-ọna n jẹ fifipamọ pẹlu AES-256-GCM ati boju-boju ninu awọn idahun.",
+      "f3": "Balanced, unchangeable records and a secure activity log protect every transaction.",
+      "sub": "How your accounts, sign-in and data are protected.",
+      "f2": "Sensitive account details are encrypted and masked in responses.",
       "f3t": "Idaniloju iṣiro owo",
-      "f1": "Ijẹrisi imeeli, titiipa lẹhin awọn ikuna leralera, ìkóọdù BCrypt ati ijẹrisi ifosiwewe meji TOTP.",
+      "f1": "Email verification, temporary lockout after repeated failed attempts, strong password protection and two-factor authentication.",
       "f2t": "Idaabobo data",
       "cta": "Wọle Ni aabo",
       "disclosure": "Maṣe pin awọn ọrọ igbaniwọle tabi awọn koodu igba kan.",
@@ -584,7 +622,7 @@
     },
     "personal": {
       "disclosure": "Iṣeduro idogo ati awọn iwe-aṣẹ ile-ifowopamọ lo nikan si awọn alabaṣepọ banki ti o ni iwe aṣẹ ti o sopọ. Ko si alabaṣepọ bẹẹ ti a tunto lọwọlọwọ.",
-      "sub": "Akaunti ojoojumọ, ifowopamọ ati iṣakoso owo lojoojumọ lori iwe akaunti ti o han gbangba.",
+      "sub": "Personal checking, savings and everyday money management with a clear record of every transaction.",
       "f2t": "Ifowopamọ ati awọn ero",
       "f3t": "Awọn ayanfẹ rẹ",
       "title": "Banki ti ara ẹni",
@@ -608,14 +646,14 @@
     },
     "business": {
       "title": "Banki iṣowo",
-      "f1t": "Awọn akaunti iwe akaunti iṣowo",
-      "sub": "Awọn iwe akaunti ti iwe akaunti n ṣakoso fun awọn ile-iṣẹ, awọn ẹgbẹ ati awọn oniṣe.",
+      "f1t": "Business accounts",
+      "sub": "Account structures for companies, teams and builders.",
       "f3": "Awọn iṣakoso iraye si orisun ipa n ṣe aabo awọn aaye oṣiṣẹ ati awọn akọsile ti ko le yipada n tọpa awọn iṣe.",
       "f2t": "Awọn sisanwo ti a ṣakoso",
       "cta": "Ṣii Akaunti iṣowo",
       "f3t": "Awọn iṣakoso wiwọle ati iṣayẹwo",
-      "f2": "Awọn gbigbe ita ati awọn owo n duro ninu ipo n duro titi awọn webhook olupese yoo jẹrisi ipinnu.",
-      "f1": "Ṣii awọn akaunti iṣowo lọtọ pẹlu awọn nọmba akaunti alailẹgbẹ ati awọn iwe akaunti ominira.",
+      "f2": "External transfers and bills wait in pending status until your provider confirms settlement.",
+      "f1": "Open separate business accounts with unique account numbers and independent balances.",
       "disclosure": "Awọn ẹya iṣowo jẹ awọn agbara sọfitiwia; awọn iṣẹ banki nilo olupese banki ti o ni iwe aṣẹ."
     },
     "support": {
@@ -647,12 +685,12 @@
       "f3": "Awọn ede pipe mẹrinla pẹlu Arabic RTL, Yoruba, Igbo, Hausa ati Swahili.",
       "f3t": "Wiwọle ni agbaye",
       "disclosure": "A ko beere iṣeduro FDIC, awọn iwe aṣẹ banki, awọn iwe aṣẹ ilana, awọn ẹbun tabi awọn iṣeduro alabaṣepọ.",
-      "f2t": "Awọn oluyipada ti ko da lori olupese kan",
-      "sub": "Imọ-ẹrọ iṣelọpọ ṣe akọkọ si sọfitiwia banki ori ayelujara.",
+      "f2t": "Secure, checked connections",
+      "sub": "A straightforward approach to online banking.",
       "f1t": "Otitọ nipasẹ apẹrẹ",
       "cta": "Ṣii Akaunti",
       "f1": "A ko ṣe afihan awọn owo to ku ti a ko rii daju, awọn alabara iro, awọn ẹbun ti a ṣe tabi awọn kaadi ti a ko gbejade bi ohun gidi.",
-      "f2": "Awọn oluyipada mimọ n ya banki ati kaadi HTTP API sọtọ lati inu ijani iwe akaunti ilọpo meji.",
+      "f2": "Our banking and card services are connected through secure, carefully checked processes.",
       "title": "Nipa wa"
     }
   },

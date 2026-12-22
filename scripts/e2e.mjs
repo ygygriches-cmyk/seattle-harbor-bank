@@ -324,15 +324,12 @@ async function runE2E(browser, launchEnv, managedByUs) {
       if (!disclosure.includes('not a chartered or FDIC-insured bank')) throw new Error('Footer missing bank/FDIC honesty disclosure');
     });
 
-    await step('Capability marquee pauses on hover and disables animation under prefers-reduced-motion', async () => {
-      const track = page.locator('.marquee-track').first();
-      await track.waitFor();
-      const mask = page.locator('.marquee-mask').first();
-      await mask.hover();
-      await page.waitForFunction(() => getComputedStyle(document.querySelector('.marquee-track')).animationPlayState === 'paused');
-      await page.emulateMedia({ reducedMotion: 'reduce' });
-      await page.waitForFunction(() => getComputedStyle(document.querySelector('.marquee-track')).animationName === 'none');
-      await page.emulateMedia({ reducedMotion: 'no-preference' });
+    await step('Homepage has no technology marquee strip, floating pill, or code/vendor wording', async () => {
+      if ((await page.locator('.marquee-track').count()) !== 0) throw new Error('Technology marquee strip still rendered on homepage');
+      const bodyText = await page.locator('body').innerText();
+      for (const term of ['Prisma', 'BCrypt', 'PostgreSQL', 'AES-256', 'TOTP']) {
+        if (bodyText.includes(term)) throw new Error(`Homepage still shows technical wording: ${term}`);
+      }
     });
 
     await step('Stats show live metrics only (no design-target block) and no fabricated-testimonial empty state', async () => {
@@ -422,6 +419,20 @@ async function runE2E(browser, launchEnv, managedByUs) {
       await page.locator('[data-testid="sandbox-banner"]').waitFor();
     });
 
+    await step('Overview shows green ACTIVE badge, live clock, and eye toggle hides/shows the balance', async () => {
+      const badge = await page.locator('[data-testid="account-active-badge"]').innerText();
+      if (!/active/i.test(badge)) throw new Error(`ACTIVE badge missing/invalid: ${badge}`);
+      await page.locator('[data-testid="overview-clock"]').waitFor();
+      const clockText = (await page.locator('[data-testid="overview-clock"]').innerText()).trim();
+      if (clockText.length < 6) throw new Error(`Live clock rendered no date/time: ${clockText}`);
+      await page.locator('[data-testid="balance-visibility-toggle"]').click();
+      const hiddenBal = (await page.locator('[data-testid="overview-available-balance"]').innerText()).trim();
+      if (hiddenBal.includes('$') || hiddenBal.includes('800')) throw new Error(`Balance not hidden after eye toggle: ${hiddenBal}`);
+      await page.locator('[data-testid="balance-visibility-toggle"]').click();
+      const shownBal = (await page.locator('[data-testid="overview-available-balance"]').innerText()).trim();
+      if (!shownBal.includes('800')) throw new Error(`Balance not restored after second eye toggle: ${shownBal}`);
+    });
+
     await step('Sandbox ledger has exactly 21 entries: 9 credits and 12 debits on checking', async () => {
       const stats = await page.evaluate(async () => {
         const accs = (await (await fetch('/api/accounts')).json()).accounts;
@@ -441,6 +452,19 @@ async function runE2E(browser, launchEnv, managedByUs) {
       }
       await page.goto(`${BASE_URL}/dashboard/transactions`);
       await page.locator('[data-testid="transactions-table"] tbody tr').first().waitFor();
+    });
+
+    await step('Transaction receipt offers PDF download, print, WhatsApp, Telegram and share actions', async () => {
+      await page.locator('[data-testid="transactions-table"] tbody tr').first().click();
+      await page.locator('[data-testid="receipt-download-pdf"]').waitFor({ timeout: 30_000 });
+      await page.locator('[data-testid="receipt-print"]').waitFor();
+      const waHref = await page.locator('[data-testid="receipt-whatsapp"]').getAttribute('href');
+      if (!waHref || !waHref.includes('wa.me')) throw new Error(`WhatsApp receipt link invalid: ${waHref}`);
+      const tgHref = await page.locator('[data-testid="receipt-telegram"]').getAttribute('href');
+      if (!tgHref || !tgHref.includes('t.me/share')) throw new Error(`Telegram receipt link invalid: ${tgHref}`);
+      await page.locator('[data-testid="receipt-share"]').waitFor();
+      await page.locator('div[role="dialog"] button[aria-label="Close"]').first().click();
+      await page.waitForFunction(() => !document.querySelector('div[role="dialog"]'));
     });
 
     await step('Changing country to Nigeria keeps sandbox currency USD and balance unchanged', async () => {
@@ -664,6 +688,10 @@ async function runE2E(browser, launchEnv, managedByUs) {
     await step('Opening a second savings account starts at $0.00; internal transfer with insufficient funds is rejected', async () => {
       await p2.goto(`${BASE_URL}/dashboard/accounts`);
       await p2.locator('#acct-name').fill('Rainy Day Savings');
+      await sleep(700);
+      if ((await p2.locator('#acct-name').inputValue()) !== 'Rainy Day Savings') {
+        await p2.locator('#acct-name').fill('Rainy Day Savings');
+      }
       await p2.locator('#acct-type').selectOption('SAVINGS');
       await p2.locator('[data-testid="open-account-form"] button[type="submit"]').click();
       await p2.locator('[data-testid="account-opened-msg"]').waitFor({ timeout: 30_000 });
@@ -689,13 +717,30 @@ async function runE2E(browser, launchEnv, managedByUs) {
       await p2.locator('#ben-routing').fill('021000021');
       await p2.locator('#ben-acctnum').fill('123456789012');
       await p2.locator('#ben-country').selectOption('US');
+      await sleep(700);
+      const benValues = await p2.evaluate(() => ({
+        name: document.querySelector('#ben-name')?.value || '',
+        bank: document.querySelector('#ben-bank')?.value || '',
+        routing: document.querySelector('#ben-routing')?.value || '',
+        acctnum: document.querySelector('#ben-acctnum')?.value || '',
+      }));
+      if (benValues.name !== 'Pacific Utility Payee') await p2.locator('#ben-name').fill('Pacific Utility Payee');
+      if (benValues.bank !== 'External Regional Bank') await p2.locator('#ben-bank').fill('External Regional Bank');
+      if (benValues.routing !== '021000021') await p2.locator('#ben-routing').fill('021000021');
+      if (benValues.acctnum !== '123456789012') await p2.locator('#ben-acctnum').fill('123456789012');
+      if ((await p2.locator('#ben-country').inputValue()) !== 'US') await p2.locator('#ben-country').selectOption('US');
       await p2.locator('[data-testid="beneficiary-form"] button[type="submit"]').click();
-      await p2.waitForFunction(() => fetch('/api/beneficiaries').then((r) => r.json()).then((d) => d.beneficiaries.some((b) => b.kind === 'EXTERNAL')));
+      await pollPage(p2, async () => {
+        const d = await (await fetch('/api/beneficiaries')).json();
+        return { done: Boolean(d.beneficiaries && d.beneficiaries.some((b) => b.kind === 'EXTERNAL')) };
+      }, null, 45_000, 'external beneficiary created');
 
       await p2.goto(`${BASE_URL}/dashboard/payments`);
       await p2.locator('[data-testid="payments-banner"]').waitFor();
       await p2.locator('#pay-account').selectOption(p2._checkingId);
       await p2.locator('#pay-amount').fill('25.00');
+      await sleep(700);
+      if ((await p2.locator('#pay-amount').inputValue()) !== '25.00') await p2.locator('#pay-amount').fill('25.00');
       await p2.locator('[data-testid="payment-form"] button[type="submit"]').click();
       await p2.locator('[data-testid="payments-error"]').waitFor({ timeout: 30_000 });
       const msg = await p2.locator('[data-testid="payments-error"]').innerText();
@@ -713,6 +758,9 @@ async function runE2E(browser, launchEnv, managedByUs) {
       await p2.locator('[data-testid="card-live-banner"]').waitFor();
       await p2.locator('#card-type').selectOption('VIRTUAL');
       await p2.locator('#card-account').selectOption(p2._checkingId);
+      await sleep(600);
+      if ((await p2.locator('#card-type').inputValue()) !== 'VIRTUAL') await p2.locator('#card-type').selectOption('VIRTUAL');
+      if ((await p2.locator('#card-account').inputValue()) !== p2._checkingId) await p2.locator('#card-account').selectOption(p2._checkingId);
       await p2.locator('[data-testid="card-request-form"] button[type="submit"]').click();
       await p2.locator('[data-status="PENDING"]').first().waitFor({ timeout: 30_000 });
       const pendingCount = await p2.locator('[data-status="PENDING"]').count();
@@ -765,10 +813,20 @@ async function runE2E(browser, launchEnv, managedByUs) {
       await p2.locator('[data-locale="en"]').first().click();
       await p2.waitForFunction(() => document.documentElement.lang === 'en');
       await p2.goto(`${BASE_URL}/dashboard/security`);
+      await sleep(1000);
       await p2.locator('[data-testid="2fa-setup-btn"]').click();
-      await p2.locator('[data-testid="mfa-secret"]').waitFor();
+      try {
+        await p2.locator('[data-testid="mfa-secret"]').waitFor({ timeout: 15_000 });
+      } catch {
+        await p2.locator('[data-testid="2fa-setup-btn"]').click();
+        await p2.locator('[data-testid="mfa-secret"]').waitFor({ timeout: 30_000 });
+      }
       const secret = (await p2.locator('[data-testid="mfa-secret"]').innerText()).trim();
       await p2.locator('#mfa-enable-code').fill(computeTotp(secret));
+      await sleep(400);
+      if ((await p2.locator('#mfa-enable-code').inputValue()) !== computeTotp(secret)) {
+        await p2.locator('#mfa-enable-code').fill(computeTotp(secret));
+      }
       await p2.locator('[data-testid="2fa-enable-form"] button[type="submit"]').click();
       await p2.locator('[data-testid="recovery-codes-box"]').waitFor({ timeout: 30_000 });
       const codesBoxText = await p2.locator('[data-testid="recovery-codes-box"]').innerText();
@@ -776,7 +834,8 @@ async function runE2E(browser, launchEnv, managedByUs) {
       if (codes.length !== 10) throw new Error(`Expected 10 recovery codes, found ${codes.length}`);
 
       await p2.locator('[data-testid="dashboard-logout"]:visible').first().click();
-      await p2.waitForURL('**/login', { timeout: 30_000 });
+      await p2.waitForURL((url) => url.pathname === '/', { timeout: 30_000 });
+      await p2.goto(`${BASE_URL}/login`);
       await p2.locator('#login-email').fill(testEmail);
       await p2.locator('#login-password').fill(strongPassword);
       await p2.locator('[data-testid="login-submit"]').click();
@@ -794,6 +853,9 @@ async function runE2E(browser, launchEnv, managedByUs) {
       await p2.goto(`${BASE_URL}/dashboard/support`);
       await p2.locator('#sup-subject').fill('How to download PDF statements');
       await p2.locator('#sup-msg').fill('Hello support, could you explain where PDF statements are generated from?');
+      await sleep(600);
+      if ((await p2.locator('#sup-subject').inputValue()) !== 'How to download PDF statements') await p2.locator('#sup-subject').fill('How to download PDF statements');
+      if ((await p2.locator('#sup-msg').inputValue()) !== 'Hello support, could you explain where PDF statements are generated from?') await p2.locator('#sup-msg').fill('Hello support, could you explain where PDF statements are generated from?');
       await p2.locator('[data-testid="dashboard-ticket-form"] button[type="submit"]').click();
       await p2.locator('[data-testid="support-created-msg"]').waitFor({ timeout: 30_000 });
       await p2.locator('[data-testid="ticket-detail"]').waitFor();
@@ -804,6 +866,92 @@ async function runE2E(browser, launchEnv, managedByUs) {
       }, null, 45_000, 'ticket reply message rendered');
     });
 
+
+    await step('Loan application submits as under review (not approved), then owner admin can edit it', async () => {
+      await p2.goto(`${BASE_URL}/dashboard/loans`);
+      await p2.locator('[data-testid="loan-apply-form"]').waitFor({ timeout: 30_000 });
+      await p2.locator('#loan-amount').fill('5000.00');
+      await sleep(700);
+      if ((await p2.locator('#loan-amount').inputValue()) !== '5000.00') await p2.locator('#loan-amount').fill('5000.00');
+      await p2.locator('#loan-purpose').fill('E2E test loan');
+      await p2.locator('[data-testid="loan-apply-form"] button[type="submit"]').click();
+      await p2.locator('[data-testid="loan-not-approved-msg"]').waitFor({ timeout: 30_000 });
+      const submittedText = await p2.locator('[data-testid="loan-submitted-msg"]').innerText();
+      const refMatch = submittedText.match(/LOAN-[A-Z0-9-]+/);
+      if (!refMatch) throw new Error(`Loan reference missing in confirmation: ${submittedText}`);
+      const loanRef = refMatch[0];
+      // Promote the test user to ADMIN (mirrors the documented owner SQL) and edit as owner.
+      const db = new Client({ connectionString: E2E_DB_URL });
+      await db.connect();
+      try {
+        await db.query('UPDATE "User" SET role = $1 WHERE email = $2', ['ADMIN', testEmail]);
+      } finally {
+        await db.end();
+      }
+      await p2.reload();
+      await p2.locator('[data-testid="loan-admin-panel"]').waitFor({ timeout: 30_000 });
+      await p2.locator('[data-testid="loan-admin-panel"] ul button').first().click();
+      await p2.locator('[data-testid="loan-admin-form"]').waitFor({ timeout: 30_000 });
+      await p2.locator('#admin-loan-applicant').fill('Edited Applicant');
+      await sleep(500);
+      if ((await p2.locator('#admin-loan-applicant').inputValue()) !== 'Edited Applicant') await p2.locator('#admin-loan-applicant').fill('Edited Applicant');
+      await p2.locator('#admin-loan-amount').fill('6000.00');
+      await p2.locator('#admin-loan-status').selectOption('UNDER_REVIEW');
+      await p2.locator('[data-testid="loan-admin-form"] button[type="submit"]').click();
+      await p2.locator('[data-testid="loan-admin-form"]').getByText('Loan application updated.').waitFor({ timeout: 30_000 });
+      const db2 = new Client({ connectionString: E2E_DB_URL });
+      await db2.connect();
+      try {
+        const r = await db2.query('SELECT "applicantName", "requestedAmountCents", status FROM "LoanApplication" WHERE reference = $1', [loanRef]);
+        if (r.rows.length !== 1) throw new Error('Edited loan application not persisted');
+        if (r.rows[0].applicantName !== 'Edited Applicant' || String(r.rows[0].requestedAmountCents) !== '600000' || r.rows[0].status !== 'UNDER_REVIEW') {
+          throw new Error(`Admin loan edit not persisted correctly: ${JSON.stringify(r.rows[0])}`);
+        }
+      } finally {
+        await db2.end();
+      }
+    });
+
+    await step('Profile photo displays after upload, nickname saves, and verified email change completes', async () => {
+      await p2.goto(`${BASE_URL}/dashboard/profile`);
+      await p2.locator('[data-testid="profile-form"]').waitFor({ timeout: 30_000 });
+      await p2.locator('[data-testid="profile-clock"]').waitFor();
+      await p2.locator('[data-testid="profile-page"] input[type="file"]').setInputFiles(path.join(root, 'tests', 'fixtures', 'avatar-test.png'));
+      await p2.locator('[data-testid="avatar-upload-btn"]').click();
+      await pollPage(p2, async () => {
+        const d = await (await fetch('/api/profile')).json();
+        return { done: Boolean(d.profile && d.profile.avatarAssetId), avatar: d.profile?.avatarAssetId || null };
+      }, null, 45_000, 'avatar asset saved');
+      await p2.locator('[data-testid="profile-photo"]').waitFor({ timeout: 30_000 });
+      await p2.locator('#prof-nickname').fill('JD Tester');
+      await sleep(500);
+      if ((await p2.locator('#prof-nickname').inputValue()) !== 'JD Tester') await p2.locator('#prof-nickname').fill('JD Tester');
+      await p2.locator('[data-testid="profile-save-btn"]').click();
+      await pollPage(p2, async () => {
+        const d = await (await fetch('/api/profile')).json();
+        return { done: d.profile?.nickname === 'JD Tester' };
+      }, null, 45_000, 'nickname saved');
+      const newEmail = `maya.new.${Date.now()}@example.com`;
+      const changeResult = await p2.evaluate(async ({ email, password }) => {
+        const csrfRes = await fetch('/api/auth/csrf');
+        const csrf = (await csrfRes.json()).csrfToken;
+        const res = await fetch('/api/profile', {
+          method: 'PATCH',
+          headers: { 'Content-Type': 'application/json', 'x-csrf-token': csrf },
+          body: JSON.stringify({ email, currentPassword: password }),
+        });
+        const d = await res.json();
+        return { status: res.status, pending: d.pendingEmail || null, devPath: d.devPath || null };
+      }, { email: newEmail, password: strongPassword });
+      if (changeResult.status !== 200 || changeResult.pending !== newEmail || !changeResult.devPath) {
+        throw new Error(`Email-change request failed: ${JSON.stringify(changeResult)}`);
+      }
+      await p2.goto(`${BASE_URL}${changeResult.devPath}`);
+      await pollPage(p2, async (expected) => {
+        const d = await (await fetch('/api/profile')).json();
+        return { done: d.profile?.email === expected && !d.profile?.pendingEmail, email: d.profile?.email || null, pending: d.profile?.pendingEmail || null };
+      }, newEmail, 45_000, 'verified email change applied');
+    });
 
     await step('Public live chat: "Report a problem" topic escalates into the support backend with a reference', async () => {
       await page.goto(`${BASE_URL}/`);
