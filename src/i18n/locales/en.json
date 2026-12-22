@@ -52,5 +52,92 @@
     "rights": "All rights reserved.",
     "openDashboard": "Access Your Dashboard",
     "disclosure": "Regulatory status, charter authorization and FDIC deposit-insurance coverage should be confirmed through official records. Simulated sandbox balances are not real funds."
+  },
+  "pages": {
+  "personal": {
+    "title": "Personal Banking",
+    "sub": "A clearer way to organize personal accounts, savings goals and everyday financial activity.",
+    "f1t": "Checking Accounts",
+    "f1": "Manage account records, eligible internal transfers and transaction histories.",
+    "f2t": "Savings & Financial Goals",
+    "f2": "Organize savings with dedicated accounts and progress tracking.",
+    "f3t": "Personal Preferences",
+    "f3": "Manage your profile and regional preferences.",
+    "cta": "Create Personal Account",
+    "disclosure": "Account features and deposit services are subject to applicable terms and regulatory requirements."
+  },
+  "business": {
+    "title": "Business Banking",
+    "sub": "A structured financial environment for organizations.",
+    "f1t": "Business Account Structures",
+    "f1": "Maintain separate account records and balance tracking.",
+    "f2t": "Controlled Payment Workflows",
+    "f2": "External payments require authorized provider confirmation.",
+    "f3t": "Access & Audit Controls",
+    "f3": "Role-based permissions and recorded administrative activity.",
+    "cta": "Explore Business Banking",
+    "disclosure": "Business services are subject to applicable terms and regulatory requirements."
+  },
+  "about": {
+    "title": "About Seattle Harbor Bank",
+    "sub": "A modern banking experience built around clarity, control and transparency.",
+    "f1t": "Transparency by Design",
+    "f1": "Financial records are based on recorded account activity.",
+    "f2t": "Carefully Structured Security",
+    "f2": "Authentication and access controls help protect account information.",
+    "f3t": "Built for Global Accessibility",
+    "f3": "Explore supported languages and regional preferences.",
+    "cta": "Explore the Platform",
+    "disclosure": "Regulatory and deposit-insurance representations must correspond to official institutional records."
+  },
+  "security": {
+    "title": "Security & Account Protection",
+    "sub": "Explore the safeguards designed to protect account access and sensitive information.",
+    "f1t": "Account Access Protection",
+    "f1": "Email verification, password protection and two-factor authentication.",
+    "f2t": "Data Protection",
+    "f2": "Sensitive information is protected through appropriate access controls.",
+    "f3t": "Financial Record Integrity",
+    "f3": "Balanced ledger entries support financial record consistency.",
+    "cta": "Access Your Account",
+    "disclosure": "Never share your password or verification codes."
+  },
+  "support": {
+    "title": "Support Center",
+    "sub": "Find answers and manage your support conversations.",
+    "f1t": "Payments & Transfers",
+    "f1": "Get guidance about payment statuses and transfers.",
+    "f2t": "Cards & Security",
+    "f2": "Learn about card records and account security.",
+    "f3t": "Profile & Preferences",
+    "f3": "Get help with profile information and regional settings.",
+    "cta": "Open Support Dashboard",
+    "disclosure": "Never share your password or verification codes."
+  },
+  "contact": {
+    "title": "Contact Our Team",
+    "sub": "We welcome questions about services, technology and integrations.",
+    "f1t": "Technology & Integrations",
+    "f1": "Questions about providers and integrations.",
+    "f2t": "General Inquiries",
+    "f2": "Learn more about account features and functionality.",
+    "f3t": "Security Reports",
+    "f3": "Submit software security concerns.",
+    "cta": "Send Your Inquiry",
+    "disclosure": "Never include passwords or secret keys in contact messages."
+  },
+  "form": {
+    "name": "Full Name",
+    "subject": "Subject",
+    "category": "Inquiry Category",
+    "message": "Your Message",
+    "send": "Send Message",
+    "sending": "Sending Your Message…",
+    "sent": "Your message has been received. Your tracking reference:",
+    "catGeneral": "General Inquiry",
+    "catPayments": "Payments & Transfers",
+    "catCards": "Card Services",
+    "catSecurity": "Security"
   }
-}
+},
+
