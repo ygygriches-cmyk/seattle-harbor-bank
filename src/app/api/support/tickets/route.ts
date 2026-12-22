@@ -5,6 +5,7 @@ import { ApiError } from '@/lib/errors';
 import { enforceRateLimit } from '@/lib/api';
 import { cleanText } from '@/lib/validation';
 import { createNotification } from '@/lib/notifications';
+import { sendAlertEmail } from '@/lib/email';
 
 export const runtime = 'nodejs';
 export const dynamic = 'force-dynamic';
@@ -57,6 +58,15 @@ export const POST = apiRoute(async (req) => {
     },
   });
   await auditLog({ userId: user.id, action: 'SUPPORT_TICKET_CREATED', entityType: 'SupportTicket', entityId: ticket.id });
+  const adminEmail = process.env.ADMIN_ALERT_EMAIL?.trim();
+  if (adminEmail) {
+    await sendAlertEmail({
+      to: adminEmail,
+      subject: `New support ticket ${ticket.reference} — ${subject}`,
+      text: [`Reference: ${ticket.reference}`, `Category: ${category}`, `Name: ${user.fullName}`, `Email: ${user.email}`, `Subject: ${subject}`, '', message].join('\n'),
+      replyTo: user.email,
+    }).catch(() => false);
+  }
   await createNotification({
     userId: user.id,
     category: 'SUPPORT',

@@ -18,8 +18,8 @@ function flatten(obj, prefix = '', out = {}) {
 const enRaw = JSON.parse(fs.readFileSync(path.join(dir, 'en.json'), 'utf8'));
 const enFlat = flatten(enRaw);
 const enKeys = Object.keys(enFlat).sort();
-if (enKeys.length !== 716) {
-  throw new Error(`Expected 716 canonical English keys, got ${enKeys.length}`);
+if (enKeys.length !== 752) {
+  throw new Error(`Expected 752 canonical English keys, got ${enKeys.length}`);
 }
 
 const seen = new Set();

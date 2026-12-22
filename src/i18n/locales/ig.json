@@ -75,23 +75,23 @@
   },
   "home": {
     "hero": {
-      "eyebrow": "Sọftụwia ụlọ akụ n'ịntanetị dabere na akwụkwọ ndekọ",
+      "eyebrow": "Everyday banking, clear and secure",
       "title": "Ihịa anya ụlọ akụ, emebere maka ụwa ọgbara ọhụrụ.",
-      "sub": "Ahụmịhe ụlọ akụ a nụchara anụcha kwadoro site na akwụkwọ ndekọ okpukpu abụọ na-enweghị mgbanwe, nchekwa ihe abụọ na ezigbo ndekọ data. Mbugharị ego mpụga na-edozi naanị mgbe onye na-ahụ maka ụlọ akụ nyere ikike kwadoro ya.",
+      "sub": "A calm, secure banking experience with a clear record of every transaction. External money movement settles only when your authorized banking provider confirms it.",
       "primary": "Mepụta Akaụntụ",
       "secondary": "Banye",
       "sandbox": "Chọgharịa Sandbox",
-      "t1": "Akwụkwọ ndekọ okpukpu abụọ enweghị mgbanwe",
-      "t2": "Nchebe ihe abụọ TOTP",
+      "t1": "Balanced, accurate records",
+      "t2": "Two-factor sign-in protection",
       "t3": "Asụsụ 14, Arabic RTL",
       "previewLabel": "Nchịkọta akaụntụ",
-      "previewNote": "Ntụle dabere na akwụkwọ ndekọ"
+      "previewNote": "Available balance"
     },
     "intro": {
-      "title": "Ewubere na ọzụzụ ndenye okpukpu abụọ",
-      "sub": "Seattle Harbor Bank bụ sọftụwia ụlọ akụ nwere ezigbo nchekwa PostgreSQL, nnọkọ ekwenyesiri ike na ndekọ ihe onwunwe naanị.",
-      "p1": "Mbipute ọ bụla dabara ruo na senti nke",
-      "p2": "Ahịrị akwụkwọ ndekọ enweghị ike idezi ma ọ bụ hichapụ",
+      "title": "Clear records you can trust",
+      "sub": "Seattle Harbor Bank keeps careful, accurate records of every transaction, with verified sign-in and protected access to your accounts.",
+      "p1": "Every transaction is recorded accurately",
+      "p2": "Posted records cannot be changed or deleted",
       "p3": "Ego mpụga na-edozi naanị mgbe nkwenye onye nrụpụta gasịrị"
     },
     "personal": {
@@ -100,53 +100,53 @@
       "f1": "Akaụntụ nleba anya nkeonwe",
       "b1": "Ezigbo akaụntụ na-emeghe na $0.00 ma na-eto naanị site na kredit ekwenyesiri ike na mbufe n'ime.",
       "f2": "Ihe mgbaru ọsọ nchekwa ego",
-      "b2": "Hazie akaụntụ nchekwa ego site na ebumnuche jikọtara ya na ntụle akwụkwọ ndekọ aha ozugbo.",
+      "b2": "Organize savings accounts with goals linked directly to your savings.",
       "f3": "Akụkọ akaụntụ dị ọcha",
       "b3": "Budata akụkọ akaụntụ PDF na CSV ziri ezi nwere ntụle na-agba ọsọ.",
       "cta": "Nyochaa ụlọ akụ nkeonwe"
     },
     "business": {
       "title": "Nhazi sọftụwia maka nnukwu ụlọ ọrụ nwere ebumnuche",
-      "sub": "Akwụkwọ ndekọ ọtụtụ akaụntụ, usoro ọrụ nnata, ụzọ nyocha na njikwa dabere na ọrụ emebere maka usoro ụlọ akụ azụmaahịa.",
-      "f1": "Akwụkwọ ndekọ azụmahịa dị iche iche",
+      "sub": "Separate accounts for each part of your business, with clear records and controls for your team.",
+      "f1": "Separate business accounts",
       "b1": "Mepee akaụntụ azụmaahịa raara onwe ya nye yana nsochi ntụle dịpụrụ adịpụ.",
       "f2": "Njikwa nnata",
-      "b2": "Nyochaa nkọwa onye nnata site na ihe nkwụnye onye nrụpụta tupu ịkwụ ụgwọ mpụga.",
+      "b2": "Beneficiary details are carefully checked before any external payout.",
       "f3": "Ndekọ njikere nyocha",
-      "b3": "Ndekọ nyocha naanị mgbakwunye na-ejide mmemme nhazi na nchekwa.",
+      "b3": "A secure record of important activity is kept for every account.",
       "cta": "Chọpụta ụlọ akụ azụmaahịa"
     },
     "checking": {
       "title": "Akaụntụ na-emekọrịta ruo na senti",
-      "sub": "A na-emezi ntụle akwụkwọ ndekọ mgbe niile megide ahịrị kredit na debit, ebe njide na-arụ ọrụ na-ebelata ego dịnụ.",
+      "sub": "Your current and available balances always match your confirmed transactions, and pending holds reduce available funds.",
       "p1": "Ntụle dị ugbu a na ntụle dị egosiri n'akụkụ n'akụkụ",
       "p2": "Njide ụgwọ na-arụ ọrụ na-egosipụta ozugbo",
       "p3": "Ntụaka zuru ezu na ahịrị ọ bụla"
     },
     "savings": {
       "title": "Akaụntụ arụpụtara ebumnuche maka ebumnuche gị",
-      "sub": "Debe nchekwa ego iche na mmefu kwa ụbọchị wee jikọta ebumnuche nchekwa ego na ntụle akwụkwọ ndekọ n'ezie.",
-      "p1": "Akaụntụ akwụkwọ ndekọ nchekwa ego echekwabara",
+      "sub": "Keep savings separate from daily spending and link savings goals to your real savings balances.",
+      "p1": "Dedicated savings accounts",
       "p2": "Nyefe ozugbo n'etiti akaụntụ nke gị",
       "p3": "Ọganihu anya na ebumnuche nchekwa ọ bụla"
     },
     "benefits": {
-      "title": "Uru emepụtara ị nwere ike inyocha",
+      "title": "Benefits you can see and trust",
       "t1": "Nyefe n'ime ngwa ngwa",
-      "b1": "Nyefe n'etiti akaụntụ nke gị na-edozi na akwụkwọ ndekọ n'otu oge.",
+      "b1": "Transfers between your own accounts complete instantly and are recorded right away.",
       "t2": "Ọnọdụ ịkwụ ụgwọ n'eziokwu",
-      "b2": "Nkwụ ụgwọ mpụga na-echere ruo mgbe webhooks ndị na-eweta binyere aka dozie ha.",
-      "t3": "Obodo zuru ụwa ọnụ",
-      "b3": "Mmasị obodo na asụsụ anaghị emetụta ego gị.",
+      "b2": "External payments stay pending until your provider confirms them.",
+      "t3": "Available worldwide",
+      "b3": "Country and language preferences never affect your money.",
       "t4": "Njikwa kaadị echekwabara",
-      "b4": "Achikọpụta kaadị, gbanwee oke ma chekwaa nkọwa site na iji nkwenye mgbago elu."
+      "b4": "Freeze cards, adjust limits and protect details with extra confirmation."
     },
     "cards": {
-      "title": "Ijikwa kaadị arụnyere n'ezie ihe nkwụnye onye na-enye",
-      "sub": "Ndekọ kaadị anụ ahụ, mebere na debit nwere nọmba kpuchiri na ndabara yana njikwa onye na-enye.",
+      "title": "Card controls with honest status",
+      "sub": "Physical, virtual and debit card records with masked numbers by default and clear controls.",
       "p1": "Ekpuchiri nọmba ruo mgbe nkwenye ọhụrụ",
       "p2": "Achikọpụta, mepee na mezie oke",
-      "p3": "Ndochi ebutere site na ihe nkwụnye onye na-enye",
+      "p3": "Replacement requests handled through your card provider",
       "warnTitle": "Ọkwa mbipụta: ejikọtaghi na ndabara",
       "warnBody": "Agaghị egosi kaadị dị ka enyere ma ọ bụrụ na ezigbo onye na-eweta kaadị weghachite ndekọ na-arụ ọrụ.",
       "cta": "Lelee njikwa kaadị"
@@ -154,7 +154,7 @@
     "online": {
       "title": "Dashboard na-arụ ọrụ nke ọma na ihuenyo ọ bụla",
       "sub": "Nhazi na-anabata, igodo enyi na enyi na-emetụ aka na mmelite ngwa ngwa n'ofe ekwentị, mbadamba, laptọọpụ na desktọpụ.",
-      "p1": "Menu ekwentị enweghị mgbasa n'akụkụ",
+      "p1": "Mobile menu that fits any screen",
       "p2": "Ntugharị dị nro yana nzacha ozugbo",
       "mTitle": "Njikwa na-aga",
       "mBody": "Bugharịa ego n'ime, kpọchie kaadị, nyochaa ọkwa na budata akụkọ akaụntụ sitere na ngwaọrụ ọ bụla."
@@ -167,11 +167,11 @@
       "p3": "Igbanwe obodo anaghị agbanwe ego ma ọ bụ ego gị",
       "lLabel": "Asụsụ interface 14",
       "cLabel": "Mba 249 enwere ike họrọ",
-      "note": "Ịkwụ ụgwọ maka ala mpụga chọrọ onye na-eweta ikike dị ndụ yana nkwenye webhook bịanyere aka na ya."
+      "note": "Cross-border payouts require a live, authorized provider."
     },
     "marquee": {
-      "label": "Ngbe ikpo okwu & ike teknụzụ",
-      "note": "Akara izizi na-anọchite anya ike ikpo okwu yana teknụzụ mepere emepe — ọ bụghị nkwado ndị mmekọ ma ọ bụ ụlọ akụ."
+      "label": "Scroll to explore",
+      "note": "Clear records, protected sign-in and honest balances — the way banking should feel."
     },
     "stats": {
       "title": "Ihe ịrịba ama na mbara igwe",
@@ -186,16 +186,16 @@
     },
     "security": {
       "title": "Nchebe n'otu oke ọ bụla",
-      "sub": "Njikwa nchekwa na-ebi na ihe nkesa na nchekwa data, ọ bụghị naanị na interface ihe nchọgharị.",
+      "sub": "Layered protection for your account, your sign-in and your money.",
       "t1": "Nyocha nke ihe abụọ",
       "b1": "Okwuntughe otu oge dabere na oge yana koodu mgbake otu-eji.",
       "t2": "Nzuzo & nzuzo esoro ezo",
-      "b2": "BCrypt okwuntughe hashing na nzuzo AES-256-GCM.",
-      "t3": "CSRF & mmachi ọnụego",
-      "b3": "Nyefee akara ugboro abụọ, nlele mmalite na oke ọnụego nkwado data ndabere.",
-      "t4": "Ndekọ nyocha & nkwenye step-up",
-      "b4": "Ụzọ nyocha enweghị ike ịgbanwe na paswọọdụ ọhụrụ ma ọ bụ nkwenye 2FA maka omume nwere mmetụta.",
-      "note": "Ụzọ echedoro na API na-enyocha ikike oge na arịrịọ ọ bụla."
+      "b2": "Strong password protection and encrypted sensitive details.",
+      "t3": "Protection from abuse",
+      "b3": "Protection against forged requests and too many attempts.",
+      "t4": "Activity record & extra confirmation",
+      "b4": "A secure activity record and extra confirmation for sensitive actions.",
+      "note": "Your session is checked on every protected page and request."
     },
     "trust": {
       "title": "Ntụkwasị obi ewubere na nghọta",
@@ -204,7 +204,7 @@
       "t1": "Enweghị ihe akaebe echepụtara echepụta",
       "b1": "Ihe akaebe na-ebipụta naanị mgbe nkwenye ekwenyesiri ike dị na nchekwa data anyị.",
       "t2": "Ọ dịghị ntụle e chepụtara",
-      "b2": "Ntụle na-esite naanị na ndekọ akwụkwọ akpọrọ nke ọma — akaụntụ anaghị ebido na ego echere eche.",
+      "b2": "Balances come only from confirmed transactions — accounts never start with assumed money.",
       "t3": "Enweghị onyinye ma ọ bụ mmekọ adịgboroja",
       "b3": "Ihe nrite na-agụta naanị ndekọ ndị enwetara n'onwe ha na nchekwa data anyị (ọ nweghị onye kwuru ugbu a).",
       "emptyLabel": "Akaebe ndị ahịa ekwenyesiri ike",
@@ -214,15 +214,15 @@
       "title": "Ajụjụ a na-ajụkarị",
       "sub": "Azịza ziri ezi gbasara akaụntụ, mmegharị ego, kaadị.",
       "q1": "Seattle Harbor Bank ọ bụ ụlọ akụ nwere ikike?",
-      "a1": "Mba. Nke a bụ ikpo okwu sọftụwia ụlọ akụ nke nwere ike jikọọ na ụlọ akụ nwere ikike site na nkwụnye ọkụ, mana ọ bụghị n'onwe ya bụ ụlọ akụ nwere ikike ma ọ bụ FDIC.",
+      "a1": "No. This is banking software that can connect to licensed providers, but it is not itself a chartered or FDIC-insured bank.",
       "q2": "Gịnị kpatara akaụntụ ọhụrụ ji amalite na $0.00?",
-      "a2": "Ezigbo akaụntụ anaghị enweta ego echepụtara echepụta. Nkwụnye ego na-apụta naanị mgbe onye na-eweta ikike kwadoro mmezi site na webhook bịanyere aka na ya na akwụkwọ akụkọ kwesịrị ekwesị.",
+      "a2": "Real accounts never receive fabricated funds. Deposits appear only after an authorized provider confirms settlement and the entry is recorded.",
       "q3": "Kedu ihe bụ Sandbox Explorer?",
-      "a3": "Ebe enyere ya aka na mmepe obodo, ọ na-emepụta akaụntụ emepụtara dịpụrụ adịpụ na-ejide kpọmkwem $800,000.00 na ego emepụtara na ndenye 21 na-edepụta nke ọma na ndenye akwụkwọ ndekọ na-abụghị ezigbo.",
+      "a3": "Where enabled in local development, it creates an isolated simulated account holding exactly $800,000.00 in simulated funds and 21 clearly labeled non-real transactions.",
       "q4": "Kaadị ndị ahụ a na-enye ezigbo kaadị?",
       "a4": "Agaghị egosi kaadị dị ka enyere ruo mgbe ejikọrọ onye na-enye kaadị ndụ.",
       "q5": "Kedu ka nnyefe na ịkwụ ụgwọ si arụ ọrụ?",
-      "a5": "Nyefe n'ime n'etiti akaụntụ nke gị na-edozi ozugbo. Ịkwụ ụgwọ mpụga na-echere onye na-eweta ụlọ akụ gị ruo mgbe webhook kwadoro ya.",
+      "a5": "Internal transfers between your own accounts settle immediately. External payments wait until your provider confirms them.",
       "q6": "Obodo na-agbanwe agbanwe ọ na-agbanwe ego m?",
       "a6": "Ọ dịghị mgbe. Ịgbanwe obodo ma ọ bụ asụsụ na-emelite naanị usoro, mpaghara oge na asụsụ interface."
     },
@@ -238,7 +238,7 @@
       "title": "Kpọtụrụ anyị",
       "sub": "Nwere ajụjụ gbasara ikpo okwu, njikọ ma ọ bụ ike? Ziga ndị otu anyị ozi.",
       "cta": "Ziga ozi",
-      "note": "A na-echekwa ozi na nchekwa na PostgreSQL nwere ntụaka nsochi.",
+      "note": "Messages are stored securely with a tracking reference.",
       "title2": "Ụdị ozi"
     }
   },
@@ -255,7 +255,7 @@
   "pages": {
     "personal": {
       "title": "Ụlọ akụ nkeonwe",
-      "sub": "Akaụntụ nleba anya nkeonwe, nchekwa na njikwa ego kwa ụbọchị na akwụkwọ ndekọ nghọta.",
+      "sub": "Personal checking, savings and everyday money management with a clear record of every transaction.",
       "f1t": "Akaụntụ nleba anya",
       "f1": "Mepee na $0.00 site na mbufe n'ime ozugbo n'etiti akaụntụ nke gị yana akụkọ mbudata.",
       "f2t": "Nchekwa & ebumnuche",
@@ -267,11 +267,11 @@
     },
     "business": {
       "title": "Ụlọ akụ azụmahịa",
-      "sub": "Nhazi akaụntụ nke akwụkwọ ndekọ chụpụrụ maka ụlọ ọrụ, otu na ndị na-ewu ụlọ.",
-      "f1t": "Akaụntụ akwụkwọ ndekọ azụmaahịa",
-      "f1": "Mepee akaụntụ azụmaahịa dị iche iche nwere nọmba akaụntụ pụrụ iche yana akwụkwọ ndekọ nọọrọ onwe ya.",
+      "sub": "Account structures for companies, teams and builders.",
+      "f1t": "Business accounts",
+      "f1": "Open separate business accounts with unique account numbers and independent balances.",
       "f2t": "Ịkwụ ụgwọ achịkwara",
-      "f2": "Nyefe na ụgwọ ndị ọzọ na-echere n'ọkwa echere ruo mgbe webhooks onye na-eweta ya kwadoro mmezi.",
+      "f2": "External transfers and bills wait in pending status until your provider confirms settlement.",
       "f3t": "Nweta & njikwa nyocha",
       "f3": "Njikwa nnweta dabere na ọrụ na-echekwa ebe njedebe ndị ọrụ yana omume soro ndekọ ndekọ na-enweghị mgbanwe.",
       "cta": "Mepụta Akaụntụ Azụmahịa",
@@ -279,11 +279,11 @@
     },
     "about": {
       "title": "Banyere Anyị",
-      "sub": "Injinia-ụzọ izizi maka sọftụwia ụlọ akụ n'ịntanetị.",
+      "sub": "A straightforward approach to online banking.",
       "f1t": "Eziokwu site na imewe",
       "f1": "Ọ dịghị mgbe anyị na-egosipụta ntụle akwadoghị, ndị ahịa adịgboroja, ihe nrite emebere ma ọ bụ kaadị akwụghị ụgwọ dị ka ezigbo.",
-      "f2t": "Nkwụnye onye na-eweta-agnostic",
-      "f2": "Ihe nkwụnye dị ọcha na-ekewapụ ụlọ akụ na kaadị HTTP API site na mgbanaka akwụkwọ ndebanye ugboro abụọ.",
+      "f2t": "Secure, checked connections",
+      "f2": "Our banking and card services are connected through secure, carefully checked processes.",
       "f3t": "Enwere ike ịnweta ya n'ụwa niile",
       "f3": "Asụsụ iri na anọ zuru oke gụnyere Arabic RTL, Yoruba, Igbo, Hausa na Swahili.",
       "cta": "Mepee Akaụntụ",
@@ -291,13 +291,13 @@
     },
     "security": {
       "title": "Nchekwa & Nchebe aghụghọ",
-      "sub": "Otu esi echekwa akaụntụ, nnọkọ, data na ndekọ akwụkwọ ndekọ.",
+      "sub": "How your accounts, sign-in and data are protected.",
       "f1t": "Nchedo akaụntụ",
-      "f1": "Nyochaa ozi-e, mkpọchi mgbe ọdịda ugboro ugboro, BCrypt hashing na TOTP nyocha ihe abụọ.",
+      "f1": "Email verification, temporary lockout after repeated failed attempts, strong password protection and two-factor authentication.",
       "f2t": "Nchedo data",
-      "f2": "Eji AES-256-GCM ezoro ezoro ezo akaụntụ na nọmba ụzọ ụzọ ma kpuchie ya na nzaghachi.",
+      "f2": "Sensitive account details are encrypted and masked in responses.",
       "f3t": "Iguzosi ike n'ezi ego",
-      "f3": "PostgreSQL na-akpali mmanye akwụkwọ akụkọ ziri ezi na ahịrị akwụkwọ ndekọ na-enweghị mgbanwe yana ndekọ nyocha.",
+      "f3": "Balanced, unchangeable records and a secure activity log protect every transaction.",
       "cta": "Banye na nzuzo",
       "disclosure": "Ekekọrịtala okwuntughe ma ọ bụ koodu otu oge."
     },
@@ -406,7 +406,8 @@
       "profile": "Profaịlụ",
       "security": "Nchekwa",
       "support": "Nkwado ndị ahịa",
-      "logout": "Wepụ n'akaụntụ"
+      "logout": "Wepụ n'akaụntụ",
+      "loan": "Ihe mberede ego"
     },
     "c": {
       "welcomeBack": "Nnọọ azụ",
@@ -426,7 +427,13 @@
       "typeChecking": "Akaụntụ nleba anya",
       "typeSavings": "Akaụntụ nchekwa ego",
       "typeBusiness": "Akaụntụ azụmahịa",
-      "memo": "Ndetu / Memo"
+      "memo": "Ndetu / Memo",
+      "hideBalance": "Zoo ego fọdụ",
+      "showBalance": "Gosi ego fọdụ",
+      "printReceipt": "Bipụta akwụkwọ nnata",
+      "shareWhatsApp": "WhatsApp",
+      "shareTelegram": "Telegram",
+      "shareReceipt": "Kekọrịta akwụkwọ nnata"
     },
     "overview": {
       "title": "Nchịkọta",
@@ -627,7 +634,14 @@
       "postal": "Koodu nzi ozi",
       "save": "Chekwa mgbanwe",
       "saved": "Emelitere profaịlụ nke ọma.",
-      "info": "Ozi akaụntụ ụlọ akụ"
+      "info": "Ozi akaụntụ ụlọ akụ",
+      "nickname": "Aha aha (nhọrọ)",
+      "newEmail": "Adreesị ozi ịntanetị ọhụrụ",
+      "emailHint": "Anyị ga-eziga njikọ nkwenye na adreesị ọhụrụ. Ozi ịntanetị ugbu a ga-anọgide na-arụ ọrụ ruo mgbe ị kwadoro nke ọhụrụ.",
+      "emailCurrentPw": "Paswọọdụ ugbu a",
+      "emailSendVerify": "Ziga ozi nkwenye",
+      "emailPending": "Eziga ozi nkwenye. Kwado site na njikọ dị na ozi ahụ iji mechaa mgbanwe ahụ.",
+      "emailPendingLabel": "Ozi ịntanetị ọhụrụ na-eche"
     },
     "sec": {
       "title": "Nchekwa",
@@ -667,6 +681,30 @@
       "reopen": "Mepee tiketi ọzọ",
       "empty": "Enweghị tiketi nkwado ma.",
       "team": "Otu nkwado"
+    },
+    "loan": {
+      "title": "Ihe mberede ego",
+      "sub": "Rịọ maka mbinye ego. Ndị otu anyị ga-enyocha arịrịọ ahụ — ịrịgo anaghị ekwe nkwa nkwado ma ọ bụ ịkwụ ego.",
+      "amount": "Ọnụ ego a rịọrọ (USD)",
+      "purpose": "Ebumnuche (nhọrọ)",
+      "account": "Akaụntụ ejikọtara",
+      "applyBtn": "Nyefe arịrịọ mbinye ego",
+      "notApproved": "Akwenyeghị ya n'oge a. A na-enyocha arịrịọ gị.",
+      "submitted": "Nyefere arịrịọ mbinye ego.",
+      "yours": "Arịrịọ gị",
+      "statusSubmitted": "Nyefere ya",
+      "statusReview": "Na-enyocha",
+      "statusNotApproved": "Akwenyeghị ya n'oge a",
+      "adminTitle": "Arịrịọ mbinye ego (admin)",
+      "adminEdit": "Dezie arịrịọ",
+      "saveAdmin": "Chekwa mgbanwe",
+      "saved": "Emelitere arịrịọ mbinye ego.",
+      "adminNote": "Ihe ndekọ ime (nwe ya naanị)",
+      "applicant": "Aha onye arịrịọ",
+      "acctNumber": "Nọmba akaụntụ",
+      "address": "Adreesị",
+      "empty": "Ị rịọbeghị mbinye ego.",
+      "amountInvalid": "Tinye ego dị irè karịa $0.00."
     }
   },
   "validation": {

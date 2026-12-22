@@ -125,6 +125,12 @@ enum TicketStatus {
   CLOSED
 }
 
+enum LoanStatus {
+  SUBMITTED
+  UNDER_REVIEW
+  NOT_APPROVED
+}
+
 enum NotificationCategory {
   SECURITY
   TRANSACTION
@@ -137,6 +143,8 @@ model User {
   id                     String      @id @default(cuid())
   email                  String      @unique
   fullName               String
+  nickname               String?
+  pendingEmail           String?
   phone                  String      @default("")
   country                String      @default("US")
   phoneCountry           String      @default("US")
@@ -181,6 +189,7 @@ model User {
   notifications          Notification[]
   supportTickets         SupportTicket[]
   supportMessages        SupportMessage[]
+  loanApplications       LoanApplication[]
 
   @@index([status, isSandbox])
   @@index([country])
@@ -315,6 +324,7 @@ model Account {
   paymentOrders   PaymentOrder[]
   cards           Card[]
   savingsGoals    SavingsGoal[]
+  loanApplications LoanApplication[]
 
   @@index([userId, status])
 }
@@ -560,4 +570,34 @@ model Testimonial {
   consentGivenAt DateTime?
   published      Boolean   @default(false)
   createdAt      DateTime  @default(now())
+}
+
+model LoanApplication {
+  id                  String     @id @default(cuid())
+  reference           String     @unique
+  userId              String
+  user                User       @relation(fields: [userId], references: [id], onDelete: Cascade)
+  accountId           String?
+  account             Account?   @relation(fields: [accountId], references: [id], onDelete: SetNull)
+  applicantName       String
+  email               String
+  phone               String     @default("")
+  addressLine1        String?
+  addressLine2        String?
+  city                String?
+  region              String?
+  postalCode          String?
+  country             String     @default("US")
+  accountNumber       String
+  requestedAmountCents BigInt
+  currency            String     @default("USD")
+  purpose             String?
+  status              LoanStatus @default(SUBMITTED)
+  adminNote           String?
+  reviewedAt          DateTime?
+  createdAt           DateTime   @default(now())
+  updatedAt           DateTime   @updatedAt
+
+  @@index([userId, createdAt])
+  @@index([status, createdAt])
 }

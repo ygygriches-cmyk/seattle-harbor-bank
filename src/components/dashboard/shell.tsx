@@ -16,6 +16,7 @@ import {
   UserCircle,
   ShieldCheck,
   LifeBuoy,
+  Banknote,
   Menu,
   X,
   LogOut,
@@ -26,17 +27,18 @@ import { BrandLogo } from '@/components/logo';
 import { LanguageCountryPickers } from '@/components/language-country';
 import { useApp } from '@/components/app-provider';
 import { apiFetch } from '@/lib/client-api';
+import { LiveDateTime } from '@/components/live-datetime';
 
 export function DashboardShell({ children }: { children: ReactNode }) {
   const { dict } = useApp();
   const pathname = usePathname();
   const [mobileOpen, setMobileOpen] = useState(false);
-  const [userInfo, setUserInfo] = useState<{ fullName?: string; isSandbox?: boolean } | null>(null);
+  const [userInfo, setUserInfo] = useState<{ fullName?: string; isSandbox?: boolean; avatarAssetId?: string | null; timezone?: string } | null>(null);
   const [unread, setUnread] = useState(0);
 
   const loadShellInfo = useCallback(async () => {
     try {
-      const sess = await apiFetch<{ authenticated: boolean; user?: { fullName: string; isSandbox: boolean } }>('/api/auth/session');
+      const sess = await apiFetch<{ authenticated: boolean; user?: { fullName: string; isSandbox: boolean; avatarAssetId?: string | null; timezone?: string } }>('/api/auth/session');
       if (!sess.authenticated) {
         window.location.assign('/login');
         return;
@@ -90,6 +92,7 @@ export function DashboardShell({ children }: { children: ReactNode }) {
     { href: '/dashboard/notifications', label: dict.dash.nav.notifications, icon: Bell },
     { href: '/dashboard/profile', label: dict.dash.nav.profile, icon: UserCircle },
     { href: '/dashboard/security', label: dict.dash.nav.security, icon: ShieldCheck },
+    { href: '/dashboard/loans', label: dict.dash.nav.loan, icon: Banknote },
     { href: '/dashboard/support', label: dict.dash.nav.support, icon: LifeBuoy },
   ];
 
@@ -97,9 +100,9 @@ export function DashboardShell({ children }: { children: ReactNode }) {
     try {
       await apiFetch('/api/auth/logout', { method: 'POST', body: {} });
     } catch {
-      // Continue to login screen even if session already expired.
+      // Continue to the homepage even if the session already expired.
     }
-    window.location.assign('/login');
+    window.location.assign('/');
   }
 
   const navContent = (onNavigate?: () => void) => (
@@ -190,13 +193,25 @@ export function DashboardShell({ children }: { children: ReactNode }) {
               >
                 <Menu className="h-5 w-5" aria-hidden="true" />
               </button>
-              <div className="min-w-0">
-                <p className="truncate text-xs font-bold uppercase tracking-wider text-gold-700">
-                  {dict.dash.nav.overview}
-                </p>
-                <p className="truncate text-sm font-bold text-navy-900">
-                  {userInfo?.fullName || dict.brand.name}
-                </p>
+              <div className="flex min-w-0 items-center gap-3">
+                {userInfo?.avatarAssetId ? (
+                  // eslint-disable-next-line @next/next/no-img-element
+                  <img
+                    src={`/api/profile/avatar/${userInfo.avatarAssetId}`}
+                    alt=""
+                    className="h-10 w-10 shrink-0 rounded-full object-cover ring-2 ring-gold-300"
+                    data-testid="shell-avatar"
+                  />
+                ) : null}
+                <div className="min-w-0">
+                  <p className="truncate text-xs font-bold uppercase tracking-wider text-gold-700">
+                    {dict.dash.nav.overview}
+                  </p>
+                  <p className="truncate text-sm font-bold text-navy-900">
+                    {userInfo?.fullName || dict.brand.name}
+                  </p>
+                  <LiveDateTime timeZone={userInfo?.timezone} testId="shell-clock" className="block truncate text-[11px] font-medium tabular-nums text-navy-500" />
+                </div>
               </div>
             </div>
 

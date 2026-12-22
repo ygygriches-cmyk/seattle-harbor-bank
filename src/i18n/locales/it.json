@@ -75,23 +75,23 @@
   },
   "home": {
     "hero": {
-      "eyebrow": "Software bancario con contabilità a partita doppia",
+      "eyebrow": "Bancario quotidiano, chiaro e sicuro",
       "title": "Chiarezza bancaria per il mondo moderno",
-      "sub": "Un'esperienza bancaria raffinata basata su un libro mastro a partita doppia immutabile, autenticazione a due fattori e dati reali in PostgreSQL. I movimenti esterni si liquidano solo quando il tuo fornitore bancario autorizzato conferma.",
+      "sub": "Un'esperienza bancaria tranquilla e sicura, con una registrazione chiara di ogni transazione. Il denaro esterno viene regolato solo quando il tuo fornitore autorizzato lo conferma.",
       "primary": "Apri un conto",
       "secondary": "Accedi",
       "sandbox": "Esplora il sandbox",
-      "t1": "Libro mastro a partita doppia immutabile",
-      "t2": "Protezione 2FA con TOTP",
+      "t1": "Registrazioni equilibrate e precise",
+      "t2": "Protezione dell'accesso in due passaggi",
       "t3": "14 lingue, arabo RTL",
       "previewLabel": "Panoramica del conto",
-      "previewNote": "Saldo verificato sul libro mastro"
+      "previewNote": "Saldo disponibile"
     },
     "intro": {
-      "title": "Costruito con disciplina a partita doppia",
-      "sub": "Seattle Harbor Bank è software bancario con database PostgreSQL reale, sessioni verificate e scritture contabili solo in aggiunta.",
-      "p1": "Ogni scrittura è bilanciata al centesimo",
-      "p2": "Le righe del libro mastro non si possono modificare né cancellare",
+      "title": "Registrazioni chiare di cui fidarti",
+      "sub": "Seattle Harbor Bank conserva registrazioni accurate di ogni transazione, con accesso verificato e protetto ai tuoi conti.",
+      "p1": "Ogni transazione viene registrata con precisione",
+      "p2": "Le registrazioni pubblicate non possono essere modificate o eliminate",
       "p3": "I fondi esterni si muovono solo dopo conferma del fornitore"
     },
     "personal": {
@@ -100,15 +100,15 @@
       "f1": "Conto corrente",
       "b1": "I conti reali si aprono a $0.00 e crescono solo tramite accredi confermati e bonifici interni.",
       "f2": "Obiettivi di risparmio",
-      "b2": "Collega i tuoi obiettivi direttamente ai saldi reali del libro mastro.",
+      "b2": "Organizza i conti di risparmio con obiettivi collegati direttamente ai tuoi risparmi.",
       "f3": "Estratti conto chiari",
       "b3": "Scarica estratti PDF e CSV precisi con saldo progressivo.",
       "cta": "Banca privati"
     },
     "business": {
       "title": "Architettura per aziende ambiziose",
-      "sub": "Libri mastro multi-conto, flussi beneficiari e tracciabilità progettati per le imprese.",
-      "f1": "Libri mastro separati",
+      "sub": "Conti separati per ogni parte della tua attività, con registrazioni chiare e controlli per il tuo team.",
+      "f1": "Conti commerciali separati",
       "b1": "Apri conti aziendali dedicati con monitoraggio isolato del saldo.",
       "f2": "Controllo dei beneficiari",
       "b2": "Verifica le coordinate tramite gli adapter prima dei pagamenti esterni.",
@@ -118,22 +118,22 @@
     },
     "checking": {
       "title": "Conti che si riconciliano al centesimo",
-      "sub": "I saldi sono riconciliati con addebiti e accrediti mentre le autorizzazioni attive riducono il disponibile.",
+      "sub": "I tuoi saldi attuale e disponibile corrispondono sempre alle transazioni confermate e le trattenute in sospeso riducono il saldo disponibile.",
       "p1": "Saldo contabile e disponibile affiancati",
       "p2": "Pre-autorizzazioni attive riflesse subito",
       "p3": "Riferimento dettagliato su ogni riga"
     },
     "savings": {
       "title": "Conti pensati per i tuoi obiettivi",
-      "sub": "Tieni il risparmio separato dalle spese quotidiane e collega obiettivi ai saldi reali.",
-      "p1": "Conti di risparmio dedicati sul libro mastro",
+      "sub": "Tieni i risparmi separati dalle spese quotidiane e collega gli obiettivi ai tuoi saldi reali.",
+      "p1": "Conti di risparmio dedicati",
       "p2": "Trasferimenti istantanei tra i tuoi conti",
       "p3": "Avanzamento visivo di ogni obiettivo"
     },
     "benefits": {
       "title": "Vantaggi che puoi verificare",
       "t1": "Bonifici interni immediati",
-      "b1": "I trasferimenti tra i tuoi conti si registrano atomicamente.",
+      "b1": "I trasferimenti tra i tuoi conti vengono completati istantaneamente e registrati subito.",
       "t2": "Stati di pagamento onesti",
       "b2": "I pagamenti esterni restano in attesa del webhook firmato del fornitore.",
       "t3": "Localizzazione globale",
@@ -170,8 +170,8 @@
       "note": "I pagamenti internazionali richiedono un fornitore autorizzato e webhook firmato."
     },
     "marquee": {
-      "label": "Ambiti e tecnologie della piattaforma",
-      "note": "Marchi originali che rappresentano funzionalità e tecnologie aperte — non sponsorizzazioni bancarie."
+      "label": "Scorri per esplorare",
+      "note": "Registrazioni chiare, accesso protetto e saldi onesti."
     },
     "stats": {
       "title": "Traguardi sullo sfondo",
@@ -186,15 +186,15 @@
     },
     "security": {
       "title": "Protezione a strati a ogni livello",
-      "sub": "I controlli di sicurezza agiscono su server e database, non solo nel browser.",
+      "sub": "Protezione a più livelli per il tuo conto, il tuo accesso e i tuoi soldi.",
       "t1": "Autenticazione a due fattori",
       "b1": "Password temporanee TOTP e codici di recupero monouso.",
       "t2": "Crittografia e password protette",
-      "b2": "Hash BCrypt delle password e crittografia AES-256-GCM dei campi sensibili.",
+      "b2": "Protezione solida delle password e crittografia dei dati sensibili.",
       "t3": "Protezione CSRF e limiti di richiesta",
-      "b3": "Token CSRF, controllo dell'origine e limiti salvati nel database.",
+      "b3": "Protezione da richieste falsificate e troppi tentativi.",
       "t4": "Audit e verifica aggiuntiva",
-      "b4": "Registri immutabili e verifica fresca di password o 2FA per le azioni sensibili.",
+      "b4": "Una registrazione di attività sicura e una conferma aggiuntiva per le azioni sensibili.",
       "note": "Le pagine e le API protette verificano la sessione a ogni richiesta."
     },
     "trust": {
@@ -204,7 +204,7 @@
       "t1": "Nessuna recensione inventata",
       "b1": "Le testimonianze vengono pubblicate solo con consenso verificato nel database.",
       "t2": "Nessun saldo inventato",
-      "b2": "I saldi derivano solo da registrazioni confermate — i conti non iniziano mai con denaro presunto.",
+      "b2": "I saldi derivano solo da transazioni confermate — i conti non iniziano mai con denaro presunto.",
       "t3": "Nessun falso premio o partnership",
       "b3": "I premi contano solo record verificati in modo indipendente (attualmente nessuno).",
       "emptyLabel": "Recensioni verificate dei clienti",
@@ -218,7 +218,7 @@
       "q2": "Perché un conto nuovo inizia a $0.00?",
       "a2": "I conti reali non ricevono mai fondi inventati. I depositi compaiono solo dopo conferma del fornitore tramite webhook firmato e scrittura bilanciata.",
       "q3": "Che cos'è il Sandbox Explorer?",
-      "a3": "Dove attivo in sviluppo locale, crea un conto simulato isolato con esattamente $800,000.00 simulati e 21 scritture chiaramente non reali.",
+      "a3": "Se abilitato nello sviluppo locale, crea un conto simulato isolato con esattamente $800,000.00 in fondi simulati e 21 transazioni non reali chiaramente etichettate.",
       "q4": "Le carte sono carte reali emesse?",
       "a4": "Non sono mostrate come emesse finché non si collega un emittente reale.",
       "q5": "Come funzionano bonifici e pagamenti?",
@@ -238,7 +238,7 @@
       "title": "Contattaci",
       "sub": "Domande sulla piattaforma, integrazioni o funzioni? Inviaci un messaggio.",
       "cta": "Invia messaggio",
-      "note": "I messaggi vengono salvati in PostgreSQL con un codice di riferimento.",
+      "note": "I messaggi sono conservati in modo sicuro con un riferimento di tracciamento.",
       "title2": "Modulo di contatto"
     }
   },
@@ -255,7 +255,7 @@
   "pages": {
     "personal": {
       "title": "Banca privati",
-      "sub": "Gestisci conti correnti e di risparmio, distinguendo saldo contabile e disponibile, con storici chiari.",
+      "sub": "Conto corrente, risparmio e gestione quotidiana con una registrazione chiara di ogni transazione.",
       "f1t": "Conto corrente",
       "f1": "I conti reali si aprono a $0.00 e crescono solo tramite accredi confermati e bonifici interni.",
       "f2t": "Obiettivi di risparmio",
@@ -267,11 +267,11 @@
     },
     "business": {
       "title": "Banca imprese",
-      "sub": "Libri mastro multi-conto, flussi beneficiari e tracciabilità progettati per le imprese.",
-      "f1t": "Libri mastro separati",
-      "f1": "Apri conti aziendali dedicati con monitoraggio isolato del saldo.",
+      "sub": "Strutture di conto per aziende, team e creatori.",
+      "f1t": "Conti commerciali",
+      "f1": "Apri conti commerciali separati con numeri univoci e saldi indipendenti.",
       "f2t": "Controllo dei beneficiari",
-      "f2": "Verifica le coordinate tramite gli adapter prima dei pagamenti esterni.",
+      "f2": "I trasferimenti esterni e le fatture restano in attesa finché il tuo fornitore non conferma il regolamento.",
       "f3t": "Registri pronti per audit",
       "f3": "Log di audit immutabili per ogni operazione amministrativa.",
       "cta": "Banca imprese",
@@ -283,7 +283,7 @@
       "f1t": "Verità per progettazione",
       "f1": "Mai mostrare saldi non verificati, clienti inventati, premi fasulli o carte non emesse come reali.",
       "f2t": "Adapter indipendenti dai fornitori",
-      "f2": "Adapter puliti separano le API bancarie e delle carte dalla logica contabile.",
+      "f2": "I nostri servizi bancari e di carta sono collegati tramite processi sicuri e attentamente verificati.",
       "f3t": "Accessibile ovunque",
       "f3": "Quattordici lingue complete tra cui arabo RTL, yoruba, igbo, hausa e swahili.",
       "cta": "Apri un conto",
@@ -291,13 +291,13 @@
     },
     "security": {
       "title": "Sicurezza e antifrode",
-      "sub": "Come proteggiamo conti, sessioni, dati e registrazioni contabili.",
+      "sub": "Come vengono protetti i tuoi conti, il tuo accesso e i tuoi dati.",
       "f1t": "Protezione dell'account",
-      "f1": "Verifica e-mail, blocco dopo tentativi falliti, hash BCrypt e 2FA TOTP.",
+      "f1": "Verifica e-mail, blocco temporaneo dopo ripetuti tentativi falliti, solida protezione delle password e autenticazione a due fattori.",
       "f2t": "Protezione dei dati",
-      "f2": "Numeri di conto e routing criptati con AES-256-GCM e mascherati.",
+      "f2": "I dettagli sensibili del conto sono crittografati e mascherati nelle risposte.",
       "f3t": "Integrità finanziaria",
-      "f3": "I trigger PostgreSQL impongono scritture bilanciate e righe immutabili.",
+      "f3": "Registrazioni equilibrate e immutabili e un registro di attività sicuro proteggono ogni transazione.",
       "cta": "Accedi in sicurezza",
       "disclosure": "Non condividere mai password o codici monouso."
     },
@@ -406,7 +406,8 @@
       "profile": "Profilo",
       "security": "Sicurezza",
       "support": "Assistenza clienti",
-      "logout": "Esci"
+      "logout": "Esci",
+      "loan": "Prestiti"
     },
     "c": {
       "welcomeBack": "Bentornato",
@@ -426,7 +427,13 @@
       "typeChecking": "Corrente",
       "typeSavings": "Risparmio",
       "typeBusiness": "Aziendale",
-      "memo": "Causale"
+      "memo": "Causale",
+      "hideBalance": "Nascondi saldo",
+      "showBalance": "Mostra saldo",
+      "printReceipt": "Stampa ricevuta",
+      "shareWhatsApp": "WhatsApp",
+      "shareTelegram": "Telegram",
+      "shareReceipt": "Condividi ricevuta"
     },
     "overview": {
       "title": "Panoramica",
@@ -627,7 +634,14 @@
       "postal": "CAP",
       "save": "Salva modifiche",
       "saved": "Profilo aggiornato.",
-      "info": "Informazioni sull'account"
+      "info": "Informazioni sull'account",
+      "nickname": "Soprannome (facoltativo)",
+      "newEmail": "Nuovo indirizzo e-mail",
+      "emailHint": "Invieremo un link di verifica al nuovo indirizzo. La tua e-mail attuale resta attiva finché non confermi la nuova.",
+      "emailCurrentPw": "Password attuale",
+      "emailSendVerify": "Invia e-mail di verifica",
+      "emailPending": "E-mail di verifica inviata. Conferma tramite il link in quell'e-mail per completare la modifica.",
+      "emailPendingLabel": "Nuova e-mail in attesa"
     },
     "sec": {
       "title": "Sicurezza",
@@ -667,6 +681,30 @@
       "reopen": "Riapri ticket",
       "empty": "Nessun ticket di assistenza.",
       "team": "Team di assistenza"
+    },
+    "loan": {
+      "title": "Prestiti",
+      "sub": "Richiedi un prestito. Le richieste sono esaminate dal nostro team — richiederlo non garantisce approvazione o finanziamento.",
+      "amount": "Importo richiesto (USD)",
+      "purpose": "Scopo (facoltativo)",
+      "account": "Conto collegato",
+      "applyBtn": "Invia richiesta di prestito",
+      "notApproved": "Non approvato al momento. La tua richiesta è in esame.",
+      "submitted": "Richiesta di prestito inviata.",
+      "yours": "Le tue richieste",
+      "statusSubmitted": "Inviata",
+      "statusReview": "In esame",
+      "statusNotApproved": "Non approvato al momento",
+      "adminTitle": "Richieste di prestito (admin)",
+      "adminEdit": "Modifica richiesta",
+      "saveAdmin": "Salva modifiche",
+      "saved": "Richiesta di prestito aggiornata.",
+      "adminNote": "Nota interna (solo proprietario)",
+      "applicant": "Nome del richiedente",
+      "acctNumber": "Numero di conto",
+      "address": "Indirizzo",
+      "empty": "Non hai ancora richiesto un prestito.",
+      "amountInvalid": "Inserisci un importo valido superiore a $0.00."
     }
   },
   "validation": {

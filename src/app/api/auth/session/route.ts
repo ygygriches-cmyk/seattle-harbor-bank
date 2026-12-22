@@ -16,6 +16,8 @@ export const GET = apiRoute(async (req) => {
       fullName: user.fullName,
       avatarAssetId: user.avatarAssetId,
       country: user.country,
+      timezone: user.timezone,
+      nickname: user.nickname || null,
       language: user.language,
       isSandbox: user.isSandbox,
       role: user.role,

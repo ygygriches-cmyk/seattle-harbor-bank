@@ -5,6 +5,7 @@ import { PlusCircle, CheckCircle2, Lock, Unlock, Landmark } from 'lucide-react';
 import { useApp } from '@/components/app-provider';
 import { apiFetch, errorMessage } from '@/lib/client-api';
 import { LoadingBlock, accountTypeLabel, StatusPill, type AccountSummary } from '@/components/dashboard/shared';
+import { BalanceToggleButton, useHiddenBalances, MASKED_BALANCE } from '@/components/balance-visibility';
 
 export default function DashboardAccountsPage() {
   const { dict, money } = useApp();
@@ -15,6 +16,8 @@ export default function DashboardAccountsPage() {
   const [actionBusy, setActionBusy] = useState<string | null>(null);
   const [error, setError] = useState('');
   const [okMsg, setOkMsg] = useState('');
+  const { hidden: balancesHidden, toggle: toggleBalances } = useHiddenBalances();
+  const fmt = (cents: string, currency: string) => (balancesHidden ? MASKED_BALANCE : money(cents, currency));
 
   const load = useCallback(async () => {
     try {
@@ -78,9 +81,12 @@ export default function DashboardAccountsPage() {
 
   return (
     <div className="space-y-6" data-testid="accounts-page">
-      <div>
-        <h1 className="font-display text-3xl font-bold text-navy-950">{dict.dash.accounts.title}</h1>
-        <p className="mt-1 text-sm text-navy-600">{dict.dash.accounts.sub}</p>
+      <div className="flex flex-wrap items-start justify-between gap-3">
+        <div>
+          <h1 className="font-display text-3xl font-bold text-navy-950">{dict.dash.accounts.title}</h1>
+          <p className="mt-1 text-sm text-navy-600">{dict.dash.accounts.sub}</p>
+        </div>
+        <BalanceToggleButton hidden={balancesHidden} onToggle={toggleBalances} className="border-navy-200 bg-white text-navy-800 hover:bg-navy-50" />
       </div>
 
       {error && <div role="alert" className="rounded-xl border border-red-200 bg-red-50 px-4 py-3 text-sm font-semibold text-red-700">{error}</div>}
@@ -113,20 +119,27 @@ export default function DashboardAccountsPage() {
                     </div>
                     <h2 className="mt-4 font-display text-xl font-bold text-navy-950">{a.name}</h2>
                     <p className="mt-1 text-xs font-semibold text-navy-500">
-                      {accountTypeLabel(dict, a.type)} · <span className="font-mono" dir="ltr">•••• {String(a.accountNumber).slice(-4)}</span>
+                      {accountTypeLabel(dict, a.type)} ·{' '}
+                      <span className="font-mono" dir="ltr">{balancesHidden ? '•••• ••••••••' : `•••• ${String(a.accountNumber).slice(-4)}`}</span>
+                      {a.status === 'ACTIVE' && (
+                        <span className="ms-1.5 inline-flex items-center gap-1 align-middle text-[10px] font-extrabold uppercase tracking-wider text-emerald-700">
+                          <span className="h-2 w-2 rounded-full bg-emerald-500" aria-hidden="true" />
+                          {dict.common.active}
+                        </span>
+                      )}
                     </p>
                     <div className="mt-5 space-y-2.5 rounded-2xl bg-navy-50/50 p-4 text-xs">
                       <div className="flex items-center justify-between">
                         <span className="text-navy-600">{dict.dash.c.current}</span>
-                        <strong className="tabular-nums text-navy-950">{money(a.currentBalanceCents, a.currency)}</strong>
+                        <strong className="tabular-nums text-navy-950">{fmt(a.currentBalanceCents, a.currency)}</strong>
                       </div>
                       <div className="flex items-center justify-between">
                         <span className="text-navy-600">{dict.dash.c.available}</span>
-                        <strong className="tabular-nums text-navy-950">{money(a.availableBalanceCents, a.currency)}</strong>
+                        <strong className="tabular-nums text-navy-950">{fmt(a.availableBalanceCents, a.currency)}</strong>
                       </div>
                       <div className="flex items-center justify-between">
                         <span className="text-navy-600">{dict.dash.c.holds}</span>
-                        <strong className="tabular-nums text-navy-950">{money(a.activeHoldsCents, a.currency)}</strong>
+                        <strong className="tabular-nums text-navy-950">{fmt(a.activeHoldsCents, a.currency)}</strong>
                       </div>
                     </div>
                   </div>

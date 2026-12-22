@@ -11,7 +11,7 @@ export const GET = apiRoute(async (req) => {
   const { user } = await requireAuth(req);
   const [accounts, userFull, lines] = await Promise.all([
     getAccountSummaries(user.id),
-    db().user.findUniqueOrThrow({ where: { id: user.id }, select: { fullName: true, avatarAssetId: true, language: true } }),
+    db().user.findUniqueOrThrow({ where: { id: user.id }, select: { fullName: true, avatarAssetId: true, language: true, timezone: true } }),
     db().ledgerLine.findMany({
       where: { ledgerAccount: { account: { userId: user.id } } },
       include: {
@@ -65,6 +65,7 @@ export const GET = apiRoute(async (req) => {
       avatarAssetId: userFull.avatarAssetId,
       avatarUrl: userFull.avatarAssetId ? `/api/profile/avatar/${userFull.avatarAssetId}` : null,
       language: userFull.language,
+      timezone: userFull.timezone,
       isSandbox: user.isSandbox,
     },
     accounts,

@@ -75,23 +75,23 @@
   },
   "home": {
     "hero": {
-      "eyebrow": "Banksoftware op grootboekbasis",
+      "eyebrow": "Dagelijks bankieren, duidelijk en veilig",
       "title": "Helder bankieren voor de moderne wereld",
-      "sub": "Een verfijnde bankervaring op basis van een onveranderlijk dubbel boekhoudkundig grootboek, tweefactorauthenticatie en echte databasegegevens. Externe betalingen slaan pas door als uw erkende bank dit bevestigt.",
+      "sub": "Een rustige, veilige bankervaring met een duidelijke registratie van elke transactie. Extern geld wordt alleen afgewikkeld wanneer uw gemachtigde aanbieder dit bevestigt.",
       "primary": "Account aanmaken",
       "secondary": "Inloggen",
       "sandbox": "Sandbox verkennen",
-      "t1": "Onveranderlijk grootboek in dubbele boekhouding",
-      "t2": "TOTP-tweefactorbescherming",
+      "t1": "Evenwichtige, nauwkeurige registraties",
+      "t2": "Bescherming met tweestapsaanmelding",
       "t3": "14 talen, Arabisch RTL",
       "previewLabel": "Rekeningoverzicht",
-      "previewNote": "Op het grootboek gebaseerd saldo"
+      "previewNote": "Beschikbaar saldo"
     },
     "intro": {
-      "title": "Gebouwd op de discipline van dubbele boekhouding",
-      "sub": "Seattle Harbor Bank is banksoftware met echte PostgreSQL-opslag, geverifieerde sessies en alleen-aanvullende administratie.",
-      "p1": "Elke boeking klopt tot op de cent",
-      "p2": "Grootboekregels kunnen niet worden gewijzigd of verwijderd",
+      "title": "Duidelijke registraties waarop u kunt vertrouwen",
+      "sub": "Seattle Harbor Bank bewaart zorgvuldige, nauwkeurige registraties van elke transactie, met geverifieerde aanmelding en beveiligde toegang tot uw rekeningen.",
+      "p1": "Elke transactie wordt nauwkeurig geregistreerd",
+      "p2": "Gepubliceerde registraties kunnen niet worden gewijzigd of verwijderd",
       "p3": "Extern geld schakelt pas om na bevestiging van de aanbieder"
     },
     "personal": {
@@ -100,15 +100,15 @@
       "f1": "Betaalrekening",
       "b1": "Echte rekeningen starten met $0.00 en groeien alleen door bevestigde bijschrijvingen en interne overschrijvingen.",
       "f2": "Spaardoelen",
-      "b2": "Koppel doelen rechtstreeks aan saldi op het grootboek.",
+      "b2": "Organiseer spaarrekeningen met doelen die rechtstreeks aan uw spaargeld zijn gekoppeld.",
       "f3": "Heldere rekeninguittreksels",
       "b3": "Download exacte PDF- en CSV-uittreksels met lopend saldo.",
       "cta": "Particulier bankieren"
     },
     "business": {
       "title": "Softwarearchitectuur voor ambitieuze organisaties",
-      "sub": "Meervoudige grootboekrekeningen, begunstigdenstromen en auditsporen voor bedrijfsprocessen.",
-      "f1": "Gescheiden zakelijke grootboeken",
+      "sub": "Aparte rekeningen voor elk deel van uw bedrijf, met duidelijke registraties en controles voor uw team.",
+      "f1": "Aparte zakelijke rekeningen",
       "b1": "Open specifieke zakelijke rekeningen met apart saldo.",
       "f2": "Beheer van begunstigden",
       "b2": "Controleer betaalgegevens via providers voordat u extern betaalt.",
@@ -118,22 +118,22 @@
     },
     "checking": {
       "title": "Rekeningen die tot op de cent kloppen",
-      "sub": "Saldi worden continu vergeleken met debet en credit, terwijl actieve reserveringen het beschikbare saldo verlagen.",
+      "sub": "Uw huidige en beschikbare saldi komen altijd overeen met uw bevestigde transacties, en lopende reserveringen verlagen het beschikbare saldo.",
       "p1": "Geboekt en beschikbaar saldo naast elkaar",
       "p2": "Actieve reserveringen direct zichtbaar",
       "p3": "Gedetailleerde referentie op elke regel"
     },
     "savings": {
       "title": "Doelgerichte rekeningen voor uw plannen",
-      "sub": "Houd sparen los van dagelijkse uitgaven en koppel doelen aan echte grootboeksaldi.",
-      "p1": "Specifieke spaarrekeningen op het grootboek",
+      "sub": "Houd spaargeld gescheiden van dagelijkse uitgaven en koppel spaardoelen aan uw echte saldi.",
+      "p1": "Toegewijde spaarrekeningen",
       "p2": "Direct overschrijven tussen uw eigen rekeningen",
       "p3": "Visuele voortgang per spaardoel"
     },
     "benefits": {
       "title": "Voordelen die u kunt controleren",
       "t1": "Directe interne overschrijvingen",
-      "b1": "Overboekingen tussen uw eigen rekeningen verwerken atomair.",
+      "b1": "Overschrijvingen tussen uw eigen rekeningen zijn onmiddellijk voltooid en worden direct geregistreerd.",
       "t2": "Eerlijke betaalstatussen",
       "b2": "Externe betalingen blijven in afwachting tot een ondertekende webhook ze bevestigt.",
       "t3": "Wereldwijde localisatie",
@@ -170,8 +170,8 @@
       "note": "Grensoverschrijdende betalingen vereisen een live erkende aanbieder en ondertekende webhook."
     },
     "marquee": {
-      "label": "Platformdomeinen en technologieën",
-      "note": "Originele merken voor mogelijkheden en open technologieën — geen bank- of partneraanbevelingen."
+      "label": "Scroll om te ontdekken",
+      "note": "Duidelijke registraties, beveiligde aanmelding en eerlijke saldi."
     },
     "stats": {
       "title": "Doelen op de horizon",
@@ -186,15 +186,15 @@
     },
     "security": {
       "title": "Gelaagde bescherming op elk niveau",
-      "sub": "Beveiligingscontroles draaien op server en database, niet alleen in de browser.",
+      "sub": "Gelaagde bescherming voor uw rekening, uw aanmelding en uw geld.",
       "t1": "Tweefactorauthenticatie",
       "b1": "Tijdsgebonden codes en eenmalige herstelcodes.",
       "t2": "Versleuteling en sterke hashes",
-      "b2": "BCrypt-wachtwoordhashing en AES-256-GCM-veldversleuteling.",
+      "b2": "Sterke wachtwoordbescherming en versleutelde gevoelige gegevens.",
       "t3": "CSRF-bescherming en limieten",
-      "b3": "Dubbele CSRF-tokens, oorsprongcontrole en databaselimieten.",
+      "b3": "Bescherming tegen vervalste verzoeken en te veel pogingen.",
       "t4": "Auditlogs en extra verificatie",
-      "b4": "Onveranderlijke logs en actuele wachtwoord- of 2FA-controle bij gevoelige handelingen.",
+      "b4": "Een beveiligde activiteitenregistratie en extra bevestiging voor gevoelige acties.",
       "note": "Beveiligde pagina's en API's controleren sessie-eigendom bij elk verzoek."
     },
     "trust": {
@@ -204,7 +204,7 @@
       "t1": "Geen verzonnen testimonials",
       "b1": "Testimonials verschijnen alleen met geverifieerde toestemming in de database.",
       "t2": "Geen verzonnen saldo's",
-      "b2": "Saldo's komen alleen uit bevestigde boekingen — rekeningen beginnen nooit met verondersteld geld.",
+      "b2": "Saldo's komen alleen uit bevestigde transacties — rekeningen beginnen nooit met verondersteld geld.",
       "t3": "Geen nep-prijzen of partnerschappen",
       "b3": "Prijzen tellen alleen onafhankelijk geverifieerde records (nu geen).",
       "emptyLabel": "Geverifieerde klanttestimonials",
@@ -218,7 +218,7 @@
       "q2": "Waarom begint een nieuwe rekening op $0.00?",
       "a2": "Echte rekeningen krijgen nooit verzonnen geld. Stortingen verschijnen pas na bevestiging van de aanbieder via ondertekende webhook en gebalanceerde boeking.",
       "q3": "Wat is de Sandbox Explorer?",
-      "a3": "Waar ingeschakeld in lokale ontwikkeling maakt deze een geïsoleerde rekening met precies $800,000.00 gesimuleerd geld en 21 duidelijk gelabelde niet-echte regels.",
+      "a3": "Indien ingeschakeld in lokale ontwikkeling, maakt het een geïsoleerde gesimuleerde rekening met precies $800,000.00 aan gesimuleerde fondsen en 21 duidelijk gelabelde niet-echte transacties.",
       "q4": "Zijn de kaarten echte uitgegeven kaarten?",
       "a4": "Kaarten gelden niet als uitgegeven totdat een echte kaartuitgever is gekoppeld.",
       "q5": "Hoe werken overschrijvingen en betalingen?",
@@ -238,7 +238,7 @@
       "title": "Neem contact op",
       "sub": "Vragen over het platform, integraties of mogelijkheden? Stuur ons een bericht.",
       "cta": "Bericht versturen",
-      "note": "Berichten worden veilig in PostgreSQL opgeslagen met referentienummer.",
+      "note": "Berichten worden veilig bewaard met een referentienummer.",
       "title2": "Contactformulier"
     }
   },
@@ -255,7 +255,7 @@
   "pages": {
     "personal": {
       "title": "Particulier bankieren",
-      "sub": "Beheer betaal- en spaarrekeningen, onderscheid beschikbaar en geboekt saldo en bekijk duidelijke transacties.",
+      "sub": "Betaalrekening, sparen en dagelijks geldbeheer met een duidelijke registratie van elke transactie.",
       "f1t": "Betaalrekening",
       "f1": "Echte rekeningen starten met $0.00 en groeien alleen door bevestigde bijschrijvingen en interne overschrijvingen.",
       "f2t": "Spaardoelen",
@@ -267,11 +267,11 @@
     },
     "business": {
       "title": "Zakelijk bankieren",
-      "sub": "Meervoudige grootboekrekeningen, begunstigdenstromen en auditsporen voor bedrijfsprocessen.",
-      "f1t": "Gescheiden zakelijke grootboeken",
-      "f1": "Open specifieke zakelijke rekeningen met apart saldo.",
+      "sub": "Rekeningstructuren voor bedrijven, teams en makers.",
+      "f1t": "Zakelijke rekeningen",
+      "f1": "Open aparte zakelijke rekeningen met unieke nummers en onafhankelijke saldi.",
       "f2t": "Beheer van begunstigden",
-      "f2": "Controleer betaalgegevens via providers voordat u extern betaalt.",
+      "f2": "Externe overschrijvingen en rekeningen blijven in behandeling totdat uw aanbieder de afwikkeling bevestigt.",
       "f3t": "Auditbestendige gegevens",
       "f3": "Onveranderbare logs leggen elke beheeractie vast.",
       "cta": "Zakelijk bankieren",
@@ -283,7 +283,7 @@
       "f1t": "Eerlijk van ontwerp",
       "f1": "We tonen nooit ongecontroleerde saldi, nepklanten, bedachte prijzen of niet-uitgegeven kaarten als echt.",
       "f2t": "Onafhankelijke adapters",
-      "f2": "Nette adapters scheiden bank- en kaart-HTTP-API's van de administratie in dubbele boekhouding.",
+      "f2": "Onze bank- en kaartdiensten zijn verbonden via veilige, zorgvuldig gecontroleerde processen.",
       "f3t": "Wereldwijd toegankelijk",
       "f3": "Veertien volledige talen waaronder Arabisch RTL, Yoruba, Igbo, Hausa en Swahili.",
       "cta": "Rekening openen",
@@ -291,13 +291,13 @@
     },
     "security": {
       "title": "Beveiliging en fraudepreventie",
-      "sub": "Hoe accounts, sessies, gegevens en administratie worden beschermd.",
+      "sub": "Hoe uw rekeningen, aanmelding en gegevens worden beschermd.",
       "f1t": "Accountbescherming",
-      "f1": "E-mailverificatie, blokkering na mislukte pogingen, BCrypt en TOTP-2FA.",
+      "f1": "E-mailverificatie, tijdelijke blokkering na herhaalde mislukte pogingen, sterke wachtwoordbescherming en tweestapsauthenticatie.",
       "f2t": "Gegevensbescherming",
-      "f2": "Rekening- en routingnummers zijn versleuteld met AES-256-GCM en gemaskeerd.",
+      "f2": "Gevoelige rekeninggegevens worden versleuteld en in antwoorden gemaskeerd.",
       "f3t": "Financiële integriteit",
-      "f3": "PostgreSQL-triggers dwingen gebalanceerde boekingen en onveranderlijke regels af.",
+      "f3": "Evenwichtige, onveranderlijke registraties en een beveiligd activiteitenlog beschermen elke transactie.",
       "cta": "Veilig inloggen",
       "disclosure": "Deel nooit wachtwoorden of codes."
     },
@@ -406,7 +406,8 @@
       "profile": "Profiel",
       "security": "Beveiliging",
       "support": "Klantenservice",
-      "logout": "Uitloggen"
+      "logout": "Uitloggen",
+      "loan": "Leningen"
     },
     "c": {
       "welcomeBack": "Welkom terug",
@@ -426,7 +427,13 @@
       "typeChecking": "Betaalrekening",
       "typeSavings": "Spaarrekening",
       "typeBusiness": "Zakelijke rekening",
-      "memo": "Omschrijving"
+      "memo": "Omschrijving",
+      "hideBalance": "Saldo verbergen",
+      "showBalance": "Saldo tonen",
+      "printReceipt": "Bon afdrukken",
+      "shareWhatsApp": "WhatsApp",
+      "shareTelegram": "Telegram",
+      "shareReceipt": "Bon delen"
     },
     "overview": {
       "title": "Overzicht",
@@ -627,7 +634,14 @@
       "postal": "Postcode",
       "save": "Wijzigingen opslaan",
       "saved": "Profiel bijgewerkt.",
-      "info": "Accountgegevens"
+      "info": "Accountgegevens",
+      "nickname": "Bijnaam (optioneel)",
+      "newEmail": "Nieuw e-mailadres",
+      "emailHint": "Wij sturen een verificatielink naar het nieuwe adres. Uw huidige e-mail blijft actief totdat u de nieuwe bevestigt.",
+      "emailCurrentPw": "Huidig wachtwoord",
+      "emailSendVerify": "Verificatie-e-mail sturen",
+      "emailPending": "Verificatie-e-mail verzonden. Bevestig via de link in die e-mail om de wijziging te voltooien.",
+      "emailPendingLabel": "Nieuwe e-mail in behandeling"
     },
     "sec": {
       "title": "Beveiliging",
@@ -667,6 +681,30 @@
       "reopen": "Ticket heropenen",
       "empty": "Nog geen supporttickets.",
       "team": "Supportteam"
+    },
+    "loan": {
+      "title": "Leningen",
+      "sub": "Vraag een lening aan. Aanvragen worden door ons team beoordeeld — aanvragen garandeert geen goedkeuring of financiering.",
+      "amount": "Aangevraagd bedrag (USD)",
+      "purpose": "Doel (optioneel)",
+      "account": "Gekoppelde rekening",
+      "applyBtn": "Leningaanvraag indienen",
+      "notApproved": "Op dit moment niet goedgekeurd. Uw aanvraag wordt beoordeeld.",
+      "submitted": "Leningaanvraag ingediend.",
+      "yours": "Uw aanvragen",
+      "statusSubmitted": "Ingediend",
+      "statusReview": "In beoordeling",
+      "statusNotApproved": "Op dit moment niet goedgekeurd",
+      "adminTitle": "Leningaanvragen (admin)",
+      "adminEdit": "Aanvraag bewerken",
+      "saveAdmin": "Wijzigingen opslaan",
+      "saved": "Leningaanvraag bijgewerkt.",
+      "adminNote": "Interne notitie (alleen eigenaar)",
+      "applicant": "Naam aanvrager",
+      "acctNumber": "Rekeningnummer",
+      "address": "Adres",
+      "empty": "U heeft nog geen lening aangevraagd.",
+      "amountInvalid": "Voer een geldig bedrag hoger dan $0.00 in."
     }
   },
   "validation": {

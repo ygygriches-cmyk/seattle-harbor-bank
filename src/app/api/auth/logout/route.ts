@@ -15,7 +15,7 @@ export const POST = apiRoute(async (req) => {
     });
     await auditLog({ userId: context.user.id, action: 'LOGOUT', entityType: 'Session', entityId: context.session.id });
   }
-  const res = NextResponse.json({ ok: true });
+  const res = NextResponse.json({ ok: true, redirectTo: '/' });
   clearSessionCookie(res);
   return res;
 });

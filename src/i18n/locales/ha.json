@@ -75,23 +75,23 @@
   },
   "home": {
     "hero": {
-      "eyebrow": "Software na banki na kan layi na lissafi",
+      "eyebrow": "Everyday banking, clear and secure",
       "title": "Tsabtace banki, wanda aka ƙera don duniyar zamani.",
-      "sub": "Ingantaccen ƙwarewar banki wanda ke samun goyon bayan littafin shigarwa sau biyu mara canzawa, tsaron abubuwa biyu da ainihin bayanan database. Motsin kuɗi na waje yana daidaita ne kawai lokacin da mai ba da izini na banki ya tabbatar da hakan.",
+      "sub": "A calm, secure banking experience with a clear record of every transaction. External money movement settles only when your authorized banking provider confirms it.",
       "primary": "Ƙirƙiri asusu",
       "secondary": "Shiga",
       "sandbox": "Bincika Sandbox",
-      "t1": "Littafin shigarwa biyu mara canzawa",
-      "t2": "TOTP kariyar abubuwa biyu",
+      "t1": "Balanced, accurate records",
+      "t2": "Two-factor sign-in protection",
       "t3": "Harsuna 14, Larabci RTL",
       "previewLabel": "Bayanin asusu",
-      "previewNote": "Ma'auni mai goyon baya lissafi"
+      "previewNote": "Available balance"
     },
     "intro": {
-      "title": "Gina kan horo na shigarwa sau biyu",
-      "sub": "Seattle Harbor Bank software ce ta banki tare da ainihin ma'ajiyar PostgreSQL, zaman da aka tabbatar da su da bayanan lissafi da ake ƙara kawai.",
-      "p1": "Kowane shigarwa yana daidaitawa zuwa ƙaramar rukuni",
-      "p2": "Ba za a iya gyara ko share layukan lissafi ba",
+      "title": "Clear records you can trust",
+      "sub": "Seattle Harbor Bank keeps careful, accurate records of every transaction, with verified sign-in and protected access to your accounts.",
+      "p1": "Every transaction is recorded accurately",
+      "p2": "Posted records cannot be changed or deleted",
       "p3": "Kuɗaɗen waje suna daidaitawa ne kawai bayan tabbatar da mai bayarwa"
     },
     "personal": {
@@ -100,53 +100,53 @@
       "f1": "Dubawa na sirri",
       "b1": "Asusu na gaske suna buɗewa a $0.00 kuma suna girma ta hanyar ƙididdige ƙididdiga da canja wurin ciki kawai.",
       "f2": "Manufar tanadi",
-      "b2": "Tsara asusun ajiyar kuɗi tare da maƙasudai masu alaƙa kai tsaye zuwa ma'auni na lissafi.",
+      "b2": "Organize savings accounts with goals linked directly to your savings.",
       "f3": "Bayanan asusu masu bayyana",
       "b3": "Zazzage ainihin bayanan PDF da CSV tare da ma'auni masu gudana.",
       "cta": "Bincika banki na sirri"
     },
     "business": {
       "title": "Tsarin software don ƙungiyoyi masu kishi",
-      "sub": "Littattafan asusu da yawa, guraben aiki na mai karɓa, hanyoyin tantancewa da sarrafa tushen rawar da aka ƙera don ayyukan banki na kasuwanci.",
-      "f1": "Littattafan kasuwanci daban",
+      "sub": "Separate accounts for each part of your business, with clear records and controls for your team.",
+      "f1": "Separate business accounts",
       "b1": "Buɗe asusun kasuwanci da aka keɓe tare da keɓaɓɓen bin diddigin ma'auni.",
       "f2": "Ikon mai karɓa",
-      "b2": "Tabbatar da bayanan mai karɓa ta hanyar adaftar masu bada kafin biyan kuɗi na waje.",
+      "b2": "Beneficiary details are carefully checked before any external payout.",
       "f3": "Rubuce-rubucen da aka shirya don tantancewa",
-      "b3": "Rataye-kawai rajistan ayyukan tantancewa suna ɗaukar abubuwan gudanarwa da tsaro.",
+      "b3": "A secure record of important activity is kept for every account.",
       "cta": "Bincika bankin kasuwanci"
     },
     "checking": {
       "title": "Asusun da ke daidaitawa da cent",
-      "sub": "Ana ci gaba da daidaita ma'auni na lissafi da layukan kiredit da zare kuɗi, yayin da riko da aiki ke rage yawan kuɗaɗen da ake samu.",
+      "sub": "Your current and available balances always match your confirmed transactions, and pending holds reduce available funds.",
       "p1": "Ma'auni na yanzu da samuwa suna nunawa gefe da gefe",
       "p2": "Ana nuna riko na biyan kuɗi mai aiki nan da nan",
       "p3": "Cikakken bayani akan kowane layi"
     },
     "savings": {
       "title": "Manufa-gina asusu don burin ku",
-      "sub": "Kiyaye tanadi daban daga kashe kuɗi na yau da kullun da haɗa manufofin tanadi zuwa ma'auni na lissafin tanadi na gaske.",
-      "p1": "Keɓaɓɓen asusun lissafin kuɗi",
+      "sub": "Keep savings separate from daily spending and link savings goals to your real savings balances.",
+      "p1": "Dedicated savings accounts",
       "p2": "Canja wurin kai tsaye tsakanin asusun ku",
       "p3": "Ci gaban gani ga kowane manufa ta tanadi"
     },
     "benefits": {
-      "title": "Fa'idodin injiniya za ku iya dubawa",
+      "title": "Benefits you can see and trust",
       "t1": "Canja wurin cikin kai tsaye",
-      "b1": "Canja wurin tsakanin asusun ku yana daidaitawa ta atomatik a cikin lissafi.",
+      "b1": "Transfers between your own accounts complete instantly and are recorded right away.",
       "t2": "Jihohin biyan kuɗi na gaskiya",
-      "b2": "Biyan kuɗi na waje ya kasance yana jiran har sai masu ba da sabis da suka sanya hannu su daidaita su.",
-      "t3": "Ƙaddamarwar duniya",
-      "b3": "Zaɓuɓɓukan ƙasa da harshe ba su taɓa shafar kuɗin ku ba.",
+      "b2": "External payments stay pending until your provider confirms them.",
+      "t3": "Available worldwide",
+      "b3": "Country and language preferences never affect your money.",
       "t4": "Amintaccen sarrafa katin",
-      "b4": "Daskare katunan, daidaita iyakoki da kare cikakkun bayanai tare da tabbatarwa mataki-mataki."
+      "b4": "Freeze cards, adjust limits and protect details with extra confirmation."
     },
     "cards": {
-      "title": "Gudanar da katin da aka gina akan adaftan masu bayarwa na gaske",
-      "sub": "Rubuce-rubuce na zahiri, kama-da-wane da katin zare kuɗi tare da rufe lambobi ta tsohuwa da sarrafawar mai bayarwa.",
+      "title": "Card controls with honest status",
+      "sub": "Physical, virtual and debit card records with masked numbers by default and clear controls.",
       "p1": "An rufe lambobi har sai an tabbatar da sabo",
       "p2": "Daskare, cire daskare kuma daidaita iyakoki",
-      "p3": "Canje-canjen da aka bi ta hanyar adaftar masu fitarwa",
+      "p3": "Replacement requests handled through your card provider",
       "warnTitle": "Halin bayarwa: ba a haɗa shi ta tsohuwa",
       "warnBody": "Ba a taɓa nuna katunan kamar yadda aka bayar sai dai idan mai bada katin gaske ya dawo da rikodin aiki.",
       "cta": "Duba sarrafa katin"
@@ -154,7 +154,7 @@
     "online": {
       "title": "Dashboard mai aiki da kyau akan kowane allo",
       "sub": "Shirye-shiryen amsawa, kewayawa mai sauƙin taɓawa da sabuntawa cikin sauri a cikin waya, kwamfutar hannu, kwamfutar tafi-da-gidanka da tebur.",
-      "p1": "Menu na wayar hannu tare da ambaliya a kwance",
+      "p1": "Mobile menu that fits any screen",
       "p2": "Sauye-sauye masu laushi da tacewa nan take",
       "mTitle": "Sarrafa kan-da tafiya",
       "mBody": "Matsar da kuɗi a ciki, kulle katunan, sake duba sanarwar da zazzage bayanan asusu daga kowace na'ura."
@@ -167,11 +167,11 @@
       "p3": "Canjin ƙasa baya canza kuɗin ku ko kuɗin ku",
       "lLabel": "14 harsunan sadarwa",
       "cLabel": "Kasashe 249 zaɓaɓɓu",
-      "note": "Biyan kuɗi na kan iyaka yana buƙatar mai ba da izini kai tsaye da tabbatar da sa hannun gidan yanar gizo."
+      "note": "Cross-border payouts require a live, authorized provider."
     },
     "marquee": {
-      "label": "Yankunan dandamali & damar fasaha",
-      "note": "Alamomi na asali suna wakiltar damar dandamali da fasahohi na buɗe — ba haɗin gwiwa ko amincewar banki ba."
+      "label": "Scroll to explore",
+      "note": "Clear records, protected sign-in and honest balances — the way banking should feel."
     },
     "stats": {
       "title": "Matsaloli a sararin sama",
@@ -186,16 +186,16 @@
     },
     "security": {
       "title": "Kariya mai shimfiɗa a kowace iyaka",
-      "sub": "Gudanar da tsaro yana rayuwa a cikin uwar garken da yadudduka na bayanai, ba kawai a cikin mahallin bincike ba.",
+      "sub": "Layered protection for your account, your sign-in and your money.",
       "t1": "Tabbatar da abubuwa biyu",
       "b1": "Kalmomin sirri na lokaci guda da lambobin dawo da amfani guda ɗaya.",
       "t2": "Rufewa & sirrin hashed",
-      "b2": "BCrypt kalmar sirri hashing da AES-256-GCM boye-boye filin.",
-      "t3": "CSRF & iyakance ƙimar",
-      "b3": "Alamu sau biyu sallama, bincike na asali da iyakokin ƙimar bayanan database.",
-      "t4": "Binciken rajistan ayyukan & haɓaka haɓakawa",
-      "b4": "Hannun tantancewa mara canzawa da sabon kalmar sirri ko tabbaci na 2FA don ayyuka masu mahimmanci.",
-      "note": "Hanyoyi masu kariya da APIs suna tabbatar da mallakar zama akan kowace buƙata."
+      "b2": "Strong password protection and encrypted sensitive details.",
+      "t3": "Protection from abuse",
+      "b3": "Protection against forged requests and too many attempts.",
+      "t4": "Activity record & extra confirmation",
+      "b4": "A secure activity record and extra confirmation for sensitive actions.",
+      "note": "Your session is checked on every protected page and request."
     },
     "trust": {
       "title": "Amana ta ginu akan gaskiya",
@@ -204,7 +204,7 @@
       "t1": "Babu ƙagaggun shaidu",
       "b1": "Shaidar tana bugawa ne kawai idan an sami tabbataccen izini a cikin bayanan mu.",
       "t2": "Babu ma'aunin ƙirƙira",
-      "b2": "Ma'auni sun fito ne daga ingantattun ayyukan littafi kawai — asusu ba ya fara da kuɗin zato.",
+      "b2": "Balances come only from confirmed transactions — accounts never start with assumed money.",
       "t3": "Babu lambobin yabo na karya ko haɗin gwiwa",
       "b3": "Kyaututtukan suna ƙididdige bayanan da aka tabbatar da kansu kawai a cikin bayanan mu (a halin yanzu babu wanda aka da'awar).",
       "emptyLabel": "Tabbatar da shaidar abokin ciniki",
@@ -214,15 +214,15 @@
       "title": "Tambayoyin da ake yawan yi",
       "sub": "Amsoshi madaidaiciya game da asusu, motsin kuɗi, katunan.",
       "q1": "Shin Seattle Harbor Bank banki ne mai lasisi?",
-      "a1": "A'a. Wannan dandali ne na software na banki wanda zai iya haɗawa da bankuna masu lasisi ta hanyar adaftar, amma ba shi kansa banki mai haya ko FDIC ba.",
+      "a1": "No. This is banking software that can connect to licensed providers, but it is not itself a chartered or FDIC-insured bank.",
       "q2": "Me yasa sabon asusu ke farawa a $0.00?",
-      "a2": "Asusu na gaske ba su taɓa samun ƙirƙira kuɗi ba. Adadin kuɗi yana bayyana ne kawai bayan mai bada izini ya tabbatar da sasantawa ta hanyar sa hannun gidan yanar gizo da madaidaicin jarida.",
+      "a2": "Real accounts never receive fabricated funds. Deposits appear only after an authorized provider confirms settlement and the entry is recorded.",
       "q3": "Menene Sandbox Explorer?",
-      "a3": "Inda aka kunna shi a cikin ci gaban gida, yana ƙirƙirar keɓantaccen asusu mai riƙe da daidai $800,000.00 a cikin kuɗaɗen da aka kwaikwayi da kuma 21 masu lakabi a lissafi waɗanda ba na gaskiya ba.",
+      "a3": "Where enabled in local development, it creates an isolated simulated account holding exactly $800,000.00 in simulated funds and 21 clearly labeled non-real transactions.",
       "q4": "Shin katunan da aka bayar na gaske ne?",
       "a4": "Ba a nuna katunan kamar yadda aka bayar har sai an haɗa mai bayarwa kai tsaye.",
       "q5": "Ta yaya canja wuri da biya ke aiki?",
-      "a5": "Canje-canje na ciki tsakanin asusun ku yana daidaita nan da nan. Biyan kuɗi na waje yana jira tare da mai ba da kuɗin banki har sai an tabbatar da shi ta hanyar webhook.",
+      "a5": "Internal transfers between your own accounts settle immediately. External payments wait until your provider confirms them.",
       "q6": "Shin canjin ƙasa yana canza kuɗina?",
       "a6": "Taba. Canza ƙasa ko harshe yana sabunta tsari, yankunan lokaci da yaren mu'amala."
     },
@@ -238,7 +238,7 @@
       "title": "Tuntube mu",
       "sub": "Kuna da tambaya game da dandamali, haɗin kai ko iyawa? Aika sako zuwa ga tawagarmu.",
       "cta": "Aika sako",
-      "note": "Ana adana saƙonni amintacce a cikin PostgreSQL tare da bayanin bin diddigi.",
+      "note": "Messages are stored securely with a tracking reference.",
       "title2": "Samfurin saƙo"
     }
   },
@@ -255,7 +255,7 @@
   "pages": {
     "personal": {
       "title": "Banki na sirri",
-      "sub": "Binciken sirri, ajiyar kuɗi da sarrafa kuɗaɗen yau da kullun akan lissafi.",
+      "sub": "Personal checking, savings and everyday money management with a clear record of every transaction.",
       "f1t": "Asusun dubawa",
       "f1": "Buɗe a $0.00 tare da canja wuri na ciki nan take tsakanin asusun ku da tarihin zazzagewa.",
       "f2t": "Adana & manufa",
@@ -267,11 +267,11 @@
     },
     "business": {
       "title": "Bankin Kasuwanci",
-      "sub": "Tsarin asusu mai sarrafa lissafi don kamfanoni, ƙungiyoyi da magina.",
-      "f1t": "Asusun lissafin kasuwanci",
-      "f1": "Buɗe asusun kasuwanci daban tare da keɓaɓɓen lambobin asusu da littatafai masu zaman kansu.",
+      "sub": "Account structures for companies, teams and builders.",
+      "f1t": "Business accounts",
+      "f1": "Open separate business accounts with unique account numbers and independent balances.",
       "f2t": "Sarrafa biyan kuɗi",
-      "f2": "Canje-canje na waje da lissafin kuɗi suna jira a halin da ake ciki har sai maharan yanar gizon mai bada ya tabbatar da sulhu.",
+      "f2": "External transfers and bills wait in pending status until your provider confirms settlement.",
       "f3t": "Samun shiga & sarrafa dubawa",
       "f3": "Ikon samun damar tushen rawar aiki yana kare wuraren ƙarshen ma'aikata da ayyukan rajistan ayyukan da ba za a iya canzawa ba.",
       "cta": "Ƙirƙiri Asusun Kasuwanci",
@@ -279,11 +279,11 @@
     },
     "about": {
       "title": "Game da Mu",
-      "sub": "Hanyar injiniya-farko hanya zuwa software na banki ta kan layi.",
+      "sub": "A straightforward approach to online banking.",
       "f1t": "Gaskiya ta ƙira",
       "f1": "Ba mu taɓa nuna ma'aunan da ba a tantance ba, abokan cinikin karya, lambobin yabo da aka yi ko katunan da ba a ba su ba a matsayin gaske.",
-      "f2t": "Adaftar mai bayarwa-agnostic",
-      "f2": "Tsaftace adaftan sun keɓance banki da katin HTTP APIs daga dabarar littafan shigarwa sau biyu.",
+      "f2t": "Secure, checked connections",
+      "f2": "Our banking and card services are connected through secure, carefully checked processes.",
       "f3t": "Ana iya isa ga duk duniya",
       "f3": "Cikakkun harsuna goma sha huɗu da suka haɗa da Larabci RTL, Yoruba, Igbo, Hausa da Swahili.",
       "cta": "Bude Asusu",
@@ -291,13 +291,13 @@
     },
     "security": {
       "title": "Tsaro & Kariyar Zamba",
-      "sub": "Yadda ake kiyaye asusu, zaman, bayanai da bayanan littatafai.",
+      "sub": "How your accounts, sign-in and data are protected.",
       "f1t": "Kariyar asusu",
-      "f1": "Tabbatar da imel, kullewa bayan an sami nasara akai-akai, BCrypt hashing da TOTP tabbataccen abu biyu.",
+      "f1": "Email verification, temporary lockout after repeated failed attempts, strong password protection and two-factor authentication.",
       "f2t": "Kariyar bayanai",
-      "f2": "An rufaffen asusu da lambobi masu ba da hanya tare da AES-256-GCM kuma an rufe su a cikin martani.",
+      "f2": "Sensitive account details are encrypted and masked in responses.",
       "f3t": "Mutuncin kuɗi",
-      "f3": "PostgreSQL yana haifar da tilasta madaidaitan mujallu da layukan littatafan da ba za a iya canzawa ba da rajistan ayyukan tantancewa.",
+      "f3": "Balanced, unchangeable records and a secure activity log protect every transaction.",
       "cta": "Shiga Cikin Aminci",
       "disclosure": "Kada a taɓa raba kalmomin shiga ko lambobin lokaci ɗaya."
     },
@@ -406,7 +406,8 @@
       "profile": "Bayanan martaba",
       "security": "Tsaro",
       "support": "Tallafin Abokin Ciniki",
-      "logout": "Fita"
+      "logout": "Fita",
+      "loan": "Rance"
     },
     "c": {
       "welcomeBack": "Barka da dawowa",
@@ -426,7 +427,13 @@
       "typeChecking": "Asusun dubawa",
       "typeSavings": "Asusun ajiyar kuɗi",
       "typeBusiness": "Asusun kasuwanci",
-      "memo": "Memo / bayani"
+      "memo": "Memo / bayani",
+      "hideBalance": "Ɓoye ma'auni",
+      "showBalance": "Nuna ma'auni",
+      "printReceipt": "Buga rasiti",
+      "shareWhatsApp": "WhatsApp",
+      "shareTelegram": "Telegram",
+      "shareReceipt": "Raba rasiti"
     },
     "overview": {
       "title": "Dubawa",
@@ -627,7 +634,14 @@
       "postal": "Lambar gidan waya",
       "save": "Ajiye canje-canje",
       "saved": "An sabunta bayanin martaba cikin nasara.",
-      "info": "Bayanan asusun banki"
+      "info": "Bayanan asusun banki",
+      "nickname": "Laƙani (na zaɓi)",
+      "newEmail": "Sabon adireshin imel",
+      "emailHint": "Muna aika hanyar tabbatarwa zuwa sabon adireshin. Imel ɗinka na yanzu zai ci gaba da aiki har sai ka tabbatar da sabon.",
+      "emailCurrentPw": "Kalmar sirri ta yanzu",
+      "emailSendVerify": "Aika imel ɗin tabbatarwa",
+      "emailPending": "An aika imel ɗin tabbatarwa. Tabbatar ta hanyar da ke cikin wannan imel ɗin don kammala canjin.",
+      "emailPendingLabel": "Sabon imel mai jiran tabbatarwa"
     },
     "sec": {
       "title": "Tsaro",
@@ -667,6 +681,30 @@
       "reopen": "Sake buɗe tikitin",
       "empty": "Babu tikitin tallafi tukuna.",
       "team": "Tawagar tallafi"
+    },
+    "loan": {
+      "title": "Rance",
+      "sub": "Nemi rance. Ƙungiyarmu za ta duba buƙatun — neman rance baya ba da tabbacin amincewa ko kuɗi.",
+      "amount": "Adadin da aka nema (USD)",
+      "purpose": "Manufa (na zaɓi)",
+      "account": "Asusun da aka haɗa",
+      "applyBtn": "Aika buƙatar rance",
+      "notApproved": "Ba a amince da shi a wannan lokacin ba. Ana duba buƙatarka.",
+      "submitted": "An aika buƙatar rance.",
+      "yours": "Buƙatunka",
+      "statusSubmitted": "An aika",
+      "statusReview": "Ana dubawa",
+      "statusNotApproved": "Ba a amince da shi a wannan lokacin ba",
+      "adminTitle": "Buƙatun rance (admin)",
+      "adminEdit": "Gyara buƙata",
+      "saveAdmin": "Ajiye canje-canje",
+      "saved": "An sabunta buƙatar rance.",
+      "adminNote": "Bayanin ciki (mai shi kaɗai)",
+      "applicant": "Sunan mai nema",
+      "acctNumber": "Lambar asusu",
+      "address": "Adireshi",
+      "empty": "Ba ka nemi rance ba tukuna.",
+      "amountInvalid": "Shigar da adadi mai inganci sama da $0.00."
     }
   },
   "validation": {

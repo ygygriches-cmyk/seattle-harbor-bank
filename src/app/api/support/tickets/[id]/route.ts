@@ -3,6 +3,7 @@ import { apiRoute, parseJsonBody } from '@/lib/api';
 import { requireAuth, auditLog } from '@/lib/auth';
 import { ApiError } from '@/lib/errors';
 import { cleanText } from '@/lib/validation';
+import { sendAlertEmail } from '@/lib/email';
 
 export const runtime = 'nodejs';
 export const dynamic = 'force-dynamic';
@@ -51,6 +52,15 @@ export const POST = apiRoute(async (req, ctx) => {
     where: { id: ticket.id },
     data: { updatedAt: new Date(), ...(ticket.status === 'RESOLVED' ? { status: 'OPEN' } : {}) },
   });
+  const adminEmail = process.env.ADMIN_ALERT_EMAIL?.trim();
+  if (adminEmail) {
+    await sendAlertEmail({
+      to: adminEmail,
+      subject: `Support reply ${ticket.reference} — ${ticket.subject}`,
+      text: [`Reference: ${ticket.reference}`, `From: ${user.fullName} <${user.email}>`, '', text].join('\n'),
+      replyTo: user.email,
+    }).catch(() => false);
+  }
   return {
     ok: true,
     message: { id: msg.id, body: msg.body, isMine: true, createdAt: msg.createdAt.toISOString() },

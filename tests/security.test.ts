@@ -206,7 +206,7 @@ test('real cards without live issuer remain PENDING (never issued); sandbox step
   assert.equal(detBody.details.cvv, '123');
 });
 
-test('localization: all 14 locale dictionaries are complete with exact 716 keys, RTL only for ar, $800,000.00 preserved', () => {
+test('localization: all 14 locale dictionaries are complete with exact 752 keys, RTL only for ar, $800,000.00 preserved', () => {
   const localesDir = path.join(process.cwd(), 'src', 'i18n', 'locales');
   const codes = ['en', 'fr', 'es', 'pt', 'de', 'it', 'nl', 'ar', 'zh', 'ja', 'yo', 'ig', 'ha', 'sw'];
   const files = readdirSync(localesDir).filter((f) => f.endsWith('.json'));
@@ -223,7 +223,7 @@ test('localization: all 14 locale dictionaries are complete with exact 716 keys,
   };
 
   const enFlat = flatten(JSON.parse(readFileSync(path.join(localesDir, 'en.json'), 'utf8')));
-  assert.equal(Object.keys(enFlat).length, 716);
+  assert.equal(Object.keys(enFlat).length, 752);
 
   for (const code of codes) {
     const dict = JSON.parse(readFileSync(path.join(localesDir, `${code}.json`), 'utf8'));

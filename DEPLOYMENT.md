@@ -23,6 +23,8 @@ This guide takes you from zero to a live site where anyone can register, sign in
 
    This creates all tables. Do not edit the committed migrations.
 
+   **Existing deployments (updating the live Neon database):** after merging the loans/profile update, apply only the new migration `20261221000300_loans_and_profile_email` the same way (`npm run db:deploy` with the **direct** Neon URL skips already-applied migrations), or paste its SQL into the Neon SQL Editor: https://raw.githubusercontent.com/ygygriches-cmyk/seattle-harbor-bank/main/prisma/migrations/20261221000300_loans_and_profile_email/migration.sql — it adds the `LoanApplication` table plus `User.nickname` / `User.pendingEmail` columns. Do not re-run migrations 1–3.
+
 ## 2. Create the Resend email account (free)
 
 1. Go to [resend.com](https://resend.com) → Sign up → API Keys → Create key. Copy `RESEND_API_KEY` (starts `re_...`).
@@ -51,10 +53,23 @@ This guide takes you from zero to a live site where anyone can register, sign in
 | `ALLOW_SANDBOX_PROVIDER` | `false` | Public deployment: sandbox stays off (also hard-disabled on Vercel) |
 | `EXPOSE_DEV_EMAIL_LINKS` | `false` | Never expose verification/reset links in production |
 | `NEXT_PUBLIC_APP_URL` | `https://your-domain.vercel.app` (or your custom domain) | Canonical app URL |
+| `BLOB_READ_WRITE_TOKEN` | auto-added by Vercel Blob (step 6) | Private profile-photo storage. Without it, photo uploads fail on Vercel with "image storage is not configured" |
 
 Secrets stay in Vercel only — never commit `.env*` files (`.env.example` documents names only).
 
-## 5. Deploy
+## 5b. Enable profile photos with Vercel Blob (free, optional but recommended)
+
+By default on Vercel there is nowhere safe to store private profile photos, so uploads are rejected. To turn them on:
+
+1. Vercel dashboard → your project → **Storage** → **Create Database → Blob**.
+2. Name it (e.g. `seattle-harbor-bank-photos`) and **connect it to this project** (Production + Preview).
+3. Vercel automatically adds `BLOB_READ_WRITE_TOKEN` to the project's environment variables — do not paste it anywhere else.
+4. **Deployments → Redeploy** the latest production deployment.
+5. Sign in → **Dashboard → Profile** → upload a photo. It displays immediately in the profile header and dashboard header.
+
+No code change is needed: the app already stores photos as private WebP blobs and serves them only to their owner.
+
+## 6. Deploy
 
 Vercel builds on push/merge to `main`. Merging this branch's PR into `main` triggers the production deploy. Build runs `scripts/prisma.mjs generate && next build` (see `vercel.json`); no DB migration runs on Vercel automatically — run step 1.3 against the same Neon DB once.
 
@@ -65,11 +80,11 @@ After deploy, open your Vercel URL and test:
 3. **Forgot password** at `/login` → "Forgot password?" → reset email arrives → set a new password → sign in works with the new password.
 4. **Live chat** (bottom-right bubble, every public page): pick a topic — including **Report a problem** — type your message → you get a reference number and you are told the report was escalated. You (`ADMIN_ALERT_EMAIL`) receive an alert email immediately.
 
-## 6. Replying from live chat (owner inbox)
+## 7. Replying from live chat (owner inbox)
 
 1. Create your owner account via `/register` with your `ADMIN_ALERT_EMAIL` address, verify it like anyone else.
 2. Make yourself staff in Neon (SQL editor): `UPDATE "User" SET role='ADMIN' WHERE email='you@youremail.com';`
-3. Sign in → **Dashboard → Support**. The **ADMIN inbox** section lists every ticket, including anonymous live-chat reports (badged red when escalated). Open one and reply: signed-in customers see the reply in their thread; anonymous chat customers receive it by email at the address they typed in the chat.
+3. Sign in → **Dashboard → Support** (and **Dashboard → Loans** for loan applications: the admin panel at the bottom lists every application, where you can edit the applicant name, amount, address and account number, add an internal note, and set Submitted / Under review / Not approved). The **ADMIN inbox** section lists every ticket, including anonymous live-chat reports (badged red when escalated). Open one and reply: signed-in customers see the reply in their thread; anonymous chat customers receive it by email at the address they typed in the chat.
 
 ## How sign-up / session / reset actually work
 
