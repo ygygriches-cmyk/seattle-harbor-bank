@@ -10,10 +10,15 @@ import { ApiError } from './errors';
 import { isSandboxAllowed } from './provider-config';
 
 
-// $10,000 distributed over 8 credit simulations (besides the $800,000 opening simulation).
-const SANDBOX_SMALL_CREDITS = [1200, 850, 1600, 950, 2100, 700, 1300, 1300]; // dollars, sum = 10,000
-// $10,000 distributed over 12 debit simulations so ending simulated balance is exactly $800,000.
-const SANDBOX_DEBITS = [450, 300, 1200, 650, 800, 950, 275, 1800, 500, 1400, 675, 1000]; // sum = 10,000
+const SANDBOX_SMALL_CREDITS = [
+  5000, 2500, 7500, 3000, 6000, 4000,
+  8000, 2500, 4500, 5000, 2000,
+];
+
+const SANDBOX_DEBITS = [
+  1000, 50000, 25000, 40000, 15000,
+  30000, 20000, 35000, 34000,
+];
 
 export function sandboxSimulatorEnabled(): boolean {
   return isSandboxAllowed();
@@ -94,7 +99,11 @@ export async function createSandboxExplorer(input: {
 
     const totalDebitsDollars = sequence.filter((s) => s.side === 'debit').reduce((a, s) => a + s.dollars, 0);
     const totalNonOpeningCredits = sequence.filter((s) => s.side === 'credit' && s.kind !== 'OPENING_BALANCE').reduce((a, s) => a + s.dollars, 0);
-    if (sequence.length !== 21 || totalDebitsDollars !== 10000 || totalNonOpeningCredits !== 10000) {
+    if (
+  sequence.length !== 21 ||
+  totalDebitsDollars !== 250000 ||
+  totalNonOpeningCredits !== 50000
+) {
       throw new Error('Sandbox ledger fixture invariant violated.');
     }
 
