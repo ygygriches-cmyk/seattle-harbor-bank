@@ -161,7 +161,9 @@ export function MetricsAndTargetsSection() {
 type PublicTestimonial = {
   id: string;
   authorName: string;
-[key: string]: unknown;
+  rating?: number;
+  quote?: string;
+  locationLabel?: string;
 };
 
 export function TrustSection() {
@@ -224,7 +226,7 @@ export function TrustSection() {
                       <span
                         key={i}
                         className={
-                          i < Math.max(0, Math.min(5, item.rating))
+                          i < Math.max(0, Math.min(5, item.rating ?? 5))
                             ? 'text-gold-500'
                             : 'text-navy-200'
                         }
