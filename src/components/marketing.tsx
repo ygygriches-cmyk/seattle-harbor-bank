@@ -161,7 +161,7 @@ export function MetricsAndTargetsSection() {
 type PublicTestimonial = {
   id: string;
   authorName: string;
-  [key: string]: any;
+[key: string]: unknown;
 };
 
 export function TrustSection() {
