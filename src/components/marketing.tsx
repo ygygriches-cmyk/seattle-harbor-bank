@@ -40,9 +40,7 @@ export function HeroPreviewVisual() {
     setTilt({ x: py * -5, y: px * 7 });
   };
 
-  return ( const activeItem = items.length
-  ? items[activeIndex % items.length]
-  : null;
+    return (
     <div className="relative w-full" style={{ perspective: '1100px' }}>
       <div className="animate-float-slow pointer-events-none absolute -top-10 -start-8 h-44 w-44 rounded-full bg-gold-400/25 blur-3xl" aria-hidden="true" />
       <div className="pointer-events-none absolute -bottom-12 -end-6 h-52 w-52 rounded-full bg-navy-400/30 blur-3xl" aria-hidden="true" />
