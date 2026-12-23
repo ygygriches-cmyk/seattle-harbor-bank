@@ -1,4 +1,5 @@
 
+
 'use client';
 
 import { useEffect, useState } from 'react';
@@ -15,6 +16,8 @@ import {
   PiggyBank,
   Eye,
   EyeOff,
+  ArrowRight,
+  ShieldCheck,
 } from 'lucide-react';
 
 import { useApp } from '@/components/app-provider';
@@ -64,7 +67,6 @@ interface OverviewResponse {
   unreadNotifications: number;
 }
 
-/* Uses the visitor's device time zone automatically. */
 function GreetingClock({ fullName }: { fullName: string }) {
   const [clock, setClock] = useState<{
     greeting: string;
@@ -73,7 +75,7 @@ function GreetingClock({ fullName }: { fullName: string }) {
   } | null>(null);
 
   useEffect(() => {
-    const updateClock = () => {
+    const update = () => {
       const now = new Date();
       const hour = now.getHours();
 
@@ -101,11 +103,10 @@ function GreetingClock({ fullName }: { fullName: string }) {
       setClock({ greeting, dateTime, timeZone });
     };
 
-    updateClock();
+    update();
+    const timer = window.setInterval(update, 1000);
 
-    const interval = window.setInterval(updateClock, 1000);
-
-    return () => window.clearInterval(interval);
+    return () => window.clearInterval(timer);
   }, []);
 
   return (
@@ -116,10 +117,7 @@ function GreetingClock({ fullName }: { fullName: string }) {
           : `Welcome, ${fullName}`}
       </p>
 
-      <p
-        className="mt-1 text-xs font-medium leading-relaxed text-navy-600 sm:text-sm"
-        aria-live="off"
-      >
+      <p className="mt-1 text-xs font-medium leading-relaxed text-navy-600 sm:text-sm">
         {clock?.dateTime || 'Loading local date and time…'}
       </p>
 
@@ -277,7 +275,7 @@ export default function OverviewView() {
       <div className="panel flex min-w-0 flex-col justify-between rounded-2xl p-5 sm:p-6">
         <div>
           <div className="flex items-center justify-between gap-3">
-            <div className="flex h-12 w-12 items-center justify-center rounded-xl bg-navy-50 text-navy-800">
+            <div className="flex h-12 w-12 items-center justify-center rounded-xl bg-[#edf3fc] text-[#173c70]">
               <Icon className="h-6 w-6" />
             </div>
 
@@ -306,9 +304,7 @@ export default function OverviewView() {
                 className="mt-2 break-all font-mono text-sm font-bold tracking-wider text-navy-950 sm:text-base"
                 dir="ltr"
               >
-                {isNumberVisible
-                  ? accountNumber
-                  : '•••• ••••••'}
+                {isNumberVisible ? accountNumber : '•••• ••••••'}
               </p>
             </div>
 
@@ -322,11 +318,6 @@ export default function OverviewView() {
               }
               className="flex h-11 w-11 shrink-0 items-center justify-center rounded-xl border border-navy-200 bg-white text-navy-800 transition hover:bg-navy-50"
               aria-label={
-                isNumberVisible
-                  ? 'Hide account number'
-                  : 'Show account number'
-              }
-              title={
                 isNumberVisible
                   ? 'Hide account number'
                   : 'Show account number'
@@ -368,19 +359,9 @@ export default function OverviewView() {
   return (
     <div className="space-y-7" data-testid="dashboard-overview">
 
-      {/* Greeting and live local date/time */}
+      {/* Greeting: profile picture stays in the header only */}
       <section className="flex flex-wrap items-center justify-between gap-4">
-        <div className="flex min-w-0 items-center gap-3">
-          {data.user.avatarUrl && (
-            <img
-              src={data.user.avatarUrl}
-              alt="Profile"
-              className="h-12 w-12 shrink-0 rounded-full object-cover ring-2 ring-gold-300"
-            />
-          )}
-
-          <GreetingClock fullName={data.user.fullName} />
-        </div>
+        <GreetingClock fullName={data.user.fullName} />
 
         <BalanceToggleButton
           hidden={balancesHidden}
@@ -389,7 +370,7 @@ export default function OverviewView() {
         />
       </section>
 
-      {/* Main available balance */}
+      {/* Main balance card */}
       <section className="relative overflow-hidden rounded-3xl bg-[#0c1e3d] p-6 text-white shadow-soft sm:p-8">
         <div className="pointer-events-none absolute -right-16 -top-20 h-64 w-64 rounded-full bg-white/5 blur-3xl" />
 
@@ -412,25 +393,29 @@ export default function OverviewView() {
             {fmt(data.totals.availableBalanceCents, 'USD')}
           </p>
 
-          <div className="mt-7 flex flex-wrap items-center justify-between gap-3 border-t border-white/15 pt-5 text-xs text-white/75">
-            <span>
-              Total Current Balance:{' '}
-              <strong className="text-white">
+          <div className="mt-7 grid gap-4 border-t border-white/15 pt-5 sm:grid-cols-2">
+            <div>
+              <p className="text-xs text-white/65">
+                Total Current Balance
+              </p>
+              <p className="mt-1 text-sm font-bold text-white">
                 {fmt(data.totals.currentBalanceCents, 'USD')}
-              </strong>
-            </span>
+              </p>
+            </div>
 
-            <span>
-              Active Holds:{' '}
-              <strong className="text-white">
+            <div>
+              <p className="text-xs text-white/65">
+                Active Holds
+              </p>
+              <p className="mt-1 text-sm font-bold text-white">
                 {fmt(data.totals.activeHoldsCents, 'USD')}
-              </strong>
-            </span>
+              </p>
+            </div>
           </div>
         </div>
       </section>
 
-      {/* Four quick action cards */}
+      {/* Quick actions */}
       <section className="grid grid-cols-2 gap-3 sm:grid-cols-4 sm:gap-4">
         {quickLinks.map((item) => {
           const Icon = item.icon;
@@ -452,14 +437,22 @@ export default function OverviewView() {
 
       {/* Accounts */}
       <section className="space-y-4">
-        <div>
-          <h2 className="font-display text-xl font-bold text-navy-950">
-            Your Accounts
-          </h2>
+        <div className="flex flex-wrap items-end justify-between gap-3">
+          <div>
+            <h2 className="font-display text-xl font-bold text-navy-950">
+              Your Accounts
+            </h2>
+            <p className="mt-1 text-sm text-navy-500">
+              View your account balances and account details.
+            </p>
+          </div>
 
-          <p className="mt-1 text-sm text-navy-500">
-            View your account balances and account details.
-          </p>
+          <Link
+            href="/dashboard/accounts"
+            className="inline-flex items-center gap-1 text-xs font-bold text-[#173c70] hover:underline"
+          >
+            View accounts <ArrowRight className="h-4 w-4" />
+          </Link>
         </div>
 
         <div className="grid gap-4 sm:grid-cols-2">
@@ -486,7 +479,6 @@ export default function OverviewView() {
                   <h3 className="font-display font-bold text-navy-950">
                     {account.name}
                   </h3>
-
                   <span className="badge bg-navy-50 text-navy-700">
                     {account.status}
                   </span>
@@ -509,11 +501,44 @@ export default function OverviewView() {
         )}
       </section>
 
-      {/* Sandbox disclosure remains visible when applicable */}
+      {/* Savings promotion */}
+      <Link
+        href="/dashboard/savings"
+        className="group relative flex flex-col justify-between gap-5 overflow-hidden rounded-3xl bg-[#eaf1fb] p-6 transition hover:bg-[#e2ecfa] sm:flex-row sm:items-center sm:p-8"
+      >
+        <div className="pointer-events-none absolute -right-10 -top-16 h-48 w-48 rounded-full bg-white/60 blur-2xl" />
+
+        <div className="relative flex items-start gap-4">
+          <div className="flex h-14 w-14 shrink-0 items-center justify-center rounded-2xl bg-white text-[#173c70] shadow-sm">
+            <PiggyBank className="h-7 w-7" />
+          </div>
+
+          <div>
+            <p className="text-xs font-bold uppercase tracking-wider text-[#355784]">
+              Savings
+            </p>
+            <h2 className="mt-1 font-display text-xl font-bold text-navy-950 sm:text-2xl">
+              Make room for your next goal.
+            </h2>
+            <p className="mt-2 max-w-lg text-sm leading-relaxed text-navy-600">
+              Explore your savings account and keep track of your savings activity.
+            </p>
+          </div>
+        </div>
+
+        <span className="relative inline-flex shrink-0 items-center gap-2 self-start rounded-xl bg-[#173c70] px-5 py-3 text-xs font-bold text-white transition group-hover:bg-[#0c1e3d] sm:self-center">
+          View savings <ArrowRight className="h-4 w-4" />
+        </span>
+      </Link>
+
+      {/* Sandbox disclosure */}
       {data.user.isSandbox && (
-        <div className="rounded-xl border border-amber-200 bg-amber-50 px-4 py-3 text-xs leading-relaxed text-amber-900">
-          Sandbox environment: account balances and transactions shown here
-          are simulated and are not real deposits or withdrawable funds.
+        <div className="flex gap-3 rounded-xl border border-amber-200 bg-amber-50 px-4 py-3 text-xs leading-relaxed text-amber-900">
+          <ShieldCheck className="h-4 w-4 shrink-0" />
+          <p>
+            Sandbox environment: account balances and transactions shown here
+            are simulated and are not real deposits or withdrawable funds.
+          </p>
         </div>
       )}
 
@@ -526,11 +551,7 @@ export default function OverviewView() {
           <p className="text-xs font-bold uppercase tracking-wider text-navy-500">
             {dict.dash.overview.totalCurrent}
           </p>
-
-          <p
-            className="mt-3 font-display text-2xl font-bold tabular-nums text-navy-950"
-            data-testid="overview-current-balance"
-          >
+          <p className="mt-3 font-display text-2xl font-bold tabular-nums text-navy-950">
             {fmt(data.totals.currentBalanceCents, 'USD')}
           </p>
         </div>
@@ -539,11 +560,7 @@ export default function OverviewView() {
           <p className="text-xs font-bold uppercase tracking-wider text-navy-500">
             {dict.dash.overview.deposits}
           </p>
-
-          <p
-            className="mt-3 font-display text-2xl font-bold tabular-nums text-navy-950"
-            data-testid="overview-total-deposits"
-          >
+          <p className="mt-3 font-display text-2xl font-bold tabular-nums text-navy-950">
             {fmt(data.totals.totalDepositsCents, 'USD')}
           </p>
         </div>
@@ -552,11 +569,7 @@ export default function OverviewView() {
           <p className="text-xs font-bold uppercase tracking-wider text-navy-500">
             {dict.dash.overview.withdrawals}
           </p>
-
-          <p
-            className="mt-3 font-display text-2xl font-bold tabular-nums text-navy-950"
-            data-testid="overview-total-withdrawals"
-          >
+          <p className="mt-3 font-display text-2xl font-bold tabular-nums text-navy-950">
             {fmt(data.totals.totalWithdrawalsCents, 'USD')}
           </p>
         </div>
@@ -607,7 +620,6 @@ export default function OverviewView() {
                       rx="4"
                       fill="#0a2242"
                     />
-
                     <rect
                       x={cx + 27}
                       y={180 - debitHeight}
@@ -616,7 +628,6 @@ export default function OverviewView() {
                       rx="4"
                       fill="#d4af5a"
                     />
-
                     <text
                       x={cx + 25}
                       y="200"
@@ -638,7 +649,6 @@ export default function OverviewView() {
               <span className="h-3 w-3 rounded bg-navy-900" />
               {dict.dash.overview.credits}
             </span>
-
             <span className="inline-flex items-center gap-2">
               <span className="h-3 w-3 rounded bg-gold-400" />
               {dict.dash.overview.debits}
@@ -669,7 +679,6 @@ export default function OverviewView() {
                   <li key={item.kind}>
                     <div className="flex items-center justify-between text-xs font-semibold text-navy-800">
                       <span>{txKindLabel(dict, item.kind)}</span>
-
                       <span className="tabular-nums">
                         {money(item.amountCents)}
                       </span>
@@ -696,7 +705,6 @@ export default function OverviewView() {
             <h2 className="font-display text-lg font-bold text-navy-950">
               {dict.dash.overview.recent}
             </h2>
-
             <p className="mt-1 text-xs text-navy-500">
               Your latest account activity
             </p>
@@ -719,21 +727,10 @@ export default function OverviewView() {
             <table className="w-full min-w-[640px] text-left text-xs">
               <thead className="bg-navy-50/60 text-navy-600">
                 <tr>
-                  <th className="px-6 py-3 font-bold">
-                    {dict.common.date}
-                  </th>
-
-                  <th className="px-4 py-3 font-bold">
-                    {dict.common.description}
-                  </th>
-
-                  <th className="px-4 py-3 font-bold">
-                    {dict.common.type}
-                  </th>
-
-                  <th className="px-6 py-3 text-end font-bold">
-                    {dict.common.amount}
-                  </th>
+                  <th className="px-6 py-3 font-bold">{dict.common.date}</th>
+                  <th className="px-4 py-3 font-bold">{dict.common.description}</th>
+                  <th className="px-4 py-3 font-bold">{dict.common.type}</th>
+                  <th className="px-6 py-3 text-end font-bold">{dict.common.amount}</th>
                 </tr>
               </thead>
 
@@ -746,27 +743,19 @@ export default function OverviewView() {
                     : transaction.debitCents || transaction.amountCents;
 
                   return (
-                    <tr
-                      key={transaction.id}
-                      className="hover:bg-navy-50/30"
-                    >
+                    <tr key={transaction.id} className="hover:bg-navy-50/30">
                       <td className="whitespace-nowrap px-6 py-3.5 text-navy-600">
                         {date(transaction.postedAt)}
                       </td>
-
                       <td className="max-w-[280px] truncate px-4 py-3.5 font-semibold text-navy-900">
                         {transaction.description}
                       </td>
-
                       <td className="px-4 py-3.5 text-navy-600">
                         {txKindLabel(dict, transaction.kind)}
                       </td>
-
                       <td
                         className={`whitespace-nowrap px-6 py-3.5 text-end font-bold tabular-nums ${
-                          isCredit
-                            ? 'text-emerald-700'
-                            : 'text-navy-950'
+                          isCredit ? 'text-emerald-700' : 'text-navy-950'
                         }`}
                       >
                         <span className="inline-flex items-center gap-1">
@@ -775,7 +764,6 @@ export default function OverviewView() {
                           ) : (
                             <ArrowDownRight className="h-3.5 w-3.5" />
                           )}
-
                           {isCredit ? '+' : '-'}
                           {money(value, transaction.currency)}
                         </span>
