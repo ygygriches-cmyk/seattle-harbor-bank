@@ -280,18 +280,20 @@ export default function HomeView() {
             </p>
 
             <ul className="mt-6 space-y-3">
-              {[t.personal.p1, t.personal.p2, t.personal.p3]
-                .filter(Boolean)
-                .map((item) => (
-                  <li
-                    key={item}
-                    className="flex items-start gap-3 text-sm font-semibold text-navy-900"
-                  >
-                    <CheckCircle2 className="mt-0.5 h-4 w-4 shrink-0 text-gold-600" />
-                    <span>{item}</span>
-                  </li>
-                ))}
-            </ul>
+  {[
+    'Everyday banking designed around your needs.',
+    'Manage your money with a clear view of your accounts.',
+    'Move money and track activity from one convenient dashboard.',
+  ].map((item) => (
+    <li
+      key={item}
+      className="flex items-start gap-3 text-sm font-semibold text-navy-900"
+    >
+      <CheckCircle2 className="mt-0.5 h-4 w-4 shrink-0 text-gold-600" />
+      <span>{item}</span>
+    </li>
+  ))}
+</ul>
           </Reveal>
         </div>
       </section>
