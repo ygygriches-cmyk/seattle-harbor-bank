@@ -13,6 +13,8 @@ import {
   Banknote,
   Wallet,
   PiggyBank,
+  Eye,
+  EyeOff,
 } from 'lucide-react';
 
 import { useApp } from '@/components/app-provider';
@@ -65,9 +67,11 @@ interface OverviewResponse {
 
 export default function OverviewView() {
   const { dict, money, date } = useApp();
+
   const [data, setData] = useState<OverviewResponse | null>(null);
   const [error, setError] = useState('');
   const [loading, setLoading] = useState(true);
+  const [accountNumbersVisible, setAccountNumbersVisible] = useState(false);
 
   const {
     hidden: balancesHidden,
@@ -182,70 +186,116 @@ export default function OverviewView() {
     account: AccountSummary | undefined,
     title: string,
     Icon: typeof Wallet,
-  ) => (
-    <div className="panel flex min-w-0 flex-col justify-between rounded-2xl p-5 sm:p-6">
-      <div>
-        <div className="flex items-center justify-between gap-3">
-          <div className="flex h-11 w-11 items-center justify-center rounded-xl bg-navy-50 text-navy-800">
-            <Icon className="h-6 w-6" />
+  ) => {
+    const demoAccountNumber =
+      account?.type === 'CHECKING'
+        ? '8472916035'
+        : account?.type === 'SAVINGS'
+          ? '6295184072'
+          : account?.accountNumber || '';
+
+    return (
+      <div className="panel flex min-w-0 flex-col justify-between rounded-2xl p-5 sm:p-6">
+        <div>
+          <div className="flex items-center justify-between gap-3">
+            <div className="flex h-11 w-11 items-center justify-center rounded-xl bg-navy-50 text-navy-800">
+              <Icon className="h-6 w-6" />
+            </div>
+
+            {account ? (
+              <span
+                className={`rounded-full px-3 py-1 text-[10px] font-extrabold uppercase tracking-wider ${
+                  account.status === 'ACTIVE'
+                    ? 'bg-emerald-50 text-emerald-700'
+                    : 'bg-amber-50 text-amber-700'
+                }`}
+              >
+                {account.status}
+              </span>
+            ) : (
+              <span className="rounded-full bg-navy-50 px-3 py-1 text-[10px] font-bold text-navy-500">
+                NOT AVAILABLE
+              </span>
+            )}
           </div>
 
-          {account ? (
-            <span
-              className={`rounded-full px-3 py-1 text-[10px] font-extrabold uppercase tracking-wider ${
-                account.status === 'ACTIVE'
-                  ? 'bg-emerald-50 text-emerald-700'
-                  : 'bg-amber-50 text-amber-700'
-              }`}
-            >
-              {account.status}
-            </span>
-          ) : (
-            <span className="rounded-full bg-navy-50 px-3 py-1 text-[10px] font-bold text-navy-500">
-              NOT AVAILABLE
-            </span>
+          <h3 className="mt-5 font-display text-xl font-bold text-navy-950">
+            {title}
+          </h3>
+
+          {account && (
+            <>
+              <div className="mt-3 flex items-center justify-between gap-2 rounded-xl bg-navy-50/70 p-3">
+                <div className="min-w-0">
+                  <p className="text-[10px] font-bold uppercase tracking-wider text-navy-500">
+                    Demo Account Number
+                  </p>
+
+                  <p
+                    className="mt-1 break-all font-mono text-sm font-bold tracking-wider text-navy-900"
+                    dir="ltr"
+                  >
+                    {accountNumbersVisible
+                      ? demoAccountNumber
+                      : `•••• ••••••`}
+                  </p>
+                </div>
+
+                <button
+                  type="button"
+                  onClick={() =>
+                    setAccountNumbersVisible((visible) => !visible)
+                  }
+                  className="shrink-0 rounded-lg border border-navy-200 bg-white p-2 text-navy-700 transition hover:bg-navy-100"
+                  aria-label={
+                    accountNumbersVisible
+                      ? 'Hide account number'
+                      : 'Show account number'
+                  }
+                  title={
+                    accountNumbersVisible
+                      ? 'Hide account number'
+                      : 'Show account number'
+                  }
+                >
+                  {accountNumbersVisible ? (
+                    <EyeOff className="h-4 w-4" />
+                  ) : (
+                    <Eye className="h-4 w-4" />
+                  )}
+                </button>
+              </div>
+
+              <span className="mt-3 inline-block text-[11px] font-semibold text-navy-500">
+                {accountTypeLabel(dict, account.type)}
+              </span>
+            </>
           )}
         </div>
 
-        <h3 className="mt-5 font-display text-xl font-bold text-navy-950">
-          {title}
-        </h3>
-
-        {account && (
-          <>
-            <p className="mt-2 font-mono text-xs text-navy-500" dir="ltr">
-              Account number: •••• {String(account.accountNumber).slice(-4)}
-            </p>
-
-            <span className="mt-2 inline-block text-[11px] font-semibold text-navy-500">
-              {accountTypeLabel(dict, account.type)}
-            </span>
-          </>
-        )}
-      </div>
-
-      <div className="mt-6 border-t border-navy-100 pt-4">
-        <p className="text-xs font-semibold text-navy-500">
-          Available Balance
-        </p>
-
-        <p className="mt-1 break-words font-display text-2xl font-bold tabular-nums text-navy-950">
-          {account
-            ? fmt(account.availableBalanceCents, account.currency)
-            : '—'}
-        </p>
-
-        {account && (
-          <p className="mt-3 text-xs text-navy-500">
-            Current Balance:{' '}
-            <strong className="tabular-nums text-navy-800">
-              {fmt(account.currentBalanceCents, account.currency)}
-            </strong>
+        <div className="mt-6 border-t border-navy-100 pt-4">
+          <p className="text-xs font-semibold text-navy-500">
+            Available Balance
           </p>
-        )}
+
+          <p className="mt-1 break-words font-display text-2xl font-bold tabular-nums text-navy-950">
+            {account
+              ? fmt(account.availableBalanceCents, account.currency)
+              : '—'}
+          </p>
+
+          {account && (
+            <p className="mt-3 text-xs text-navy-500">
+              Current Balance:{' '}
+              <strong className="tabular-nums text-navy-800">
+                {fmt(account.currentBalanceCents, account.currency)}
+              </strong>
+            </p>
+          )}
+        </div>
       </div>
-    </div>
-  );
+    );
+  };
 
   return (
     <div className="space-y-7" data-testid="dashboard-overview">
@@ -336,6 +386,7 @@ export default function OverviewView() {
           <h2 className="font-display text-xl font-bold text-navy-950">
             Your Accounts
           </h2>
+
           <p className="mt-1 text-sm text-navy-500">
             View your account balances and account details.
           </p>
@@ -363,6 +414,7 @@ export default function OverviewView() {
                   <h3 className="font-display font-bold text-navy-950">
                     {account.name}
                   </h3>
+
                   <span className="badge bg-navy-50 text-navy-700">
                     {account.status}
                   </span>
@@ -399,6 +451,7 @@ export default function OverviewView() {
           <p className="text-xs font-bold uppercase tracking-wider text-navy-500">
             {dict.dash.overview.totalCurrent}
           </p>
+
           <p
             className="mt-3 font-display text-2xl font-bold tabular-nums text-navy-950"
             data-testid="overview-current-balance"
@@ -411,6 +464,7 @@ export default function OverviewView() {
           <p className="text-xs font-bold uppercase tracking-wider text-navy-500">
             {dict.dash.overview.deposits}
           </p>
+
           <p
             className="mt-3 font-display text-2xl font-bold tabular-nums text-navy-950"
             data-testid="overview-total-deposits"
@@ -423,6 +477,7 @@ export default function OverviewView() {
           <p className="text-xs font-bold uppercase tracking-wider text-navy-500">
             {dict.dash.overview.withdrawals}
           </p>
+
           <p
             className="mt-3 font-display text-2xl font-bold tabular-nums text-navy-950"
             data-testid="overview-total-withdrawals"
@@ -568,6 +623,7 @@ export default function OverviewView() {
                   <li key={item.kind}>
                     <div className="flex items-center justify-between text-xs font-semibold text-navy-800">
                       <span>{txKindLabel(dict, item.kind)}</span>
+
                       <span className="tabular-nums">
                         {money(item.amountCents)}
                       </span>
@@ -620,12 +676,15 @@ export default function OverviewView() {
                   <th className="px-6 py-3 font-bold">
                     {dict.common.date}
                   </th>
+
                   <th className="px-4 py-3 font-bold">
                     {dict.common.description}
                   </th>
+
                   <th className="px-4 py-3 font-bold">
                     {dict.common.type}
                   </th>
+
                   <th className="px-6 py-3 text-end font-bold">
                     {dict.common.amount}
                   </th>
