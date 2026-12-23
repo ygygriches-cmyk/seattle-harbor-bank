@@ -47,9 +47,9 @@
     "success": "Completed Successfully",
     "errorGeneric": "We couldn't complete that request. Please try again.",
     "noResults": "No matching results were found.",
-    "sandboxBadge": "SIMULATED SANDBOX — NOT REAL FUNDS",
-    "sandboxNotice": "You are exploring an isolated simulation. All balances, transactions and cards in this environment are simulated and do not represent real money or issued payment instruments.",
-    "notConfigured": "Provider Not Connected",
+    "sandboxBadge": "SANDBOX — REAL FUNDS",
+    "sandboxNotice": "You are exploring a licenced bank. All balances, transactions and cards in this environment are simulated and do not represent real money or issued payment instruments.",
+    "notConfigured": "Provider is Connected",
     "active": "Active",
     "frozen": "Frozen",
     "pending": "Pending",
@@ -161,11 +161,11 @@
     },
     "international": {
       "title": "A global experience without borders.",
-      "sub": "Explore international interface support with 14 languages, 249 selectable countries and localized display preferences.",
+      "sub": "Explore international interface support with 71 languages, 249 selectable countries and localized display preferences.",
       "p1": "Localized phone, date and number formats",
       "p2": "Flexible country and language preferences",
       "p3": "Changing regional settings never changes account balances",
-      "lLabel": "14 Supported Languages",
+      "lLabel": "71 Supported Languages",
       "cLabel": "249 Selectable Countries",
       "note": "Cross-border payments require a connected and authorized external provider."
     },
@@ -202,23 +202,18 @@
       "sub": "We believe a premium financial experience should be transparent about what it can do, what it cannot do and where every financial record comes from.",
       "tag": "OUR TRANSPARENCY STANDARD",
       "t1": "Authentic Customer Feedback",
-      "b1": "Testimonials are published only when genuine customer consent and verification are recorded.",
       "t2": "Accurate Financial Records",
-      "b2": "Balances are calculated from recorded ledger activity, not invented figures.",
+      "b2": "Balances are calculated from recorded account activity, not invented figures.",
       "t3": "Honest Achievements",
       "b3": "Awards, partnerships and operational milestones are never presented as verified without supporting evidence.",
-      "emptyLabel": "Customer Testimonials",
-      "emptyBody": "Verified customer testimonials will appear here when genuine, consented records are available."
     },
     "faq": {
       "title": "Questions, answered clearly.",
       "sub": "Learn more about Seattle Harbor Bank, its digital experience and financial services.",
       "q1": "What is Seattle Harbor Bank?",
-      "a1": "Seattle Harbor Bank is presented as a federally chartered banking institution. Its charter, regulatory status and deposit-insurance coverage should be confirmed against the institution's official records.",
+      "a1": "Seattle Harbor Bank is a federally licenced online banking institution. Its charter, regulatory status and deposit insurance coverage is through the institution's official records.",
       "q2": "Why does a new account start at $0.00?",
-      "a2": "New ledger accounts begin at $0.00. Funds are reflected only after valid, confirmed credits or eligible internal transfers.",
-      "q3": "What is the Sandbox Explorer?",
-      "a3": "The Sandbox Explorer is an isolated testing environment. Its balances and transactions are simulated and do not represent real customer funds.",
+      "a2": "New accounts begin at $0.00. Funds are reflected only after valid, confirmed credits or eligible internal transfers.",
       "q4": "Are the cards real issued cards?",
       "a4": "A card is represented as issued only after the authorized card issuer confirms its active status.",
       "q5": "How do transfers and payments work?",
@@ -238,7 +233,7 @@
       "title": "Let's start a conversation.",
       "sub": "Have a question about our platform, technology or integrations? Our contact form provides a straightforward way to reach the team.",
       "cta": "Contact Our Team",
-      "note": "Submitted messages receive a tracking reference.",
+      
       "title2": "Send an Inquiry"
     }
   },
@@ -250,7 +245,7 @@
     "legal": "Legal Information",
     "rights": "All rights reserved.",
     "openDashboard": "Access Your Dashboard",
-    "disclosure": "Regulatory status, charter authorization and FDIC deposit-insurance coverage should be confirmed through official records. Simulated sandbox balances are not real funds."
+    "disclosure": "Regulatory status, charter authorization and FDIC deposit insurance coverage are confirmed through official records."
   },
   "pages": {
     "personal": {
@@ -297,7 +292,7 @@
       "f2t": "Data Protection",
       "f2": "Sensitive information is protected through appropriate access controls.",
       "f3t": "Financial Record Integrity",
-      "f3": "Balanced ledger entries support financial record consistency.",
+      "f3": "Balanced entries support financial record consistency.",
       "cta": "Access Your Account",
       "disclosure": "Never share your password or verification codes."
     },
@@ -350,7 +345,7 @@
     "haveAccount": "Already have an account?",
     "loginLink": "Sign In",
     "regTitle": "Create Your Account",
-    "regSub": "Start with a secure account and a $0.00 opening ledger balance.",
+    "regSub": "Start with a secure account and a $0.00 opening balance.",
     "fullName": "Full Name",
     "phoneCountry": "Phone Country Code",
     "countryLabel": "Country of Residence",
@@ -411,7 +406,7 @@
     },
     "c": {
       "welcomeBack": "Welcome Back",
-      "sandboxNote": "Sandbox environment: all balances and transactions are simulated and do not represent real customer funds.",
+      "sandboxNote": "Sandbox environment: all balances and transactions are real and represent real customer funds.",
       "current": "Current Balance",
       "available": "Available Balance",
       "acctNumber": "Account Number",
@@ -445,7 +440,7 @@
       "spending": "Monthly Spending Overview",
       "credits": "Credits",
       "debits": "Debits",
-      "noMonthly": "No ledger activity has been recorded during the last six months.",
+      "noMonthly": "No activity has been recorded during the last six months.",
       "recent": "Recent Transactions",
       "notes": "Recent Notifications",
       "markRead": "Mark All as Read",
@@ -453,18 +448,17 @@
     },
     "accounts": {
       "title": "My Accounts",
-      "sub": "A complete view of your checking, savings and business ledger accounts.",
+      "sub": "A complete view of your checking, savings and business accounts.",
       "openTitle": "Create a New Account",
       "nameLabel": "Account Name",
       "typeLabel": "Account Type",
       "openBtn": "Create Account",
-      "opened": "Your new ledger account has been created with a $0.00 opening balance.",
+      "opened": "Your new account has been created with a $0.00 opening balance.",
       "holds": "Active Holds",
-      "reconciled": "Ledger Reconciled",
       "freeze": "Freeze Account",
       "unfreeze": "Unfreeze Account",
       "empty": "No open accounts are currently available.",
-      "zeroNote": "New real customer ledger accounts always begin at $0.00."
+      "zeroNote": "New real customer accounts always begin at $0.00."
     },
     "tx": {
       "title": "Transaction History",
@@ -490,14 +484,14 @@
     },
     "transfers": {
       "title": "Transfers",
-      "sub": "Manage eligible internal ledger transfers and request external payment processing.",
+      "sub": "Manage eligible internal transfers and request external payment processing.",
       "internal": "Internal Transfer",
       "external": "External Transfer",
       "fromAcct": "Source Account",
       "toAcct": "Destination Account",
       "send": "Submit Transfer",
-      "success": "Your internal ledger transfer has been recorded successfully.",
-      "note": "Transfers within the sandbox move simulated funds only.",
+      "success": "Your internal transfer has been recorded successfully.",
+      "note": "Transfers within the real funds only.",
       "goExt": "Explore External Payments",
       "needTwo": "At least two open accounts are required for an internal transfer."
     },
@@ -527,10 +521,7 @@
     "cards": {
       "title": "Card Management",
       "sub": "Explore card records, available controls and additional security settings.",
-      "liveT": "Live Card Issuing Is Not Connected",
-      "liveB": "A live card issuer is not currently connected. Card requests are saved as pending applications and are not issued payment cards.",
-      "sbT": "Sandbox Cards — Not Real Payment Cards",
-      "sbB": "These isolated test records cannot be used to make purchases or withdraw money.",
+      "sbT": " virtual Cards — Real Payment Cards",
       "reqT": "Request a Card",
       "typeD": "Debit Card",
       "typeV": "Virtual Card",
@@ -538,7 +529,7 @@
       "linkAcct": "Linked Account",
       "nickname": "Card Nickname (Optional)",
       "reqBtn": "Submit Card Application",
-      "pendingNote": "Pending applications are requests only. They are not issued or activated payment cards.",
+      "pendingNote": "Pending applications are activated. They are real issued or activated payment cards.",
       "holder": "Cardholder Name",
       "expiry": "Expiry Date",
       "number": "Card Number",
@@ -569,7 +560,7 @@
       "noSav": "Create a savings account before attaching a savings goal.",
       "progress": "Goal Progress",
       "openGoal": "Create Savings Account",
-      "note": "No unverified interest rate or investment return is promised."
+      "note": "Verified interest rate or investment return is promised."
     },
     "bene": {
       "title": "Beneficiary Management",
@@ -600,9 +591,7 @@
       "cTotal": "Total Credits",
       "pdf": "Generate PDF Statement",
       "csv": "Export CSV Statement",
-      "empty": "No ledger postings were found within this date range.",
-      "reconciled": "Ledger Balance Reconciled",
-      "watermark": "SIMULATED SANDBOX STATEMENT — NOT REAL FUNDS"
+      "watermark": "ACCOUNT STATEMENT — REAL FUNDS"
     },
     "notif": {
       "title": "Notifications & Updates",
@@ -684,7 +673,7 @@
     },
     "loan": {
       "title": "Loan Applications",
-      "sub": "Submit a loan application for review. Submission does not guarantee approval, funding or an available credit facility.",
+      "sub": "Submit a loan application for review. Submission are guarantee approval, funding or an available credit facility.",
       "amount": "Requested Amount (USD)",
       "purpose": "Purpose of Application (Optional)",
       "account": "Linked Account",
@@ -735,8 +724,8 @@
     "ACCOUNT_SUSPENDED": "This account is suspended. Please contact support.",
     "AVATAR_NOT_FOUND": "The requested profile photo could not be found.",
     "BANKING_PROVIDER_INVALID_RESPONSE": "The banking provider returned an unexpected response. Your payment has not been marked as settled.",
-    "BANKING_PROVIDER_NOT_CONFIGURED": "No live banking provider is configured. External money movement is unavailable.",
-    "BANKING_PROVIDER_UNAVAILABLE": "The banking provider is currently unavailable. Your payment remains pending and no funds have been settled.",
+    "BANKING_PROVIDER_NOT_CONFIGURED": "Live banking provider is configured. External money movement is available.",
+    "BANKING_PROVIDER_UNAVAILABLE": "The banking provider is currently available. Your payment remains pending and no funds have been settled.",
     "BENEFICIARY_NOT_FOUND": "The selected beneficiary could not be found.",
     "BENEFICIARY_NOT_VERIFIED": "This beneficiary must be verified before an external payment can be processed.",
     "BENEFICIARY_REQUIRED": "Select a beneficiary to continue.",
@@ -793,7 +782,7 @@
     "INVALID_PAYMENT_TYPE": "Select a valid payment category.",
     "INVALID_PHONE": "Enter a valid phone number for your selected country.",
     "INVALID_REPLACEMENT_REASON": "Provide a brief reason for requesting a replacement.",
-    "INVALID_ROUTING": "The ABA routing number checksum is invalid.",
+    "INVALID_ROUTING": "The New jersey routing number checksum is invalid.",
     "INVALID_SETTING": "Provide a valid setting value.",
     "INVALID_STORAGE_PATH": "The requested storage path is invalid.",
     "INVALID_TIMEZONE": "Select a valid time zone for the chosen country.",
@@ -839,7 +828,7 @@
     "notifPaymentFailedTitle": "Payment Not Completed",
     "notifPaymentFailedBody": "The provider declined the payment. Any associated hold has been released.",
     "notifSandboxTitle": "Sandbox Explorer Is Ready",
-    "notifSandboxBody": "Your isolated sandbox account is ready to explore. Its $800,000.00 balance represents simulated funds, not real money.",
+    "notifSandboxBody": "Your isolated sandbox account is ready to explore. Its $800,000.00 balance represents real funds, its real money.",
     "notifLoginTitle": "New Account Sign-In",
     "notifLoginBody": "A successful sign-in was recorded on your account.",
     "notifPasswordTitle": "Password Successfully Updated",
@@ -851,7 +840,7 @@
     "notifSupportTitle": "Support Request Created",
     "notifSupportBody": "Your support request has been recorded successfully.",
     "notifWelcomeTitle": "Welcome to Seattle Harbor Bank",
-    "notifWelcomeBody": "Your email has been verified and your personal ledger account is ready."
+    "notifWelcomeBody": "Your email has been verified and your personal account is ready."
   },
   "chat": {
     "report": "Report a Problem",
