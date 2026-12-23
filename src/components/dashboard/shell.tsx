@@ -3,9 +3,10 @@
 
 import { useCallback, useEffect, useState, type ReactNode } from 'react';
 import Link from 'next/link';
-import { usePathname } from 'next/navigation';
+import { usePathname, useRouter } from 'next/navigation';
 import {
   LayoutDashboard,
+  ChevronLeft,
   Landmark,
   ArrowLeftRight,
   Send,
@@ -35,6 +36,7 @@ import { apiFetch } from '@/lib/client-api';
 export function DashboardShell({ children }: { children: ReactNode }) {
   const { dict } = useApp();
   const pathname = usePathname();
+  const router = useRouter();
 
   const [mobileOpen, setMobileOpen] = useState(false);
   const [userInfo, setUserInfo] = useState<{
@@ -109,6 +111,14 @@ export function DashboardShell({ children }: { children: ReactNode }) {
       window.removeEventListener('keydown', onKey);
     };
   }, [mobileOpen]);
+
+  function goBack() {
+    if (window.history.length > 1) {
+      router.back();
+    } else {
+      router.push('/dashboard');
+    }
+  }
 
   const items = [
     { href: '/dashboard', label: dict.dash.nav.overview, icon: LayoutDashboard, exact: true },
@@ -249,20 +259,38 @@ export function DashboardShell({ children }: { children: ReactNode }) {
         {/* Dashboard header */}
         <header className="sticky top-0 z-20 border-b border-navy-100 bg-white/95 backdrop-blur">
           <div className="flex min-h-16 items-center justify-between gap-3 px-4 py-3 sm:px-6 lg:px-8">
-            {/* Left: menu */}
-            <button
-              type="button"
-              data-testid="dashboard-menu-btn"
-              aria-expanded={mobileOpen}
-              aria-controls="dashboard-mobile-nav"
-              aria-label={dict.nav.openMenu}
-              onClick={() => setMobileOpen(true)}
-              className="inline-flex h-11 w-11 shrink-0 items-center justify-center rounded-xl border border-navy-200 bg-white text-navy-900 hover:bg-navy-50"
-            >
-              <Menu className="h-5 w-5" aria-hidden="true" />
-            </button>
 
-            {/* Right: language, notification and profile */}
+            {/* Left: Back and Menu */}
+            <div className="flex shrink-0 items-center gap-2">
+              {pathname !== '/dashboard' && (
+                <button
+                  type="button"
+                  onClick={goBack}
+                  aria-label="Go back"
+                  className="inline-flex h-11 w-11 items-center justify-center rounded-xl border border-navy-200 bg-white text-navy-900 transition hover:bg-navy-50 active:scale-95"
+                >
+                  <ChevronLeft
+                    className="h-6 w-6"
+                    strokeWidth={2.5}
+                    aria-hidden="true"
+                  />
+                </button>
+              )}
+
+              <button
+                type="button"
+                data-testid="dashboard-menu-btn"
+                aria-expanded={mobileOpen}
+                aria-controls="dashboard-mobile-nav"
+                aria-label={dict.nav.openMenu}
+                onClick={() => setMobileOpen(true)}
+                className="inline-flex h-11 w-11 shrink-0 items-center justify-center rounded-xl border border-navy-200 bg-white text-navy-900 hover:bg-navy-50"
+              >
+                <Menu className="h-5 w-5" aria-hidden="true" />
+              </button>
+            </div>
+
+            {/* Right: Language, notification and profile */}
             <div className="flex min-w-0 items-center gap-2 sm:gap-3">
               <LanguageCountryPickers compact />
 
