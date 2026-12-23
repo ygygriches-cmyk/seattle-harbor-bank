@@ -203,7 +203,8 @@
       "tag": "OUR TRANSPARENCY STANDARD",
       "t1": "Authentic Customer Feedback",
       "t2": "Accurate Financial Records",
-      "b2": "Balances are calculated from recorded account activity, not invented figures.",
+      "b1": "Customer feedback is presented honestly and is invented or presented.",
+      "b2": "Balances are calculated from recorded account activity, it is invented figures.",
       "t3": "Honest Achievements",
      "b3": "Awards, partnerships and operational milestones are verified with supporting evidence."
     },
