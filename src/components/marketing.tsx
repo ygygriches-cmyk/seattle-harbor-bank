@@ -20,7 +20,12 @@ import {
 import { useApp } from './app-provider';
 import { SandboxExploreButton } from './sandbox-button';
 import { Reveal } from './reveal';
-import { apiFetch, errorMessage, fieldErrorMessage, ApiClientError } from '@/lib/client-api';
+import {
+  apiFetch,
+  errorMessage,
+  fieldErrorMessage,
+  ApiClientError,
+} from '@/lib/client-api';
 import { COUNTRIES } from '@/lib/countries';
 
 export function HeroPreviewVisual() {
@@ -46,8 +51,14 @@ export function HeroPreviewVisual() {
 
   return (
     <div className="relative w-full" style={{ perspective: '1100px' }}>
-      <div className="animate-float-slow pointer-events-none absolute -top-10 -start-8 h-44 w-44 rounded-full bg-gold-400/25 blur-3xl" aria-hidden="true" />
-      <div className="pointer-events-none absolute -bottom-12 -end-6 h-52 w-52 rounded-full bg-navy-400/30 blur-3xl" aria-hidden="true" />
+      <div
+        className="animate-float-slow pointer-events-none absolute -top-10 -start-8 h-44 w-44 rounded-full bg-gold-400/25 blur-3xl"
+        aria-hidden="true"
+      />
+      <div
+        className="pointer-events-none absolute -bottom-12 -end-6 h-52 w-52 rounded-full bg-navy-400/30 blur-3xl"
+        aria-hidden="true"
+      />
 
       <div
         data-testid="hero-ledger-card"
@@ -60,7 +71,10 @@ export function HeroPreviewVisual() {
         }}
       >
         <div className="glass-card relative overflow-hidden rounded-[25px] p-6 text-white sm:p-8">
-          <div className="pointer-events-none absolute -top-24 -end-24 h-52 w-52 rounded-full bg-gold-400/20 blur-3xl" aria-hidden="true" />
+          <div
+            className="pointer-events-none absolute -top-24 -end-24 h-52 w-52 rounded-full bg-gold-400/20 blur-3xl"
+            aria-hidden="true"
+          />
 
           <div className="relative flex items-center justify-between gap-3">
             <div className="flex items-center gap-3">
@@ -102,13 +116,29 @@ export function HeroPreviewVisual() {
                 aria-hidden="true"
               >
                 <defs>
-                  <linearGradient id="heroSparkFill" x1="0" y1="0" x2="0" y2="40" gradientUnits="userSpaceOnUse">
+                  <linearGradient
+                    id="heroSparkFill"
+                    x1="0"
+                    y1="0"
+                    x2="0"
+                    y2="40"
+                    gradientUnits="userSpaceOnUse"
+                  >
                     <stop stopColor="#dcb965" stopOpacity="0.35" />
                     <stop offset="1" stopColor="#dcb965" stopOpacity="0" />
                   </linearGradient>
                 </defs>
-                <path d="M0 30 L18 26 L36 28 L54 20 L72 22 L90 12 L108 14 L120 6 L120 40 L0 40 Z" fill="url(#heroSparkFill)" />
-                <path d="M0 30 L18 26 L36 28 L54 20 L72 22 L90 12 L108 14 L120 6" stroke="#dcb965" strokeWidth="2" strokeLinejoin="round" strokeLinecap="round" />
+                <path
+                  d="M0 30 L18 26 L36 28 L54 20 L72 22 L90 12 L108 14 L120 6 L120 40 L0 40 Z"
+                  fill="url(#heroSparkFill)"
+                />
+                <path
+                  d="M0 30 L18 26 L36 28 L54 20 L72 22 L90 12 L108 14 L120 6"
+                  stroke="#dcb965"
+                  strokeWidth="2"
+                  strokeLinejoin="round"
+                  strokeLinecap="round"
+                />
               </svg>
             </div>
 
@@ -119,19 +149,30 @@ export function HeroPreviewVisual() {
 
           <ul className="relative mt-6 space-y-3">
             {bullets.map((b) => (
-              <li key={b.text} className="flex items-start gap-3 rounded-xl bg-white/[0.06] px-4 py-3 text-sm font-medium text-white/90">
-                <b.icon className="mt-0.5 h-4 w-4 shrink-0 text-gold-300" aria-hidden="true" />
+              <li
+                key={b.text}
+                className="flex items-start gap-3 rounded-xl bg-white/[0.06] px-4 py-3 text-sm font-medium text-white/90"
+              >
+                <b.icon
+                  className="mt-0.5 h-4 w-4 shrink-0 text-gold-300"
+                  aria-hidden="true"
+                />
                 <span>{b.text}</span>
               </li>
             ))}
           </ul>
 
           <div className="relative mt-6 flex flex-wrap gap-2">
-            {[dict.home.hero.t1, dict.home.hero.t2, dict.home.hero.t3].map((tag) => (
-              <span key={tag} className="rounded-full border border-white/15 bg-white/5 px-3 py-1 text-[11px] font-semibold text-white/80">
-                {tag}
-              </span>
-            ))}
+            {[dict.home.hero.t1, dict.home.hero.t2, dict.home.hero.t3].map(
+              (tag) => (
+                <span
+                  key={tag}
+                  className="rounded-full border border-white/15 bg-white/5 px-3 py-1 text-[11px] font-semibold text-white/80"
+                >
+                  {tag}
+                </span>
+              )
+            )}
           </div>
         </div>
       </div>
@@ -200,17 +241,26 @@ export function MetricsAndTargetsSection() {
 
         <div className="mt-10">
           <div className="flex items-center gap-2 text-xs font-extrabold uppercase tracking-widest text-navy-700">
-            <span className="h-2 w-2 rounded-full bg-emerald-500" aria-hidden="true" />
+            <span
+              className="h-2 w-2 rounded-full bg-emerald-500"
+              aria-hidden="true"
+            />
             {dict.home.stats.liveLabel}
           </div>
 
           <div className="mt-4 grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
             {labels.map((label, i) => (
-              <div key={label} className="panel card-premium p-6" data-testid={`live-metric-${i}`}>
+              <div
+                key={label}
+                className="panel card-premium p-6"
+                data-testid={`live-metric-${i}`}
+              >
                 <p className="font-display text-3xl font-bold tabular-nums text-navy-900">
                   {liveValues ? liveValues[i] : '—'}
                 </p>
-                <p className="mt-2 text-sm font-semibold text-navy-700">{label}</p>
+                <p className="mt-2 text-sm font-semibold text-navy-700">
+                  {label}
+                </p>
                 <p className="mt-1 text-[11px] font-medium text-emerald-700">
                   {dict.common.verified}
                 </p>
@@ -240,7 +290,9 @@ export function TrustSection() {
   useEffect(() => {
     let active = true;
 
-    apiFetch<{ testimonials: PublicTestimonial[] }>('/api/public/testimonials')
+    apiFetch<{ testimonials: PublicTestimonial[] }>(
+      '/api/public/testimonials'
+    )
       .then((res) => {
         if (active) {
           setItems(res.testimonials || []);
@@ -256,7 +308,6 @@ export function TrustSection() {
     };
   }, []);
 
-  // Automatically show the next review every 4.5 seconds.
   useEffect(() => {
     if (items.length <= 1) return;
 
@@ -291,7 +342,9 @@ export function TrustSection() {
             <div className="relative overflow-hidden">
               <div
                 className="flex transition-transform duration-700 ease-in-out motion-reduce:transition-none"
-                style={{ transform: `translateX(-${activeIndex * 100}%)` }}
+                style={{
+                  transform: `translateX(-${activeIndex * 100}%)`,
+                }}
               >
                 {items.map((item) => (
                   <article
@@ -299,10 +352,16 @@ export function TrustSection() {
                     className="panel card-premium flex min-h-[360px] w-full shrink-0 flex-col justify-center rounded-3xl p-8 sm:min-h-[390px] sm:p-12"
                   >
                     <div className="mb-6 flex justify-center">
-                      <Quote className="h-10 w-10 text-gold-500" aria-hidden="true" />
+                      <Quote
+                        className="h-10 w-10 text-gold-500"
+                        aria-hidden="true"
+                      />
                     </div>
 
-                    <div className="mb-7 flex justify-center gap-1" aria-label={`${item.rating ?? 5} out of 5 stars`}>
+                    <div
+                      className="mb-7 flex justify-center gap-1"
+                      aria-label={`${item.rating ?? 5} out of 5 stars`}
+                    >
                       {Array.from({ length: 5 }, (_, index) => (
                         <span
                           key={index}
@@ -337,7 +396,10 @@ export function TrustSection() {
               </div>
             </div>
 
-            <div className="mt-7 flex items-center justify-center gap-2" aria-label="Testimonial slides">
+            <div
+              className="mt-7 flex items-center justify-center gap-2"
+              aria-label="Testimonial slides"
+            >
               {items.map((item, index) => (
                 <span
                   key={item.id}
@@ -383,7 +445,9 @@ export function FaqSection() {
 
     apiFetch<{ sandboxAvailable?: boolean }>('/api/public/capabilities')
       .then((res) => {
-        if (active && res.sandboxAvailable) setSandboxAvailable(true);
+        if (active && res.sandboxAvailable) {
+          setSandboxAvailable(true);
+        }
       })
       .catch(() => {});
 
@@ -392,18 +456,11 @@ export function FaqSection() {
     };
   }, []);
 
-  const faqs = [
+  // Only use FAQ translation properties that exist in the dictionary.
+  const faqs: Array<[string, string]> = [
     [dict.home.faq.q1, dict.home.faq.a1],
     [dict.home.faq.q2, dict.home.faq.a2],
-    [dict.home.faq.q3, dict.home.faq.a3],
-    [dict.home.faq.q4, dict.home.faq.a4],
-    [dict.home.faq.q5, dict.home.faq.a5],
-    [dict.home.faq.q6, dict.home.faq.a6],
   ];
-
-  const visibleFaqs = sandboxAvailable
-    ? faqs
-    : faqs.filter((_, i) => i !== 2);
 
   return (
     <section className="py-16 sm:py-20">
@@ -422,19 +479,21 @@ export function FaqSection() {
               <p className="font-display text-lg font-bold">
                 {dict.home.hero.sandbox}
               </p>
+
               <p className="mt-2 text-xs leading-relaxed text-white/75">
                 {dict.common.sandboxBadge}
               </p>
-              <p className="mt-3 text-sm leading-relaxed text-white/85">
-                {dict.home.faq.a3}
-              </p>
-              <SandboxExploreButton variant="gold" className="mt-5" />
+
+              <SandboxExploreButton
+                variant="gold"
+                className="mt-5"
+              />
             </div>
           )}
         </div>
 
         <div className="space-y-3">
-          {visibleFaqs.map(([q, a], i) => (
+          {faqs.map(([q, a], i) => (
             <details
               key={q}
               className="group rounded-2xl border border-navy-100 bg-white px-6 py-5 shadow-sm open:border-gold-300 open:shadow-card"
@@ -442,11 +501,17 @@ export function FaqSection() {
             >
               <summary className="flex cursor-pointer list-none items-center justify-between gap-4 text-sm font-bold text-navy-950 sm:text-base">
                 <span>{q}</span>
-                <span className="text-xl font-light leading-none text-gold-600 transition-transform group-open:rotate-45" aria-hidden="true">
+                <span
+                  className="text-xl font-light leading-none text-gold-600 transition-transform group-open:rotate-45"
+                  aria-hidden="true"
+                >
                   +
                 </span>
               </summary>
-              <p className="mt-4 text-sm leading-relaxed text-navy-700">{a}</p>
+
+              <p className="mt-4 text-sm leading-relaxed text-navy-700">
+                {a}
+              </p>
             </details>
           ))}
         </div>
@@ -455,7 +520,11 @@ export function FaqSection() {
   );
 }
 
-export function PublicContactForm({ mode = 'contact' }: { mode?: 'contact' | 'support' }) {
+export function PublicContactForm({
+  mode = 'contact',
+}: {
+  mode?: 'contact' | 'support';
+}) {
   const { dict, country } = useApp();
 
   const [form, setForm] = useState({
@@ -473,8 +542,9 @@ export function PublicContactForm({ mode = 'contact' }: { mode?: 'contact' | 'su
   const [fields, setFields] = useState<Record<string, string>>({});
   const [reference, setReference] = useState<string | null>(null);
 
-  const set = (k: keyof typeof form, v: string) =>
+  const set = (k: keyof typeof form, v: string) => {
     setForm((prev) => ({ ...prev, [k]: v }));
+  };
 
   async function onSubmit(e: FormEvent) {
     e.preventDefault();
@@ -485,7 +555,8 @@ export function PublicContactForm({ mode = 'contact' }: { mode?: 'contact' | 'su
     setFields({});
 
     try {
-      const url = mode === 'support' ? '/api/support/public' : '/api/contact';
+      const url =
+        mode === 'support' ? '/api/support/public' : '/api/contact';
 
       const payload =
         mode === 'support'
@@ -499,16 +570,22 @@ export function PublicContactForm({ mode = 'contact' }: { mode?: 'contact' | 'su
             }
           : { ...form };
 
-      const res = await apiFetch<{ ok: boolean; reference?: string }>(
-        url,
-        { method: 'POST', body: payload }
-      );
+      const res = await apiFetch<{
+        ok: boolean;
+        reference?: string;
+      }>(url, {
+        method: 'POST',
+        body: payload,
+      });
 
       setReference(res.reference || 'RECEIVED');
     } catch (err) {
       setError(errorMessage(dict, err));
 
-      if (err instanceof ApiClientError && Object.keys(err.fieldErrors).length) {
+      if (
+        err instanceof ApiClientError &&
+        Object.keys(err.fieldErrors).length
+      ) {
         const mapped: Record<string, string> = {};
 
         for (const [k, v] of Object.entries(err.fieldErrors)) {
@@ -524,7 +601,14 @@ export function PublicContactForm({ mode = 'contact' }: { mode?: 'contact' | 'su
 
   if (reference) {
     return (
-      <div className="panel p-6 sm:p-8" data-testid={mode === 'support' ? 'support-public-success' : 'contact-success'}>
+      <div
+        className="panel p-6 sm:p-8"
+        data-testid={
+          mode === 'support'
+            ? 'support-public-success'
+            : 'contact-success'
+        }
+      >
         <div className="flex items-center gap-3 text-emerald-700">
           <CheckCircle2 className="h-7 w-7" aria-hidden="true" />
           <p className="font-display text-xl font-bold text-navy-950">
@@ -532,7 +616,10 @@ export function PublicContactForm({ mode = 'contact' }: { mode?: 'contact' | 'su
           </p>
         </div>
 
-        <p className="mt-4 rounded-xl bg-navy-50 px-4 py-3 font-mono text-base font-bold tracking-wide text-navy-900" dir="ltr">
+        <p
+          className="mt-4 rounded-xl bg-navy-50 px-4 py-3 font-mono text-base font-bold tracking-wide text-navy-900"
+          dir="ltr"
+        >
           {reference}
         </p>
 
@@ -554,7 +641,9 @@ export function PublicContactForm({ mode = 'contact' }: { mode?: 'contact' | 'su
     <form
       onSubmit={onSubmit}
       className="panel p-6 sm:p-8"
-      data-testid={mode === 'support' ? 'public-support-form' : 'contact-form'}
+      data-testid={
+        mode === 'support' ? 'public-support-form' : 'contact-form'
+      }
     >
       {mode === 'contact' && (
         <div className="mb-6 border-b border-navy-100 pb-4">
@@ -565,7 +654,10 @@ export function PublicContactForm({ mode = 'contact' }: { mode?: 'contact' | 'su
       )}
 
       {error && (
-        <div role="alert" className="mb-5 rounded-xl border border-red-200 bg-red-50 px-4 py-3 text-sm font-semibold text-red-700">
+        <div
+          role="alert"
+          className="mb-5 rounded-xl border border-red-200 bg-red-50 px-4 py-3 text-sm font-semibold text-red-700"
+        >
           {error}
         </div>
       )}
@@ -585,7 +677,11 @@ export function PublicContactForm({ mode = 'contact' }: { mode?: 'contact' | 'su
             className="field-input"
             autoComplete="name"
           />
-          {fields.name && <p className="mt-1 text-xs font-semibold text-red-600">{fields.name}</p>}
+          {fields.name && (
+            <p className="mt-1 text-xs font-semibold text-red-600">
+              {fields.name}
+            </p>
+          )}
         </div>
 
         <div>
@@ -603,7 +699,11 @@ export function PublicContactForm({ mode = 'contact' }: { mode?: 'contact' | 'su
             autoComplete="email"
             dir="ltr"
           />
-          {fields.email && <p className="mt-1 text-xs font-semibold text-red-600">{fields.email}</p>}
+          {fields.email && (
+            <p className="mt-1 text-xs font-semibold text-red-600">
+              {fields.email}
+            </p>
+          )}
         </div>
       </div>
 
@@ -620,7 +720,9 @@ export function PublicContactForm({ mode = 'contact' }: { mode?: 'contact' | 'su
             className="field-input"
           >
             {categories.map((c) => (
-              <option key={c.value} value={c.value}>{c.label}</option>
+              <option key={c.value} value={c.value}>
+                {c.label}
+              </option>
             ))}
           </select>
         </div>
@@ -658,7 +760,11 @@ export function PublicContactForm({ mode = 'contact' }: { mode?: 'contact' | 'su
           onChange={(e) => set('subject', e.target.value)}
           className="field-input"
         />
-        {fields.subject && <p className="mt-1 text-xs font-semibold text-red-600">{fields.subject}</p>}
+        {fields.subject && (
+          <p className="mt-1 text-xs font-semibold text-red-600">
+            {fields.subject}
+          </p>
+        )}
       </div>
 
       <div className="mt-4">
@@ -675,7 +781,11 @@ export function PublicContactForm({ mode = 'contact' }: { mode?: 'contact' | 'su
           onChange={(e) => set('message', e.target.value)}
           className="field-input resize-y"
         />
-        {fields.message && <p className="mt-1 text-xs font-semibold text-red-600">{fields.message}</p>}
+        {fields.message && (
+          <p className="mt-1 text-xs font-semibold text-red-600">
+            {fields.message}
+          </p>
+        )}
       </div>
 
       <input
@@ -689,15 +799,28 @@ export function PublicContactForm({ mode = 'contact' }: { mode?: 'contact' | 'su
         className="pointer-events-none fixed -left-[9999px] opacity-0"
       />
 
-      {fields.form && <p className="mt-3 text-xs font-semibold text-red-600">{fields.form}</p>}
+      {fields.form && (
+        <p className="mt-3 text-xs font-semibold text-red-600">
+          {fields.form}
+        </p>
+      )}
 
-      <button type="submit" disabled={busy} className="btn-primary mt-6 w-full sm:w-auto">
+      <button
+        type="submit"
+        disabled={busy}
+        className="btn-primary mt-6 w-full sm:w-auto"
+      >
         {busy ? (
           <Loader2 className="h-4 w-4 animate-spin" aria-hidden="true" />
         ) : (
-          <Send className="h-4 w-4 rtl:-scale-x-100" aria-hidden="true" />
+          <Send
+            className="h-4 w-4 rtl:-scale-x-100"
+            aria-hidden="true"
+          />
         )}
-        <span>{busy ? dict.pages.form.sending : dict.pages.form.send}</span>
+        <span>
+          {busy ? dict.pages.form.sending : dict.pages.form.send}
+        </span>
       </button>
     </form>
   );
@@ -714,8 +837,14 @@ export function InnerPageHero({
 }) {
   return (
     <section className="harbor-hero-bg relative overflow-hidden py-16 sm:py-24">
-      <div className="harbor-grid-overlay pointer-events-none absolute inset-0" aria-hidden="true" />
-      <div className="pointer-events-none absolute -top-32 -end-32 h-96 w-96 rounded-full bg-gold-400/15 blur-3xl" aria-hidden="true" />
+      <div
+        className="harbor-grid-overlay pointer-events-none absolute inset-0"
+        aria-hidden="true"
+      />
+      <div
+        className="pointer-events-none absolute -top-32 -end-32 h-96 w-96 rounded-full bg-gold-400/15 blur-3xl"
+        aria-hidden="true"
+      />
 
       <Reveal className="container-harbor relative">
         <p className="text-xs font-extrabold uppercase tracking-[0.22em] text-gold-300">
@@ -757,7 +886,10 @@ export function InnerFeatureGrid({
                   : Landmark;
 
         return (
-          <div key={item.title} className="panel card-premium flex flex-col p-7">
+          <div
+            key={item.title}
+            className="panel card-premium flex flex-col p-7"
+          >
             <div className="flex h-12 w-12 items-center justify-center rounded-2xl bg-navy-900 text-gold-300">
               <Icon className="h-5 w-5" aria-hidden="true" />
             </div>
@@ -807,7 +939,10 @@ export function CtaBand({
 
       <Link href={to} className="btn-gold shrink-0">
         {ctaLabel}
-        <ArrowRight className="h-4 w-4 rtl:rotate-180" aria-hidden="true" />
+        <ArrowRight
+          className="h-4 w-4 rtl:rotate-180"
+          aria-hidden="true"
+        />
       </Link>
     </div>
   );
