@@ -1,5 +1,4 @@
 
-
 'use client';
 
 import { useEffect, useState } from 'react';
@@ -11,7 +10,6 @@ import {
   FileText,
   ArrowUpRight,
   ArrowDownRight,
-  Banknote,
   Wallet,
   PiggyBank,
   Eye,
@@ -71,7 +69,6 @@ function GreetingClock({ fullName }: { fullName: string }) {
   const [clock, setClock] = useState<{
     greeting: string;
     dateTime: string;
-    timeZone: string;
   } | null>(null);
 
   useEffect(() => {
@@ -94,13 +91,9 @@ function GreetingClock({ fullName }: { fullName: string }) {
         hour: 'numeric',
         minute: '2-digit',
         second: '2-digit',
-        timeZoneName: 'short',
       }).format(now);
 
-      const timeZone =
-        Intl.DateTimeFormat().resolvedOptions().timeZone || 'Local time';
-
-      setClock({ greeting, dateTime, timeZone });
+      setClock({ greeting, dateTime });
     };
 
     update();
@@ -120,12 +113,6 @@ function GreetingClock({ fullName }: { fullName: string }) {
       <p className="mt-1 text-xs font-medium leading-relaxed text-navy-600 sm:text-sm">
         {clock?.dateTime || 'Loading local date and time…'}
       </p>
-
-      {clock && (
-        <p className="mt-1 text-[10px] font-semibold text-navy-400">
-          {clock.timeZone}
-        </p>
-      )}
     </div>
   );
 }
