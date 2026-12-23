@@ -522,8 +522,10 @@
     "cards": {
       "title": "Card Management",
       "liveT": "Live",
+      "liveB": "Card issuance is not currently enabled. Card requests remain pending until an authorized card issuer is connected.",
       "sub": "Explore card records, available controls and additional security settings.",
-      "sbT": " virtual Cards — Real Payment Cards",
+      "sbT": "Virtual Cards — Real Payment Cards",
+      "sbB": "Sandbox cards are simulated examples. They are not real payment cards and cannot be used for purchases or ATM withdrawals.",
       "reqT": "Request a Card",
       "typeD": "Debit Card",
       "typeV": "Virtual Card",
