@@ -231,12 +231,13 @@
       "p2": "Public inquiry form for general questions"
     },
     "contact": {
-      "title": "Let's start a conversation.",
-      "sub": "Have a question about our platform, technology or integrations? Our contact form provides a straightforward way to reach the team.",
-      "cta": "Contact Our Team",
-      
-      "title2": "Send an Inquiry"
-    }
+  "title": "Let's start a conversation.",
+  "sub": "Have a question about our platform, technology or integrations? Our contact form provides a way to reach our team.",
+  "cta": "Contact Our Team",
+  "note": "Please do not include passwords, PINs or sensitive banking information in your message.",
+  "title2": "Send an Inquiry"
+  }
+  }
   },
   "footer": {
     "tagline": "A refined approach to modern financial management.",
