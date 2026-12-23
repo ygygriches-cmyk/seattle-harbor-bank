@@ -161,7 +161,7 @@
     },
     "international": {
       "title": "A global experience without borders.",
-      "sub": "Explore international interface support with 71 languages, 249 selectable countries and localized display preferences.",
+      "sub": "Explore international interface support with 71 languages, 200 selectable countries and localized display preferences.",
       "p1": "Localized phone, date and number formats",
       "p2": "Flexible country and language preferences",
       "p3": "Changing regional settings never changes account balances",
@@ -521,6 +521,7 @@
     },
     "cards": {
       "title": "Card Management",
+      "liveT": "Live",
       "sub": "Explore card records, available controls and additional security settings.",
       "sbT": " virtual Cards — Real Payment Cards",
       "reqT": "Request a Card",
@@ -546,8 +547,8 @@
       "reveal": "Reveal Details — Verify First",
       "revealT": "Card Details — Hidden After 60 Seconds",
       "cvv": "CVV",
-      "empty": "No card records are currently available.",
-      "notIssued": "Pending — Not Issued"
+      "empty": "Card records are currently available.",
+      "notIssued": "Pending — Issued"
     },
     "savings": {
       "title": "Savings & Financial Goals",
