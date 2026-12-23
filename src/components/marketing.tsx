@@ -40,7 +40,9 @@ export function HeroPreviewVisual() {
     setTilt({ x: py * -5, y: px * 7 });
   };
 
-  return (
+  return ( const activeItem = items.length
+  ? items[activeIndex % items.length]
+  : null;
     <div className="relative w-full" style={{ perspective: '1100px' }}>
       <div className="animate-float-slow pointer-events-none absolute -top-10 -start-8 h-44 w-44 rounded-full bg-gold-400/25 blur-3xl" aria-hidden="true" />
       <div className="pointer-events-none absolute -bottom-12 -end-6 h-52 w-52 rounded-full bg-navy-400/30 blur-3xl" aria-hidden="true" />
@@ -169,7 +171,17 @@ type PublicTestimonial = {
 export function TrustSection() {
   const { dict } = useApp();
   const [items, setItems] = useState<PublicTestimonial[]>([]);
+const [activeIndex, setActiveIndex] = useState(0);
 
+useEffect(() => {
+  if (items.length <= 1) return;
+
+  const timer = window.setInterval(() => {
+    setActiveIndex((current) => (current + 1) % items.length);
+  }, 5000);
+
+  return () => window.clearInterval(timer);
+}, [items.length]);
   useEffect(() => {
     let active = true;
 
@@ -208,50 +220,84 @@ export function TrustSection() {
           </p>
         </div>
 
-        {items.length > 0 ? (
-          <div className="mt-14 grid gap-6 md:grid-cols-2 lg:grid-cols-3">
-            {items.map((item) => (
-              <article
-                key={item.id}
-                className="group relative flex h-full flex-col rounded-3xl border border-navy-100 bg-[#faf9f6] p-7 shadow-sm transition-all duration-300 hover:-translate-y-1 hover:border-gold-300 hover:shadow-xl"
-              >
-                <div className="flex items-center justify-between">
-                  <Quote className="h-9 w-9 text-gold-500" />
+      
+{items.length > 0 && activeItem ? (
+  <div className="mt-14 mx-auto max-w-3xl">
+    <article
+      key={activeItem.id}
+      className="panel card-premium rounded-3xl p-8 sm:p-10 text-center transition-all duration-500"
+    >
+      <div className="flex justify-center mb-5">
+        <Quote className="h-9 w-9 text-gold-500" />
+      </div>
 
-                  <div
-                    className="flex gap-1"
-                    aria-label={`${item.rating} out of 5 stars`}
-                  >
-                    {Array.from({ length: 5 }, (_, i) => (
-                      <span
-                        key={i}
-                        className={
-                          i < Math.max(0, Math.min(5, item.rating ?? 5))
-                            ? 'text-gold-500'
-                            : 'text-navy-200'
-                        }
-                        aria-hidden="true"
-                      >
-                        ★
-                      </span>
-                    ))}
-                  </div>
-                </div>
+      <div className="flex justify-center gap-1 mb-6">
+        {Array.from({ length: 5 }, (_, i) => (
+          <span
+            key={i}
+            className={
+              i < Math.max(0, Math.min(5, activeItem.rating ?? 5))
+                ? 'text-gold-500'
+                : 'text-navy-200'
+            }
+          >
+            ★
+          </span>
+        ))}
+      </div>
 
-                <blockquote className="mt-7 flex-1 text-base leading-8 text-navy-800">
-                  “{item.quote}”
-                </blockquote>
+      <blockquote className="text-lg sm:text-xl leading-8 text-navy-800">
+        {activeItem.quote}
+      </blockquote>
 
-                <div className="mt-8 border-t border-navy-100 pt-5">
-                  <p className="font-display text-base font-bold text-navy-950">
-                    {item.authorName}
-                  </p>
+      <div className="mt-8 border-t border-navy-100 pt-6">
+        <p className="font-bold text-navy-950">
+          {activeItem.authorName}
+        </p>
 
-                  {item.locationLabel && (
-                    <p className="mt-1 text-xs font-medium text-navy-500">
-                      {item.locationLabel}
-                    </p>
-                  )}
+        {activeItem.locationLabel && (
+          <p className="mt-1 text-xs font-medium text-navy-500">
+            {activeItem.locationLabel}
+          </p>
+        )}
+
+        <div className="mt-4 flex items-center justify-center gap-2 text-xs font-semibold text-emerald-700">
+          <ShieldCheck className="h-4 w-4" />
+          Published customer feedback
+        </div>
+      </div>
+    </article>
+
+    <div className="mt-6 flex justify-center gap-2">
+      {items.map((item, index) => (
+        <button
+          key={item.id}
+          type="button"
+          onClick={() => setActiveIndex(index)}
+          aria-label={`Show testimonial ${index + 1}`}
+          className={`h-2.5 rounded-full transition-all ${
+            index === activeIndex
+              ? 'w-7 bg-gold-500'
+              : 'w-2.5 bg-navy-200'
+          }`}
+        />
+      ))}
+    </div>
+  </div>
+) : (
+  <div className="mx-auto mt-14 max-w-2xl rounded-3xl border border-dashed border-navy-200 p-8 text-center">
+    <Quote className="mx-auto h-10 w-10 text-gold-500" />
+
+    <h3 className="mt-5 text-xl font-bold text-navy-950">
+      Customer stories
+    </h3>
+
+    <p className="mx-auto mt-3 max-w-md text-sm leading-relaxed text-navy-600">
+      Customer feedback will appear here once genuine reviews have been submitted and published.
+    </p>
+  </div>
+)}
+
 
                   <div className="mt-4 flex items-center gap-2 text-xs font-semibold text-emerald-700">
                     <ShieldCheck className="h-4 w-4" />
