@@ -584,18 +584,20 @@
       "liveNote": "External beneficiaries must be verified by an authorized provider before external payment processing.",
       "empty": "No beneficiaries have been saved yet."
     },
-    "stmt": {
-      "title": "Financial Statements",
-      "sub": "Generate detailed PDF and CSV statements directly from your recorded ledger activity.",
-      "from": "Statement Start Date",
-      "to": "Statement End Date",
-      "open": "Opening Balance",
-      "close": "Closing Balance",
-      "dTotal": "Total Debits",
-      "cTotal": "Total Credits",
-      "pdf": "Generate PDF Statement",
-      "csv": "Export CSV Statement",
-      "watermark": "ACCOUNT STATEMENT — REAL FUNDS"
+ "stmt": {
+  "title": "Financial Statements",
+  "sub": "Generate detailed PDF and CSV statements directly from your records",
+  "from": "Statement Start Date",
+  "to": "Statement End Date",
+  "open": "Opening Balance",
+  "close": "Closing Balance",
+  "dTotal": "Total Debits",
+  "cTotal": "Total Credits",
+  "pdf": "Generate PDF Statement",
+  "csv": "Export CSV Statement",
+  "reconciled": "Reconciled",
+  "watermark": "ACCOUNT STATEMENT — REAL FUNDS"
+},
     },
     "notif": {
       "title": "Notifications & Updates",
