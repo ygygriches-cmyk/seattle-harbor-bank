@@ -1,5 +1,4 @@
 
-
 'use client';
 
 import { useEffect, useState } from 'react';
@@ -11,16 +10,11 @@ import {
   FileText,
   ArrowUpRight,
   ArrowDownRight,
+  Banknote,
   Wallet,
   PiggyBank,
   Eye,
   EyeOff,
-  Home,
-  ChartNoAxesColumn,
-  Grid2X2,
-  UserRound,
-  X,
-  Bell,
 } from 'lucide-react';
 
 import { useApp } from '@/components/app-provider';
@@ -31,7 +25,6 @@ import {
   type AccountSummary,
   type TxItem,
 } from '../shared';
-import { LiveDateTime } from '@/components/live-datetime';
 import {
   BalanceToggleButton,
   useHiddenBalances,
@@ -71,6 +64,74 @@ interface OverviewResponse {
   unreadNotifications: number;
 }
 
+/* Uses the visitor's device time zone automatically. */
+function GreetingClock({ fullName }: { fullName: string }) {
+  const [clock, setClock] = useState<{
+    greeting: string;
+    dateTime: string;
+    timeZone: string;
+  } | null>(null);
+
+  useEffect(() => {
+    const updateClock = () => {
+      const now = new Date();
+      const hour = now.getHours();
+
+      const greeting =
+        hour < 12
+          ? 'Good morning'
+          : hour < 17
+            ? 'Good afternoon'
+            : 'Good evening';
+
+      const dateTime = new Intl.DateTimeFormat(undefined, {
+        weekday: 'long',
+        year: 'numeric',
+        month: 'long',
+        day: 'numeric',
+        hour: 'numeric',
+        minute: '2-digit',
+        second: '2-digit',
+        timeZoneName: 'short',
+      }).format(now);
+
+      const timeZone =
+        Intl.DateTimeFormat().resolvedOptions().timeZone || 'Local time';
+
+      setClock({ greeting, dateTime, timeZone });
+    };
+
+    updateClock();
+
+    const interval = window.setInterval(updateClock, 1000);
+
+    return () => window.clearInterval(interval);
+  }, []);
+
+  return (
+    <div className="min-w-0">
+      <p className="font-display text-2xl font-bold tracking-tight text-navy-950 sm:text-3xl">
+        {clock
+          ? `${clock.greeting}, ${fullName}`
+          : `Welcome, ${fullName}`}
+      </p>
+
+      <p
+        className="mt-1 text-xs font-medium leading-relaxed text-navy-600 sm:text-sm"
+        aria-live="off"
+      >
+        {clock?.dateTime || 'Loading local date and time…'}
+      </p>
+
+      {clock && (
+        <p className="mt-1 text-[10px] font-semibold text-navy-400">
+          {clock.timeZone}
+        </p>
+      )}
+    </div>
+  );
+}
+
 export default function OverviewView() {
   const { dict, money, date } = useApp();
 
@@ -78,11 +139,9 @@ export default function OverviewView() {
   const [error, setError] = useState('');
   const [loading, setLoading] = useState(true);
 
-  const [accountNumbersVisible, setAccountNumbersVisible] = useState<
+  const [visibleAccountNumbers, setVisibleAccountNumbers] = useState<
     Record<string, boolean>
   >({});
-
-  const [appsMenuOpen, setAppsMenuOpen] = useState(false);
 
   const {
     hidden: balancesHidden,
@@ -192,179 +251,146 @@ export default function OverviewView() {
     account: AccountSummary | undefined,
     title: string,
     Icon: typeof Wallet,
-    assignedNumber: string,
+    accountNumber: string,
   ) => {
-    const visible = account
-      ? Boolean(accountNumbersVisible[account.id])
-      : false;
-
-    // Prefer the account number stored on the actual account record.
-    const accountNumber = account?.accountNumber || assignedNumber;
-
-    return (
-      <div className="panel flex min-w-0 flex-col justify-between rounded-3xl border border-[#d9e6f7] bg-white p-5 shadow-sm sm:p-7">
-        <div>
-          <div className="flex items-center justify-between gap-3">
-            <div className="flex h-14 w-14 items-center justify-center rounded-2xl bg-[#edf3fb] text-[#102e56]">
-              <Icon className="h-7 w-7" />
-            </div>
-
-            {account ? (
-              <span
-                className={`rounded-full px-4 py-2 text-xs font-extrabold uppercase tracking-wide ${
-                  account.status === 'ACTIVE'
-                    ? 'bg-emerald-50 text-emerald-700'
-                    : 'bg-amber-50 text-amber-700'
-                }`}
-              >
-                {account.status}
-              </span>
-            ) : (
-              <span className="rounded-full bg-amber-50 px-4 py-2 text-xs font-bold text-amber-700">
-                NOT AVAILABLE
-              </span>
-            )}
+    if (!account) {
+      return (
+        <div className="panel flex min-h-64 flex-col justify-center rounded-2xl p-6">
+          <div className="flex h-12 w-12 items-center justify-center rounded-xl bg-navy-50 text-navy-700">
+            <Icon className="h-6 w-6" />
           </div>
 
-          <h3 className="mt-7 font-display text-2xl font-bold text-navy-950">
+          <h3 className="mt-5 font-display text-xl font-bold text-navy-950">
             {title}
           </h3>
 
-          {account && (
-            <>
-              <div className="mt-5 flex items-center justify-between gap-3 rounded-2xl bg-[#f1f5fb] p-4 sm:p-5">
-                <div className="min-w-0">
-                  <p className="text-xs font-bold uppercase tracking-wide text-[#2860a2]">
-                    Account Number
-                  </p>
+          <p className="mt-2 text-sm text-navy-500">
+            This account is not available yet.
+          </p>
+        </div>
+      );
+    }
 
-                  <p
-                    className="mt-2 break-all font-mono text-base font-bold tracking-widest text-navy-950"
-                    dir="ltr"
-                  >
-                    {visible
-                      ? accountNumber
-                      : '•••• ••••••'}
-                  </p>
-                </div>
+    const isNumberVisible = Boolean(visibleAccountNumbers[account.id]);
 
-                <button
-                  type="button"
-                  onClick={() =>
-                    setAccountNumbersVisible((previous) => ({
-                      ...previous,
-                      [account.id]: !previous[account.id],
-                    }))
-                  }
-                  className="shrink-0 rounded-xl border border-[#b8d0ef] bg-white p-3 text-[#173c6b] transition hover:bg-[#eaf1fa]"
-                  aria-label={
-                    visible
-                      ? 'Hide account number'
-                      : 'Show account number'
-                  }
-                  title={
-                    visible
-                      ? 'Hide account number'
-                      : 'Show account number'
-                  }
-                >
-                  {visible ? (
-                    <EyeOff className="h-5 w-5" />
-                  ) : (
-                    <Eye className="h-5 w-5" />
-                  )}
-                </button>
-              </div>
+    return (
+      <div className="panel flex min-w-0 flex-col justify-between rounded-2xl p-5 sm:p-6">
+        <div>
+          <div className="flex items-center justify-between gap-3">
+            <div className="flex h-12 w-12 items-center justify-center rounded-xl bg-navy-50 text-navy-800">
+              <Icon className="h-6 w-6" />
+            </div>
 
-              <span className="mt-4 inline-block text-sm font-semibold text-[#2860a2]">
-                {accountTypeLabel(dict, account.type)}
-              </span>
-            </>
-          )}
+            <span
+              className={`rounded-full px-3 py-1.5 text-[10px] font-extrabold uppercase tracking-wider ${
+                account.status === 'ACTIVE'
+                  ? 'bg-emerald-50 text-emerald-700'
+                  : 'bg-amber-50 text-amber-700'
+              }`}
+            >
+              {account.status}
+            </span>
+          </div>
+
+          <h3 className="mt-6 font-display text-xl font-bold text-navy-950 sm:text-2xl">
+            {title}
+          </h3>
+
+          <div className="mt-4 flex min-w-0 items-center justify-between gap-2 rounded-2xl bg-[#f1f5fb] p-3 sm:p-4">
+            <div className="min-w-0">
+              <p className="text-[10px] font-bold uppercase tracking-wider text-navy-600">
+                Account Number
+              </p>
+
+              <p
+                className="mt-2 break-all font-mono text-sm font-bold tracking-wider text-navy-950 sm:text-base"
+                dir="ltr"
+              >
+                {isNumberVisible
+                  ? accountNumber
+                  : '•••• ••••••'}
+              </p>
+            </div>
+
+            <button
+              type="button"
+              onClick={() =>
+                setVisibleAccountNumbers((previous) => ({
+                  ...previous,
+                  [account.id]: !previous[account.id],
+                }))
+              }
+              className="flex h-11 w-11 shrink-0 items-center justify-center rounded-xl border border-navy-200 bg-white text-navy-800 transition hover:bg-navy-50"
+              aria-label={
+                isNumberVisible
+                  ? 'Hide account number'
+                  : 'Show account number'
+              }
+              title={
+                isNumberVisible
+                  ? 'Hide account number'
+                  : 'Show account number'
+              }
+            >
+              {isNumberVisible ? (
+                <EyeOff className="h-5 w-5" />
+              ) : (
+                <Eye className="h-5 w-5" />
+              )}
+            </button>
+          </div>
+
+          <p className="mt-4 text-xs font-semibold text-navy-600">
+            {accountTypeLabel(dict, account.type)}
+          </p>
         </div>
 
-        <div className="mt-7 border-t border-[#d9e6f7] pt-5">
-          <p className="text-sm font-semibold text-[#2860a2]">
+        <div className="mt-6 border-t border-navy-100 pt-5">
+          <p className="text-xs font-semibold text-navy-600">
             Available Balance
           </p>
 
           <p className="mt-2 break-words font-display text-3xl font-bold tabular-nums text-navy-950">
-            {account
-              ? fmt(account.availableBalanceCents, account.currency)
-              : '—'}
+            {fmt(account.availableBalanceCents, account.currency)}
           </p>
 
-          {account && (
-            <p className="mt-4 text-sm text-[#2860a2]">
-              Current Balance:{' '}
-              <strong className="font-bold tabular-nums text-navy-900">
-                {fmt(account.currentBalanceCents, account.currency)}
-              </strong>
-            </p>
-          )}
+          <p className="mt-4 text-xs text-navy-600">
+            Current Balance:{' '}
+            <strong className="tabular-nums text-navy-900">
+              {fmt(account.currentBalanceCents, account.currency)}
+            </strong>
+          </p>
         </div>
       </div>
     );
   };
 
   return (
-    <div
-      className="space-y-7 pb-32"
-      data-testid="dashboard-overview"
-    >
-      {/* Overview heading */}
-      <div className="flex flex-wrap items-center justify-between gap-4">
-        <div className="flex items-center gap-3">
+    <div className="space-y-7" data-testid="dashboard-overview">
+
+      {/* Greeting and live local date/time */}
+      <section className="flex flex-wrap items-center justify-between gap-4">
+        <div className="flex min-w-0 items-center gap-3">
           {data.user.avatarUrl && (
             <img
               src={data.user.avatarUrl}
               alt="Profile"
-              className="h-14 w-14 rounded-full object-cover ring-2 ring-gold-300"
+              className="h-12 w-12 shrink-0 rounded-full object-cover ring-2 ring-gold-300"
             />
           )}
 
-          <div>
-            <p className="text-sm font-extrabold uppercase tracking-wider text-[#956b24]">
-              Overview
-            </p>
-
-            <h1 className="font-display text-2xl font-bold text-navy-950">
-              {data.user.fullName}
-            </h1>
-
-            <LiveDateTime
-              timeZone={data.user.timezone}
-              testId="overview-clock"
-              className="mt-1 block text-sm font-semibold tabular-nums text-[#2860a2]"
-            />
-          </div>
+          <GreetingClock fullName={data.user.fullName} />
         </div>
 
-        <div className="flex items-center gap-2">
-          <Link
-            href="/dashboard/notifications"
-            aria-label="Notifications"
-            className="relative rounded-xl border border-navy-200 bg-white p-3 text-navy-800 hover:bg-navy-50"
-          >
-            <Bell className="h-5 w-5" />
-
-            {data.unreadNotifications > 0 && (
-              <span className="absolute -right-2 -top-2 flex h-5 min-w-5 items-center justify-center rounded-full bg-[#c79a39] px-1 text-[10px] font-bold text-navy-950">
-                {data.unreadNotifications}
-              </span>
-            )}
-          </Link>
-
-          <BalanceToggleButton
-            hidden={balancesHidden}
-            onToggle={toggleBalances}
-            className="border-navy-200 text-navy-800 hover:bg-navy-50"
-          />
-        </div>
-      </div>
+        <BalanceToggleButton
+          hidden={balancesHidden}
+          onToggle={toggleBalances}
+          className="shrink-0 border-navy-200 text-navy-800 hover:bg-navy-50"
+        />
+      </section>
 
       {/* Main available balance */}
-      <section className="relative overflow-hidden rounded-3xl bg-[#071d3d] p-6 text-white shadow-soft sm:p-8">
+      <section className="relative overflow-hidden rounded-3xl bg-[#0c1e3d] p-6 text-white shadow-soft sm:p-8">
         <div className="pointer-events-none absolute -right-16 -top-20 h-64 w-64 rounded-full bg-white/5 blur-3xl" />
 
         <div className="relative">
@@ -404,24 +430,27 @@ export default function OverviewView() {
         </div>
       </section>
 
-      {/* Four quick action tiles */}
+      {/* Four quick action cards */}
       <section className="grid grid-cols-2 gap-3 sm:grid-cols-4 sm:gap-4">
-        {quickLinks.map((item) => (
-          <Link
-            key={item.href}
-            href={item.href}
-            className="flex min-h-[130px] flex-col items-center justify-center gap-3 rounded-3xl border border-[#dce6f4] bg-white px-3 py-5 text-center shadow-sm transition hover:-translate-y-0.5 hover:shadow-md"
-          >
-            <item.icon className="h-9 w-9 text-[#123e78]" />
+        {quickLinks.map((item) => {
+          const Icon = item.icon;
 
-            <span className="text-sm font-semibold text-[#102e56]">
-              {item.label}
-            </span>
-          </Link>
-        ))}
+          return (
+            <Link
+              key={item.href}
+              href={item.href}
+              className="panel flex min-h-[112px] flex-col items-center justify-center gap-3 rounded-2xl p-4 text-center text-navy-900 transition hover:-translate-y-0.5 hover:shadow-md"
+            >
+              <Icon className="h-8 w-8 text-[#173c70]" strokeWidth={2.2} />
+              <span className="text-xs font-semibold sm:text-sm">
+                {item.label}
+              </span>
+            </Link>
+          );
+        })}
       </section>
 
-      {/* Checking and savings accounts */}
+      {/* Accounts */}
       <section className="space-y-4">
         <div>
           <h2 className="font-display text-xl font-bold text-navy-950">
@@ -433,7 +462,7 @@ export default function OverviewView() {
           </p>
         </div>
 
-        <div className="grid gap-5 sm:grid-cols-2">
+        <div className="grid gap-4 sm:grid-cols-2">
           {renderAccountCard(
             checkingAccounts[0],
             'Checking Account',
@@ -480,7 +509,7 @@ export default function OverviewView() {
         )}
       </section>
 
-      {/* Sandbox disclosure */}
+      {/* Sandbox disclosure remains visible when applicable */}
       {data.user.isSandbox && (
         <div className="rounded-xl border border-amber-200 bg-amber-50 px-4 py-3 text-xs leading-relaxed text-amber-900">
           Sandbox environment: account balances and transactions shown here
@@ -489,7 +518,10 @@ export default function OverviewView() {
       )}
 
       {/* Account statistics */}
-      <section className="grid gap-4 sm:grid-cols-3">
+      <section
+        id="account-statistics"
+        className="grid scroll-mt-24 gap-4 sm:grid-cols-3"
+      >
         <div className="panel rounded-2xl p-5">
           <p className="text-xs font-bold uppercase tracking-wider text-navy-500">
             {dict.dash.overview.totalCurrent}
@@ -756,123 +788,6 @@ export default function OverviewView() {
           </div>
         )}
       </section>
-
-      {/* Apps menu opened by the centre button */}
-      {appsMenuOpen && (
-        <div
-          className="fixed inset-0 z-[60] flex items-end justify-center bg-black/40 px-4 pb-28 md:hidden"
-          onClick={() => setAppsMenuOpen(false)}
-        >
-          <div
-            className="w-full max-w-md rounded-3xl bg-white p-5 shadow-2xl"
-            onClick={(event) => event.stopPropagation()}
-          >
-            <div className="mb-5 flex items-center justify-between">
-              <h2 className="font-display text-xl font-bold text-navy-950">
-                All Services
-              </h2>
-
-              <button
-                type="button"
-                onClick={() => setAppsMenuOpen(false)}
-                aria-label="Close apps menu"
-                className="rounded-full bg-navy-50 p-2 text-navy-800"
-              >
-                <X className="h-5 w-5" />
-              </button>
-            </div>
-
-            <div className="grid grid-cols-2 gap-3">
-              {quickLinks.map((item) => (
-                <Link
-                  key={item.href}
-                  href={item.href}
-                  onClick={() => setAppsMenuOpen(false)}
-                  className="flex items-center gap-3 rounded-2xl bg-navy-50 p-4 text-sm font-semibold text-navy-900"
-                >
-                  <item.icon className="h-5 w-5 text-[#b58a36]" />
-                  {item.label}
-                </Link>
-              ))}
-
-              <Link
-                href="/dashboard/transactions"
-                onClick={() => setAppsMenuOpen(false)}
-                className="flex items-center gap-3 rounded-2xl bg-navy-50 p-4 text-sm font-semibold text-navy-900"
-              >
-                <ChartNoAxesColumn className="h-5 w-5 text-[#b58a36]" />
-                Statistics
-              </Link>
-
-              <Link
-                href="/dashboard/profile"
-                onClick={() => setAppsMenuOpen(false)}
-                className="flex items-center gap-3 rounded-2xl bg-navy-50 p-4 text-sm font-semibold text-navy-900"
-              >
-                <UserRound className="h-5 w-5 text-[#b58a36]" />
-                Profile
-              </Link>
-            </div>
-          </div>
-        </div>
-      )}
-
-      {/* Full-width premium bottom navigation */}
-      <nav
-        aria-label="Main navigation"
-        className="fixed bottom-0 left-0 right-0 z-50 rounded-t-[34px] bg-[#071d3d] px-3 pt-5 pb-[max(env(safe-area-inset-bottom),12px)] text-white shadow-[0_-8px_25px_rgba(7,29,61,0.2)] md:hidden"
-      >
-        <div className="mx-auto flex w-full max-w-xl items-end justify-between">
-
-          <Link
-            href="/dashboard"
-            className="flex flex-1 flex-col items-center gap-1 text-[#e2b64f]"
-          >
-            <Home className="h-8 w-8" />
-            <span className="text-sm font-semibold">Home</span>
-            <span className="mt-2 h-1 w-full max-w-[72px] rounded-full bg-[#e2b64f]" />
-          </Link>
-
-          <Link
-            href="/dashboard/transactions"
-            className="flex flex-1 flex-col items-center gap-1 text-white"
-          >
-            <ChartNoAxesColumn className="h-8 w-8" />
-            <span className="text-sm font-semibold">Stats</span>
-          </Link>
-
-          <button
-            type="button"
-            onClick={() => setAppsMenuOpen((open) => !open)}
-            aria-label="Open apps menu"
-            aria-expanded={appsMenuOpen}
-            className="-mt-10 flex h-[82px] w-[82px] shrink-0 items-center justify-center rounded-full border-[6px] border-[#071d3d] bg-[#e2b64f] text-[#071d3d] shadow-lg"
-          >
-            {appsMenuOpen ? (
-              <X className="h-10 w-10" />
-            ) : (
-              <Grid2X2 className="h-10 w-10" />
-            )}
-          </button>
-
-          <Link
-            href="/dashboard/cards"
-            className="flex flex-1 flex-col items-center gap-1 text-white"
-          >
-            <CreditCard className="h-8 w-8" />
-            <span className="text-sm font-semibold">Cards</span>
-          </Link>
-
-          <Link
-            href="/dashboard/profile"
-            className="flex flex-1 flex-col items-center gap-1 text-white"
-          >
-            <UserRound className="h-8 w-8" />
-            <span className="text-sm font-semibold">Profile</span>
-          </Link>
-
-        </div>
-      </nav>
     </div>
   );
 }
