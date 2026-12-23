@@ -583,7 +583,7 @@
       "archive": "Archive Beneficiary",
       "liveNote": "External beneficiaries must be verified by an authorized provider before external payment processing.",
       "empty": "No beneficiaries have been saved yet."
-    },
+  },
  "stmt": {
   "title": "Financial Statements",
   "sub": "Generate detailed PDF and CSV statements directly from your records",
@@ -597,9 +597,8 @@
   "csv": "Export CSV Statement",
   "reconciled": "Reconciled",
   "watermark": "ACCOUNT STATEMENT — REAL FUNDS"
-},
-    },
-    "notif": {
+ },
+ "notif": {
       "title": "Notifications & Updates",
       "all": "All Notifications",
       "unread": "Unread",
