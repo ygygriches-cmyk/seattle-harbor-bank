@@ -198,33 +198,6 @@ export function DashboardShell({ children }: { children: ReactNode }) {
     </div>
   );
 
-  const bottomItems = [
-    {
-      href: '/dashboard',
-      label: 'Home',
-      icon: Home,
-      exact: true,
-    },
-    {
-      href: '/dashboard#account-statistics',
-      label: 'Stats',
-      icon: BarChart3,
-      exact: false,
-    },
-    {
-      href: '/dashboard/cards',
-      label: 'Cards',
-      icon: CreditCard,
-      exact: false,
-    },
-    {
-      href: '/dashboard/profile',
-      label: 'Profile',
-      icon: UserCircle,
-      exact: false,
-    },
-  ];
-
   return (
     <div className="min-h-screen bg-[#f7f6f2] text-navy-950">
       {/* Desktop sidebar */}
@@ -273,9 +246,10 @@ export function DashboardShell({ children }: { children: ReactNode }) {
       )}
 
       <div className="lg:ps-64">
-        {/* Single shared header */}
+        {/* Dashboard header */}
         <header className="sticky top-0 z-20 border-b border-navy-100 bg-white/95 backdrop-blur">
           <div className="flex min-h-16 items-center justify-between gap-3 px-4 py-3 sm:px-6 lg:px-8">
+            {/* Left: menu */}
             <button
               type="button"
               data-testid="dashboard-menu-btn"
@@ -288,14 +262,14 @@ export function DashboardShell({ children }: { children: ReactNode }) {
               <Menu className="h-5 w-5" aria-hidden="true" />
             </button>
 
-            <div className="flex min-w-0 items-center gap-2">
+            {/* Right: language, notification and profile */}
+            <div className="flex min-w-0 items-center gap-2 sm:gap-3">
               <LanguageCountryPickers compact />
 
-              {/* The only notification button in the dashboard header */}
               <Link
                 href="/dashboard/notifications"
                 aria-label={dict.dash.nav.notifications}
-                className="relative inline-flex h-11 w-11 shrink-0 items-center justify-center rounded-xl border border-navy-200 bg-white text-navy-800 hover:bg-navy-50"
+                className="relative inline-flex h-10 w-10 shrink-0 items-center justify-center rounded-xl border border-navy-200 bg-white text-navy-800 hover:bg-navy-50"
               >
                 <Bell className="h-5 w-5" aria-hidden="true" />
 
@@ -305,10 +279,29 @@ export function DashboardShell({ children }: { children: ReactNode }) {
                   </span>
                 )}
               </Link>
+
+              <Link
+                href="/dashboard/profile"
+                aria-label="View profile"
+                className="flex h-10 w-10 shrink-0 items-center justify-center overflow-hidden rounded-full border border-navy-200 bg-navy-50 text-navy-700 transition hover:border-gold-500 hover:bg-navy-100"
+              >
+                {userInfo?.avatarAssetId ? (
+                  <img
+                    src={`/api/assets/${encodeURIComponent(userInfo.avatarAssetId)}`}
+                    alt=""
+                    className="h-full w-full object-cover"
+                  />
+                ) : (
+                  <UserCircle
+                    className="h-6 w-6"
+                    aria-hidden="true"
+                  />
+                )}
+              </Link>
             </div>
           </div>
 
-          {/* Keep the sandbox disclosure visible when applicable */}
+          {/* Sandbox disclosure */}
           {userInfo?.isSandbox && (
             <div
               className="border-t border-gold-300 bg-gold-100/70 px-4 py-2.5 sm:px-6 lg:px-8"
