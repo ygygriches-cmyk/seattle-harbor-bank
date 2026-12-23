@@ -299,26 +299,7 @@ useEffect(() => {
 
                   <div className="mt-4 flex items-center gap-2 text-xs font-semibold text-emerald-700">
                     <ShieldCheck className="h-4 w-4" />
-                    Published customer feedback
-                  </div>
-                </div>
-              </article>
-            ))}
-          </div>
-        ) : (
-          <div className="mx-auto mt-14 max-w-2xl rounded-3xl border border-dashed border-navy-200 bg-[#faf9f6] px-7 py-12 text-center">
-            <Quote className="mx-auto h-10 w-10 text-gold-500" />
-
-            <h3 className="mt-5 font-display text-xl font-bold text-navy-950">
-              Customer stories
-            </h3>
-
-            <p className="mx-auto mt-3 max-w-md text-sm leading-relaxed text-navy-600">
-              Customer feedback will appear here once genuine reviews have
-              been submitted and published.
-            </p>
-          </div>
-        )}
+                    
 
       </div>
     </section>
