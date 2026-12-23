@@ -37,7 +37,7 @@ export const GET = apiRoute(async (req) => {
   const spendingMap = new Map<string, bigint>();
   const thisMonthStart = new Date(Date.UTC(now.getUTCFullYear(), now.getUTCMonth(), 1));
   let recentCount = 0;
-  const recent = lines.slice(0, 8);
+  const recent = lines.slice(0, 20);
 
   for (const line of lines) {
     const stamp = line.journalEntry.postedAt || line.createdAt;
