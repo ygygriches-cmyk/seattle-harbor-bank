@@ -653,7 +653,7 @@ export default function HomeView() {
             </h2>
 
             <p className="mt-4 text-base leading-relaxed text-white/70">
-              A snapshot of the platform's stated service goals and operating information.
+              A snapshot of the platform service goals and available features.
             </p>
           </Reveal>
 
