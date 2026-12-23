@@ -166,20 +166,11 @@ type PublicTestimonial = {
   locationLabel?: string;
 };
 
+
 export function TrustSection() {
   const { dict } = useApp();
   const [items, setItems] = useState<PublicTestimonial[]>([]);
-const [activeIndex, setActiveIndex] = useState(0);
 
-useEffect(() => {
-  if (items.length <= 1) return;
-
-  const timer = window.setInterval(() => {
-    setActiveIndex((current) => (current + 1) % items.length);
-  }, 5000);
-
-  return () => window.clearInterval(timer);
-}, [items.length]);
   useEffect(() => {
     let active = true;
 
@@ -201,13 +192,12 @@ useEffect(() => {
   return (
     <section className="relative overflow-hidden bg-white py-20 sm:py-28">
       <div className="container-harbor">
-
         <div className="mx-auto max-w-3xl text-center">
           <span className="badge bg-gold-100 text-gold-800">
             CUSTOMER EXPERIENCES
           </span>
 
-          <h2 className="mt-5 font-display text-3xl font-bold tracking-tight text-navy-950 sm:text-5xl">
+          <h2 className="mt-5 text-3xl font-bold tracking-tight text-navy-950">
             {dict.home.trust.title}
           </h2>
 
@@ -218,94 +208,73 @@ useEffect(() => {
           </p>
         </div>
 
-      
-{items.length > 0 && activeItem ? (
-  <div className="mt-14 mx-auto max-w-3xl">
-    <article
-      key={activeItem.id}
-      className="panel card-premium rounded-3xl p-8 sm:p-10 text-center transition-all duration-500"
-    >
-      <div className="flex justify-center mb-5">
-        <Quote className="h-9 w-9 text-gold-500" />
-      </div>
+        {items.length > 0 ? (
+          <div className="mt-14 grid gap-6 md:grid-cols-2 lg:grid-cols-3">
+            {items.map((item) => (
+              <article
+                key={item.id}
+                className="panel card-premium rounded-3xl p-7"
+              >
+                <div className="mb-5 flex justify-center">
+                  <Quote className="h-9 w-9 text-gold-500" />
+                </div>
 
-      <div className="flex justify-center gap-1 mb-6">
-        {Array.from({ length: 5 }, (_, i) => (
-          <span
-            key={i}
-            className={
-              i < Math.max(0, Math.min(5, activeItem.rating ?? 5))
-                ? 'text-gold-500'
-                : 'text-navy-200'
-            }
-          >
-            ★
-          </span>
-        ))}
-      </div>
+                <div className="mb-5 flex justify-center gap-1">
+                  {Array.from({ length: 5 }, (_, index) => (
+                    <span
+                      key={index}
+                      className={
+                        index < Math.max(0, Math.min(5, item.rating ?? 5))
+                          ? 'text-gold-500'
+                          : 'text-navy-200'
+                      }
+                    >
+                      ★
+                    </span>
+                  ))}
+                </div>
 
-      <blockquote className="text-lg sm:text-xl leading-8 text-navy-800">
-        {activeItem.quote}
-      </blockquote>
+                <blockquote className="text-center text-base leading-8 text-navy-800">
+                  “{item.quote}”
+                </blockquote>
 
-      <div className="mt-8 border-t border-navy-100 pt-6">
-        <p className="font-bold text-navy-950">
-          {activeItem.authorName}
-        </p>
+                <div className="mt-7 border-t border-navy-100 pt-5 text-center">
+                  <p className="font-bold text-navy-950">
+                    {item.authorName}
+                  </p>
 
-        {activeItem.locationLabel && (
-          <p className="mt-1 text-xs font-medium text-navy-500">
-            {activeItem.locationLabel}
-          </p>
+                  {item.locationLabel && (
+                    <p className="mt-1 text-xs text-navy-500">
+                      {item.locationLabel}
+                    </p>
+                  )}
+                </div>
+              </article>
+            ))}
+          </div>
+        ) : (
+          <div className="mx-auto mt-14 max-w-2xl rounded-3xl border border-dashed border-navy-200 p-8 text-center">
+            <Quote className="mx-auto h-10 w-10 text-gold-500" />
+
+            <h3 className="mt-5 text-xl font-bold text-navy-950">
+              Customer stories
+            </h3>
+
+            <p className="mx-auto mt-3 max-w-md text-sm leading-relaxed text-navy-600">
+              Customer feedback will appear here once genuine reviews have
+              been submitted and approved for publication.
+            </p>
+          </div>
         )}
 
-        <div className="mt-4 flex items-center justify-center gap-2 text-xs font-semibold text-emerald-700">
+        <div className="mt-8 flex items-center justify-center gap-2 text-xs font-semibold text-navy-600">
           <ShieldCheck className="h-4 w-4" />
           Published customer feedback
         </div>
       </div>
-    </article>
-
-    <div className="mt-6 flex justify-center gap-2">
-      {items.map((item, index) => (
-        <button
-          key={item.id}
-          type="button"
-          onClick={() => setActiveIndex(index)}
-          aria-label={`Show testimonial ${index + 1}`}
-          className={`h-2.5 rounded-full transition-all ${
-            index === activeIndex
-              ? 'w-7 bg-gold-500'
-              : 'w-2.5 bg-navy-200'
-          }`}
-        />
-      ))}
-    </div>
-  </div>
-) : (
-  <div className="mx-auto mt-14 max-w-2xl rounded-3xl border border-dashed border-navy-200 p-8 text-center">
-    <Quote className="mx-auto h-10 w-10 text-gold-500" />
-
-    <h3 className="mt-5 text-xl font-bold text-navy-950">
-      Customer stories
-    </h3>
-
-    <p className="mx-auto mt-3 max-w-md text-sm leading-relaxed text-navy-600">
-      Customer feedback will appear here once genuine reviews have been submitted and published.
-    </p>
-  </div>
-)}
-
-
-                  <div className="mt-4 flex items-center gap-2 text-xs font-semibold text-emerald-700">
-                    <ShieldCheck className="h-4 w-4" />
-                    
-
-      </div>
     </section>
   );
 }
-
 
 export function FaqSection() {
   const { dict } = useApp();
