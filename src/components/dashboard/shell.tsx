@@ -1,6 +1,4 @@
-
 'use client';
-
 import {
   useCallback,
   useEffect,
@@ -32,12 +30,10 @@ import {
   BarChart3,
   Home,
 } from 'lucide-react';
-
 import { BrandLogo } from '@/components/logo';
 import { LanguageCountryPickers } from '@/components/language-country';
 import { useApp } from '@/components/app-provider';
 import { apiFetch } from '@/lib/client-api';
-
 interface ShellUser {
   id?: string;
   fullName?: string;
@@ -46,7 +42,6 @@ interface ShellUser {
   avatarUrl?: string | null;
   timezone?: string;
 }
-
 export function DashboardShell({
   children,
 }: {
@@ -55,90 +50,72 @@ export function DashboardShell({
   const { dict } = useApp();
   const pathname = usePathname();
   const router = useRouter();
-
   const [mobileOpen, setMobileOpen] = useState(false);
   const [userInfo, setUserInfo] = useState<ShellUser | null>(null);
   const [unread, setUnread] = useState(0);
   const [avatarFailed, setAvatarFailed] = useState(false);
-
+  // Correct profile photo API endpoint.
   const avatarSrc = userInfo?.avatarUrl
     ? userInfo.avatarUrl
     : userInfo?.avatarAssetId
-      ? `/api/assets/${encodeURIComponent(userInfo.avatarAssetId)}`
+      ? `/api/profile/avatar/${encodeURIComponent(userInfo.avatarAssetId)}`
       : null;
-
   const initials = (userInfo?.fullName || 'User')
     .trim()
     .split(/\s+/)
     .slice(0, 2)
     .map((part) => part.charAt(0).toUpperCase())
     .join('');
-
   const loadShellInfo = useCallback(async () => {
     try {
       const sess = await apiFetch<{
         authenticated: boolean;
         user?: ShellUser;
       }>('/api/auth/session');
-
       if (!sess.authenticated) {
         window.location.assign('/login');
         return;
       }
-
       setUserInfo(sess.user || null);
       setAvatarFailed(false);
-
       const notif = await apiFetch<{ unreadCount: number }>(
         '/api/notifications',
       );
-
       setUnread(notif.unreadCount || 0);
     } catch {
       // Page-level calls handle expired sessions.
     }
   }, []);
-
   useEffect(() => {
     void loadShellInfo();
   }, [loadShellInfo, pathname]);
-
   useEffect(() => {
     const handler = () => {
       void loadShellInfo();
     };
-
     window.addEventListener('shb:shell-refresh', handler);
-
     return () => {
       window.removeEventListener('shb:shell-refresh', handler);
     };
   }, [loadShellInfo]);
-
   useEffect(() => {
     setMobileOpen(false);
   }, [pathname]);
-
   useEffect(() => {
     if (!mobileOpen) return;
-
     const previousOverflow = document.body.style.overflow;
     document.body.style.overflow = 'hidden';
-
     const onKey = (event: KeyboardEvent) => {
       if (event.key === 'Escape') {
         setMobileOpen(false);
       }
     };
-
     window.addEventListener('keydown', onKey);
-
     return () => {
       document.body.style.overflow = previousOverflow;
       window.removeEventListener('keydown', onKey);
     };
   }, [mobileOpen]);
-
   function goBack() {
     if (window.history.length > 1) {
       router.back();
@@ -146,7 +123,6 @@ export function DashboardShell({
       router.push('/dashboard');
     }
   }
-
   async function logout() {
     try {
       await apiFetch('/api/auth/logout', {
@@ -156,10 +132,8 @@ export function DashboardShell({
     } catch {
       // Continue if the session has already expired.
     }
-
     window.location.assign('/');
   }
-
   const items = [
     {
       href: '/dashboard',
@@ -233,13 +207,11 @@ export function DashboardShell({
       icon: LifeBuoy,
     },
   ];
-
   const navContent = (onNavigate?: () => void) => (
     <div className="flex h-full flex-col">
       <div className="border-b border-navy-100 px-5 py-5">
         <BrandLogo />
       </div>
-
       <nav
         aria-label={dict.dash.nav.overview}
         className="flex-1 space-y-1 overflow-y-auto px-3 py-4"
@@ -248,9 +220,7 @@ export function DashboardShell({
           const active = item.exact
             ? pathname === item.href
             : pathname.startsWith(item.href);
-
           const Icon = item.icon;
-
           return (
             <Link
               key={item.href}
@@ -265,9 +235,7 @@ export function DashboardShell({
                 className="h-4 w-4 shrink-0"
                 aria-hidden="true"
               />
-
               <span className="truncate">{item.label}</span>
-
               {item.href === '/dashboard/notifications' &&
                 unread > 0 && (
                   <span
@@ -284,7 +252,6 @@ export function DashboardShell({
           );
         })}
       </nav>
-
       <div className="border-t border-navy-100 p-3">
         <button
           type="button"
@@ -298,14 +265,12 @@ export function DashboardShell({
       </div>
     </div>
   );
-
   return (
     <div className="min-h-screen bg-[#f7f6f2] text-navy-950">
       {/* Desktop sidebar */}
       <aside className="fixed inset-y-0 start-0 z-30 hidden w-64 border-e border-navy-100 bg-white lg:block">
         {navContent()}
       </aside>
-
       {/* Mobile navigation drawer */}
       {mobileOpen && (
         <div className="fixed inset-0 z-[60] lg:hidden">
@@ -315,7 +280,6 @@ export function DashboardShell({
             onClick={() => setMobileOpen(false)}
             aria-label={dict.common.close}
           />
-
           <div
             id="dashboard-mobile-nav"
             data-testid="dashboard-mobile-nav"
@@ -328,7 +292,6 @@ export function DashboardShell({
               <span className="text-sm font-bold text-navy-900">
                 Menu
               </span>
-
               <button
                 type="button"
                 onClick={() => setMobileOpen(false)}
@@ -338,14 +301,12 @@ export function DashboardShell({
                 <X className="h-5 w-5" />
               </button>
             </div>
-
             <div className="flex-1 overflow-y-auto">
               {navContent(() => setMobileOpen(false))}
             </div>
           </div>
         </div>
       )}
-
       <div className="lg:ps-64">
         {/* Shared dashboard header */}
         <header className="sticky top-0 z-20 border-b border-navy-100 bg-white/95 backdrop-blur">
@@ -365,7 +326,6 @@ export function DashboardShell({
                   />
                 </button>
               )}
-
               <button
                 type="button"
                 data-testid="dashboard-menu-btn"
@@ -378,25 +338,22 @@ export function DashboardShell({
                 <Menu className="h-5 w-5" />
               </button>
             </div>
-
             {/* Language, notifications and profile */}
             <div className="flex min-w-0 items-center gap-2 sm:gap-3">
               <LanguageCountryPickers compact />
-
               <Link
                 href="/dashboard/notifications"
                 aria-label={dict.dash.nav.notifications}
                 className="relative inline-flex h-10 w-10 shrink-0 items-center justify-center rounded-xl border border-navy-200 bg-white text-navy-800 hover:bg-navy-50"
               >
                 <Bell className="h-5 w-5" />
-
                 {unread > 0 && (
                   <span className="absolute -end-1 -top-1 flex h-5 min-w-5 items-center justify-center rounded-full bg-gold-500 px-1 text-[10px] font-bold text-navy-950">
                     {unread}
                   </span>
                 )}
               </Link>
-
+              {/* Profile photo */}
               <Link
                 href="/dashboard/profile"
                 aria-label="View profile"
@@ -421,7 +378,6 @@ export function DashboardShell({
               </Link>
             </div>
           </div>
-
           {/* Sandbox disclosure */}
           {userInfo?.isSandbox && (
             <div
@@ -434,7 +390,6 @@ export function DashboardShell({
             </div>
           )}
         </header>
-
         <main
           id="main-content"
           className="px-4 pb-28 pt-6 sm:px-6 sm:pb-32 sm:pt-8 lg:px-8 lg:pb-8"
@@ -444,7 +399,6 @@ export function DashboardShell({
           </div>
         </main>
       </div>
-
       {/* Fixed mobile bottom navigation */}
       <nav
         aria-label="Main navigation"
@@ -467,12 +421,10 @@ export function DashboardShell({
           >
             <Home className="h-7 w-7" strokeWidth={2.5} />
             <span className="text-[11px] font-semibold">Home</span>
-
             {pathname === '/dashboard' && (
               <span className="absolute bottom-1 h-1 w-4/5 rounded-full bg-[#e7b84f]" />
             )}
           </Link>
-
           <Link
             href="/dashboard#account-statistics"
             className="flex h-full flex-col items-center justify-center gap-1 text-white"
@@ -480,7 +432,6 @@ export function DashboardShell({
             <BarChart3 className="h-7 w-7" strokeWidth={2.5} />
             <span className="text-[11px] font-semibold">Stats</span>
           </Link>
-
           <div className="relative flex h-full items-center justify-center">
             <button
               type="button"
@@ -492,7 +443,6 @@ export function DashboardShell({
               <Grid2X2 className="h-8 w-8" strokeWidth={3} />
             </button>
           </div>
-
           <Link
             href="/dashboard/cards"
             aria-current={
@@ -509,7 +459,6 @@ export function DashboardShell({
             <CreditCard className="h-7 w-7" strokeWidth={2.5} />
             <span className="text-[11px] font-semibold">Cards</span>
           </Link>
-
           <Link
             href="/dashboard/profile"
             aria-current={
