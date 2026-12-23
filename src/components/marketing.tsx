@@ -158,7 +158,11 @@ export function MetricsAndTargetsSection() {
     </section>
   );
 }
-
+type PublicTestimonial = {
+  id: string;
+  authorName: string;
+  [key: string]: any;
+};
 
 export function TrustSection() {
   const { dict } = useApp();
