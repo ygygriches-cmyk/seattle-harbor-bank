@@ -1,7 +1,12 @@
 
 'use client';
 
-import { useCallback, useEffect, useState, type ReactNode } from 'react';
+import {
+  useCallback,
+  useEffect,
+  useState,
+  type ReactNode,
+} from 'react';
 import Link from 'next/link';
 import { usePathname, useRouter } from 'next/navigation';
 import {
@@ -33,30 +38,47 @@ import { LanguageCountryPickers } from '@/components/language-country';
 import { useApp } from '@/components/app-provider';
 import { apiFetch } from '@/lib/client-api';
 
-export function DashboardShell({ children }: { children: ReactNode }) {
+interface ShellUser {
+  id?: string;
+  fullName?: string;
+  isSandbox?: boolean;
+  avatarAssetId?: string | null;
+  avatarUrl?: string | null;
+  timezone?: string;
+}
+
+export function DashboardShell({
+  children,
+}: {
+  children: ReactNode;
+}) {
   const { dict } = useApp();
   const pathname = usePathname();
   const router = useRouter();
 
   const [mobileOpen, setMobileOpen] = useState(false);
-  const [userInfo, setUserInfo] = useState<{
-    fullName?: string;
-    isSandbox?: boolean;
-    avatarAssetId?: string | null;
-    timezone?: string;
-  } | null>(null);
+  const [userInfo, setUserInfo] = useState<ShellUser | null>(null);
   const [unread, setUnread] = useState(0);
+  const [avatarFailed, setAvatarFailed] = useState(false);
+
+  const avatarSrc = userInfo?.avatarUrl
+    ? userInfo.avatarUrl
+    : userInfo?.avatarAssetId
+      ? `/api/assets/${encodeURIComponent(userInfo.avatarAssetId)}`
+      : null;
+
+  const initials = (userInfo?.fullName || 'User')
+    .trim()
+    .split(/\s+/)
+    .slice(0, 2)
+    .map((part) => part.charAt(0).toUpperCase())
+    .join('');
 
   const loadShellInfo = useCallback(async () => {
     try {
       const sess = await apiFetch<{
         authenticated: boolean;
-        user?: {
-          fullName: string;
-          isSandbox: boolean;
-          avatarAssetId?: string | null;
-          timezone?: string;
-        };
+        user?: ShellUser;
       }>('/api/auth/session');
 
       if (!sess.authenticated) {
@@ -65,6 +87,7 @@ export function DashboardShell({ children }: { children: ReactNode }) {
       }
 
       setUserInfo(sess.user || null);
+      setAvatarFailed(false);
 
       const notif = await apiFetch<{ unreadCount: number }>(
         '/api/notifications',
@@ -81,7 +104,9 @@ export function DashboardShell({ children }: { children: ReactNode }) {
   }, [loadShellInfo, pathname]);
 
   useEffect(() => {
-    const handler = () => void loadShellInfo();
+    const handler = () => {
+      void loadShellInfo();
+    };
 
     window.addEventListener('shb:shell-refresh', handler);
 
@@ -101,7 +126,9 @@ export function DashboardShell({ children }: { children: ReactNode }) {
     document.body.style.overflow = 'hidden';
 
     const onKey = (event: KeyboardEvent) => {
-      if (event.key === 'Escape') setMobileOpen(false);
+      if (event.key === 'Escape') {
+        setMobileOpen(false);
+      }
     };
 
     window.addEventListener('keydown', onKey);
@@ -120,23 +147,6 @@ export function DashboardShell({ children }: { children: ReactNode }) {
     }
   }
 
-  const items = [
-    { href: '/dashboard', label: dict.dash.nav.overview, icon: LayoutDashboard, exact: true },
-    { href: '/dashboard/accounts', label: dict.dash.nav.accounts, icon: Landmark },
-    { href: '/dashboard/transactions', label: dict.dash.nav.transactions, icon: ListOrdered },
-    { href: '/dashboard/transfers', label: dict.dash.nav.transfers, icon: ArrowLeftRight },
-    { href: '/dashboard/payments', label: dict.dash.nav.payments, icon: Send },
-    { href: '/dashboard/cards', label: dict.dash.nav.cards, icon: CreditCard },
-    { href: '/dashboard/savings', label: dict.dash.nav.savings, icon: PiggyBank },
-    { href: '/dashboard/beneficiaries', label: dict.dash.nav.beneficiaries, icon: Users },
-    { href: '/dashboard/statements', label: dict.dash.nav.statements, icon: FileText },
-    { href: '/dashboard/notifications', label: dict.dash.nav.notifications, icon: Bell },
-    { href: '/dashboard/profile', label: dict.dash.nav.profile, icon: UserCircle },
-    { href: '/dashboard/security', label: dict.dash.nav.security, icon: ShieldCheck },
-    { href: '/dashboard/loans', label: dict.dash.nav.loan, icon: Banknote },
-    { href: '/dashboard/support', label: dict.dash.nav.support, icon: LifeBuoy },
-  ];
-
   async function logout() {
     try {
       await apiFetch('/api/auth/logout', {
@@ -149,6 +159,80 @@ export function DashboardShell({ children }: { children: ReactNode }) {
 
     window.location.assign('/');
   }
+
+  const items = [
+    {
+      href: '/dashboard',
+      label: dict.dash.nav.overview,
+      icon: LayoutDashboard,
+      exact: true,
+    },
+    {
+      href: '/dashboard/accounts',
+      label: dict.dash.nav.accounts,
+      icon: Landmark,
+    },
+    {
+      href: '/dashboard/transactions',
+      label: dict.dash.nav.transactions,
+      icon: ListOrdered,
+    },
+    {
+      href: '/dashboard/transfers',
+      label: dict.dash.nav.transfers,
+      icon: ArrowLeftRight,
+    },
+    {
+      href: '/dashboard/payments',
+      label: dict.dash.nav.payments,
+      icon: Send,
+    },
+    {
+      href: '/dashboard/cards',
+      label: dict.dash.nav.cards,
+      icon: CreditCard,
+    },
+    {
+      href: '/dashboard/savings',
+      label: dict.dash.nav.savings,
+      icon: PiggyBank,
+    },
+    {
+      href: '/dashboard/beneficiaries',
+      label: dict.dash.nav.beneficiaries,
+      icon: Users,
+    },
+    {
+      href: '/dashboard/statements',
+      label: dict.dash.nav.statements,
+      icon: FileText,
+    },
+    {
+      href: '/dashboard/notifications',
+      label: dict.dash.nav.notifications,
+      icon: Bell,
+    },
+    {
+      href: '/dashboard/profile',
+      label: dict.dash.nav.profile,
+      icon: UserCircle,
+    },
+    {
+      href: '/dashboard/security',
+      label: dict.dash.nav.security,
+      icon: ShieldCheck,
+    },
+    {
+      href: '/dashboard/loans',
+      label: dict.dash.nav.loan,
+      icon: Banknote,
+    },
+    {
+      href: '/dashboard/support',
+      label: dict.dash.nav.support,
+      icon: LifeBuoy,
+    },
+  ];
 
   const navContent = (onNavigate?: () => void) => (
     <div className="flex h-full flex-col">
@@ -172,23 +256,30 @@ export function DashboardShell({ children }: { children: ReactNode }) {
               key={item.href}
               href={item.href}
               onClick={onNavigate}
-              className={`nav-link ${active ? 'nav-link-active' : ''}`}
+              className={`nav-link ${
+                active ? 'nav-link-active' : ''
+              }`}
               aria-current={active ? 'page' : undefined}
             >
-              <Icon className="h-4 w-4 shrink-0" aria-hidden="true" />
+              <Icon
+                className="h-4 w-4 shrink-0"
+                aria-hidden="true"
+              />
+
               <span className="truncate">{item.label}</span>
 
-              {item.href === '/dashboard/notifications' && unread > 0 && (
-                <span
-                  className={`ms-auto rounded-full px-2 py-0.5 text-[10px] font-bold ${
-                    active
-                      ? 'bg-gold-400 text-navy-950'
-                      : 'bg-gold-100 text-gold-800'
-                  }`}
-                >
-                  {unread}
-                </span>
-              )}
+              {item.href === '/dashboard/notifications' &&
+                unread > 0 && (
+                  <span
+                    className={`ms-auto rounded-full px-2 py-0.5 text-[10px] font-bold ${
+                      active
+                        ? 'bg-gold-400 text-navy-950'
+                        : 'bg-gold-100 text-gold-800'
+                    }`}
+                  >
+                    {unread}
+                  </span>
+                )}
             </Link>
           );
         })}
@@ -201,7 +292,7 @@ export function DashboardShell({ children }: { children: ReactNode }) {
           className="nav-link w-full text-start"
           data-testid="dashboard-logout"
         >
-          <LogOut className="h-4 w-4 shrink-0" aria-hidden="true" />
+          <LogOut className="h-4 w-4 shrink-0" />
           <span>{dict.dash.nav.logout}</span>
         </button>
       </div>
@@ -256,11 +347,10 @@ export function DashboardShell({ children }: { children: ReactNode }) {
       )}
 
       <div className="lg:ps-64">
-        {/* Dashboard header */}
+        {/* Shared dashboard header */}
         <header className="sticky top-0 z-20 border-b border-navy-100 bg-white/95 backdrop-blur">
           <div className="flex min-h-16 items-center justify-between gap-3 px-4 py-3 sm:px-6 lg:px-8">
-
-            {/* Left: Back and Menu */}
+            {/* Back and menu */}
             <div className="flex shrink-0 items-center gap-2">
               {pathname !== '/dashboard' && (
                 <button
@@ -272,7 +362,6 @@ export function DashboardShell({ children }: { children: ReactNode }) {
                   <ChevronLeft
                     className="h-6 w-6"
                     strokeWidth={2.5}
-                    aria-hidden="true"
                   />
                 </button>
               )}
@@ -286,11 +375,11 @@ export function DashboardShell({ children }: { children: ReactNode }) {
                 onClick={() => setMobileOpen(true)}
                 className="inline-flex h-11 w-11 shrink-0 items-center justify-center rounded-xl border border-navy-200 bg-white text-navy-900 hover:bg-navy-50"
               >
-                <Menu className="h-5 w-5" aria-hidden="true" />
+                <Menu className="h-5 w-5" />
               </button>
             </div>
 
-            {/* Right: Language, notification and profile */}
+            {/* Language, notifications and profile */}
             <div className="flex min-w-0 items-center gap-2 sm:gap-3">
               <LanguageCountryPickers compact />
 
@@ -299,7 +388,7 @@ export function DashboardShell({ children }: { children: ReactNode }) {
                 aria-label={dict.dash.nav.notifications}
                 className="relative inline-flex h-10 w-10 shrink-0 items-center justify-center rounded-xl border border-navy-200 bg-white text-navy-800 hover:bg-navy-50"
               >
-                <Bell className="h-5 w-5" aria-hidden="true" />
+                <Bell className="h-5 w-5" />
 
                 {unread > 0 && (
                   <span className="absolute -end-1 -top-1 flex h-5 min-w-5 items-center justify-center rounded-full bg-gold-500 px-1 text-[10px] font-bold text-navy-950">
@@ -311,19 +400,23 @@ export function DashboardShell({ children }: { children: ReactNode }) {
               <Link
                 href="/dashboard/profile"
                 aria-label="View profile"
+                title={userInfo?.fullName || 'Profile'}
                 className="flex h-10 w-10 shrink-0 items-center justify-center overflow-hidden rounded-full border border-navy-200 bg-navy-50 text-navy-700 transition hover:border-gold-500 hover:bg-navy-100"
               >
-                {userInfo?.avatarAssetId ? (
+                {avatarSrc && !avatarFailed ? (
                   <img
-                    src={`/api/assets/${encodeURIComponent(userInfo.avatarAssetId)}`}
-                    alt=""
+                    key={avatarSrc}
+                    src={avatarSrc}
+                    alt="Profile"
                     className="h-full w-full object-cover"
+                    onError={() => setAvatarFailed(true)}
                   />
                 ) : (
-                  <UserCircle
-                    className="h-6 w-6"
-                    aria-hidden="true"
-                  />
+                  <span className="flex h-full w-full items-center justify-center text-sm font-bold">
+                    {initials || (
+                      <UserCircle className="h-6 w-6" />
+                    )}
+                  </span>
                 )}
               </Link>
             </div>
@@ -361,10 +454,11 @@ export function DashboardShell({ children }: { children: ReactNode }) {
         }}
       >
         <div className="relative mx-auto grid h-[76px] max-w-2xl grid-cols-5 items-center px-2">
-          {/* Home */}
           <Link
             href="/dashboard"
-            aria-current={pathname === '/dashboard' ? 'page' : undefined}
+            aria-current={
+              pathname === '/dashboard' ? 'page' : undefined
+            }
             className={`relative flex h-full flex-col items-center justify-center gap-1 ${
               pathname === '/dashboard'
                 ? 'text-[#e7b84f]'
@@ -373,12 +467,12 @@ export function DashboardShell({ children }: { children: ReactNode }) {
           >
             <Home className="h-7 w-7" strokeWidth={2.5} />
             <span className="text-[11px] font-semibold">Home</span>
+
             {pathname === '/dashboard' && (
               <span className="absolute bottom-1 h-1 w-4/5 rounded-full bg-[#e7b84f]" />
             )}
           </Link>
 
-          {/* Stats */}
           <Link
             href="/dashboard#account-statistics"
             className="flex h-full flex-col items-center justify-center gap-1 text-white"
@@ -387,7 +481,6 @@ export function DashboardShell({ children }: { children: ReactNode }) {
             <span className="text-[11px] font-semibold">Stats</span>
           </Link>
 
-          {/* Central menu button */}
           <div className="relative flex h-full items-center justify-center">
             <button
               type="button"
@@ -400,10 +493,13 @@ export function DashboardShell({ children }: { children: ReactNode }) {
             </button>
           </div>
 
-          {/* Cards */}
           <Link
             href="/dashboard/cards"
-            aria-current={pathname.startsWith('/dashboard/cards') ? 'page' : undefined}
+            aria-current={
+              pathname.startsWith('/dashboard/cards')
+                ? 'page'
+                : undefined
+            }
             className={`flex h-full flex-col items-center justify-center gap-1 ${
               pathname.startsWith('/dashboard/cards')
                 ? 'text-[#e7b84f]'
@@ -414,10 +510,13 @@ export function DashboardShell({ children }: { children: ReactNode }) {
             <span className="text-[11px] font-semibold">Cards</span>
           </Link>
 
-          {/* Profile */}
           <Link
             href="/dashboard/profile"
-            aria-current={pathname.startsWith('/dashboard/profile') ? 'page' : undefined}
+            aria-current={
+              pathname.startsWith('/dashboard/profile')
+                ? 'page'
+                : undefined
+            }
             className={`flex h-full flex-col items-center justify-center gap-1 ${
               pathname.startsWith('/dashboard/profile')
                 ? 'text-[#e7b84f]'
