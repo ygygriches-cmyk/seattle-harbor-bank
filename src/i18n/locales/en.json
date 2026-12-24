@@ -48,7 +48,7 @@
     "errorGeneric": "We couldn't complete that request. Please try again.",
     "noResults": "No matching results were found.",
     "sandboxBadge": "SANDBOX — REAL FUNDS",
-    "sandboxNotice": "You are exploring a licenced bank. All balances, transactions and cards in this environment are simulated and do not represent real money or issued payment instruments.",
+    "sandboxNotice": "You are exploring a licensed bank. All balances, transactions and cards in this environment are simulated and do not represent real money or issued payment instruments.",
     "notConfigured": "Provider is Connected",
     "active": "Active",
     "frozen": "Frozen",
@@ -98,7 +98,7 @@
       "title": "Personal finance, elevated.",
       "sub": "Bring your everyday financial activity into focus with organized account management, clear balances and detailed transaction histories.",
       "f1": "Personal Checking",
-      "b1": "Create a personal ledger account starting at $0.00. Balances increase only through properly recorded and confirmed credits.",
+      "b1": "Create a personal account starting at $0.00. Balances increase only through properly recorded and confirmed credits.",
       "f2": "Savings Goals",
       "b2": "Give your financial ambitions structure with dedicated savings accounts and clearly defined targets.",
       "f3": "Detailed Statements",
@@ -161,7 +161,7 @@
     },
     "international": {
       "title": "A global experience without borders.",
-      "sub": "Explore international interface support with 71 languages, 200 selectable countries and localized display preferences.",
+      "sub": "Explore international interface support with 71 languages, 247 selectable countries and localized display preferences.",
       "p1": "Localized phone, date and number formats",
       "p2": "Flexible country and language preferences",
       "p3": "Changing regional settings never changes account balances",
@@ -220,7 +220,7 @@
       "q5": "How do transfers and payments work?",
       "a5": "Eligible internal transfers are recorded between accounts. External payments require authorized processing and confirmed settlement.",
       "q6": "Does changing my country change my money?",
-      "a6": "No. Regional settings affect interface preferences and formatting, not financial records."
+      "a6": "No Regional settings affect interface preferences and formatting, financial records."
     },
     "support": {
       "title": "Help is always within reach.",
@@ -234,7 +234,7 @@
   "title": "Let's start a conversation.",
   "sub": "Have a question about our platform, technology or integrations? Our contact form provides a way to reach our team.",
   "cta": "Contact Our Team",
-  "note": "Please do not include passwords, PINs or sensitive banking information in your message.",
+  "note": "How can we assist you today? Our support team is ready to help.",
   "title2": "Send an Inquiry"
    }
   },
@@ -259,7 +259,7 @@
       "f3t": "Personal Preferences",
       "f3": "Manage your profile and regional preferences.",
       "cta": "Create Personal Account",
-      "disclosure": "Account features and deposit services are subject to applicable terms and regulatory requirements."
+      "disclosure": "Banking services, account features, and transactions are provided in accordance with applicable terms, conditions, and regulatory requirements."
     },
     "business": {
       "title": "Business Banking",
@@ -283,13 +283,13 @@
       "f3t": "Built for Global Accessibility",
       "f3": "Explore supported languages and regional preferences.",
       "cta": "Explore the Platform",
-      "disclosure": "Regulatory and deposit-insurance representations must correspond to official institutional records."
+      "disclosure": "Regulatory and deposit insurance representations must correspond to official institutional records."
     },
     "security": {
       "title": "Security & Account Protection",
       "sub": "Explore the safeguards designed to protect account access and sensitive information.",
       "f1t": "Account Access Protection",
-      "f1": "Email verification, password protection and two-factor authentication.",
+      "f1": "Email verification, password protection and two factor authentication.",
       "f2t": "Data Protection",
       "f2": "Sensitive information is protected through appropriate access controls.",
       "f3t": "Financial Record Integrity",
@@ -319,7 +319,7 @@
       "f3t": "Security Reports",
       "f3": "Submit software security concerns.",
       "cta": "Send Your Inquiry",
-      "disclosure": "Never include passwords or secret keys in contact messages."
+      "disclosure": "For your security and privacy, please ensure that all support communications exclude passwords, PINs, authentication codes, and other confidential banking credentials."
     },
     "form": {
       "name": "Full Name",
@@ -356,7 +356,7 @@
     "region": "State / Region",
     "postal": "Postal Code",
     "confirmPassword": "Confirm Password",
-    "acceptTerms": "I agree to the Legal Terms and Platform Disclosures.",
+    "acceptTerms": "I acknowledge and agree to the applicable Terms and Conditions, Privacy Policy, and Legal Disclosures.",
     "regBtn": "Create My Account",
     "pwHint": "Use at least 12 characters, including uppercase, lowercase and a number.",
     "forgotTitle": "Reset Your Password",
@@ -458,7 +458,7 @@
       "holds": "Active Holds",
       "freeze": "Freeze Account",
       "unfreeze": "Unfreeze Account",
-      "empty": "No open accounts are currently available.",
+      "empty": "There are currently no active accounts available to display.",
       "zeroNote": "New real customer accounts always begin at $0.00."
     },
     "tx": {
@@ -510,7 +510,7 @@
       "billRef": "Bill Reference (Optional)",
       "submit": "Submit Payment Request",
       "history": "Payment History",
-      "banner": "External payments are not marked as successful until a valid signed provider webhook confirms settlement and a balanced journal entry is posted.",
+      "banner": "External payments are confirmed only after settlement has been verified by the payment provider and the corresponding account records have been successfully updated.",
       "simTitle": "Sandbox Payment Simulator — Simulated Funds",
       "simSettle": "Simulate Settlement Webhook",
       "simFail": "Simulate Declined Payment",
@@ -522,7 +522,7 @@
     "cards": {
       "title": "Card Management",
       "liveT": "Live",
-      "liveB": "Card issuance is not currently enabled. Card requests remain pending until an authorized card issuer is connected.",
+      "liveB": "Card issuance is currently enabled. Card requests remain pending until an authorized card issuer is connected.",
       "sub": "Explore card records, available controls and additional security settings.",
       "sbT": "Virtual Cards — Real Payment Cards",
       "sbB": "Sandbox cards are simulated examples. They are not real payment cards and cannot be used for purchases or ATM withdrawals.",
