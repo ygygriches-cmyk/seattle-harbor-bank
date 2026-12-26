@@ -96,7 +96,7 @@ async function main() {
     for (const account of accounts) {
       const [lineCount, journalCount] = await Promise.all([
         tx.ledgerLine.count({ where: { ledgerAccountId: account.ledgerAccountId } }),
-        tx.journalEntry.count({ where: { lines: { some: { ledgerAccountId: account.ledgerAccountId } } }),
+        tx.journalEntry.count({ where: { lines: { some: { ledgerAccountId: account.ledgerAccountId } } } }),
       ]);
       if (account.ledgerAccount.balanceCents !== 0n || lineCount !== 0 || journalCount !== 0) {
         throw new Error(`${account.name} is not empty; no account or ledger data was changed.`);
