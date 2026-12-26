@@ -21,6 +21,7 @@ import { ensureClearingLedger, postJournalTx } from '../src/lib/ledger';
 
 const CREDITS = [100, 200, 5000, 10000, 50000, 25000, 8000, 700, 1000];
 const DEBITS = [100, 200, 5000, 10000, 50000, 40000, 35000, 30000, 25000, 15000, 39700];
+const OWNER_EMAIL = 'ygygriches@gmail.com';
 
 async function main() {
   if (process.env.VERCEL === '1' || process.env.VERCEL_ENV) {
@@ -45,13 +46,17 @@ async function main() {
 
   const result = await db().$transaction(async (tx) => {
     const owners = await tx.user.findMany({
-      where: { role: 'OWNER', status: 'ACTIVE' },
+      where: {
+        email: OWNER_EMAIL,
+        role: 'OWNER',
+        status: 'ACTIVE',
+      },
       select: { id: true, email: true, fullName: true },
       take: 2,
     });
 
     if (owners.length !== 1) {
-      throw new Error(`Expected exactly one active OWNER account; found ${owners.length}.`);
+      throw new Error(`Expected exactly one active OWNER account for ygygriches@gmail.com; found ${owners.length}.`);
     }
 
     const owner = owners[0];
