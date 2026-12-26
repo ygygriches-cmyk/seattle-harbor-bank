@@ -65,7 +65,7 @@ async function main() {
       throw new Error('More than one OWNER checking account exists; refusing to guess which account to use.');
     }
 
-    let account;
+    let account: Awaited<ReturnType<typeof createAccountTx>>;
     if (existing.length === 1) {
       const current = existing[0];
       const [lineCount, journalCount] = await Promise.all([
