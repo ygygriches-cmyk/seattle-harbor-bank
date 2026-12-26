@@ -185,7 +185,7 @@ async function main() {
           sequence: index + 1,
           accountName: item.account,
         },
-        isSandboxSimulatedTimestamp: new Date(baseTime + (index + 1) * 2.5 * 60 * 60 * 1000),
+        isSandboxSimulatedTimestamp: new Date(baseTime + (index + 1) * 2.5 * 24 * 60 * 60 * 1000),
         lines: isCredit
           ? [
               { ledgerAccountId: clearing.id, direction: 'DEBIT', amountCents },
