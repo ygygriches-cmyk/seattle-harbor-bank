@@ -236,7 +236,6 @@ export default function OverviewView() {
     account: AccountSummary | undefined,
     title: string,
     Icon: typeof Wallet,
-    accountNumber: string,
   ) => {
     if (!account) {
       return (
@@ -291,7 +290,7 @@ export default function OverviewView() {
                 className="mt-2 break-all font-mono text-sm font-bold tracking-wider text-navy-950 sm:text-base"
                 dir="ltr"
               >
-                {isNumberVisible ? accountNumber : '•••• ••••••'}
+                {isNumberVisible ? account.accountNumber : '•••• ••••••'}
               </p>
             </div>
 
@@ -447,14 +446,12 @@ export default function OverviewView() {
             checkingAccounts[0],
             'Checking Account',
             Wallet,
-            '8472916035',
           )}
 
           {renderAccountCard(
             savingsAccounts[0],
             'Savings Account',
             PiggyBank,
-            '6295184072',
           )}
         </div>
 
