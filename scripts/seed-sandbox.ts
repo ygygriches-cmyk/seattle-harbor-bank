@@ -4,11 +4,12 @@
  *
  * Creates ONE isolated sandbox explorer user with simulated balances:
  * $800,000 opening balance
- * + $50,000 credits
- * - $250,000 debits
- * = $600,000 final simulated balance.
+ * + $100,000 across 9 simulated credits
+ * - $250,000 across 11 simulated debits
+ * = $650,000 final simulated balance.
  *
- * Creates 21 non-real ledger postings and 2 non-working test cards.
+ * Creates 21 non-real ledger postings (opening allocation + 20 transactions)
+ * and 2 non-working test cards.
  * Never intentionally modifies an existing customer account.
  * Disabled on Vercel deployments.
  */
