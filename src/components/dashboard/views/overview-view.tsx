@@ -719,7 +719,11 @@ export default function OverviewView() {
               </thead>
 
               <tbody className="divide-y divide-navy-50">
-                {data.recentTransactions.slice(0, 20).map((transaction) => {
+                {transaction.description
+  .replace(/\[SIMULATED\]\s*/gi, '')
+  .replace(/Simulated\s+/gi, '')
+  .replace(/;\s*not real funds/gi, '')
+  .trim()}
                   const isCredit = transaction.direction === 'CREDIT';
 
                   const value = isCredit
