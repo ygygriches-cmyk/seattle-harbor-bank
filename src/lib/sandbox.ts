@@ -11,7 +11,7 @@ import { isSandboxAllowed } from './provider-config';
 
 
 const SANDBOX_SMALL_CREDITS = [
-  100, 200, 5000, 10000, 50000, 15000, 8000, 700, 1000,
+  100, 200, 5000, 10000, 50000, 25000, 8000, 700, 1000,
 ];
 
 const SANDBOX_DEBITS = [
@@ -102,7 +102,7 @@ export async function createSandboxExplorer(input: {
     if (
   sequence.length !== 21 ||
   totalDebitsDollars !== 250000 ||
-  totalNonOpeningCredits !== 50000
+  totalNonOpeningCredits !== 100000
 ) {
       throw new Error('Sandbox ledger fixture invariant violated.');
     }
