@@ -732,9 +732,11 @@ export default function OverviewView() {
 
                   return (
                     <tr key={transaction.id} className="hover:bg-navy-50/30">
-                      <td className="whitespace-nowrap px-6 py-3.5 text-navy-600">
-                        {date(transaction.postedAt)}
-                      </td>
+                      <{transaction.isSandbox
+  ? {transaction.description
+  .replace(/^\[SIMULATED\]\s*/i, '')
+  .replace(/^Simulated\s*/i, '')
+  .trim()}
                       <td className="max-w-[280px] truncate px-4 py-3.5 font-semibold text-navy-900">
                         {transaction.description}
                       </td>
