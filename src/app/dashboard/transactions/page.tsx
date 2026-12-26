@@ -136,7 +136,7 @@ export default function TransactionsPage() {
               id="tx-q"
               value={filters.q}
               onChange={(e) => setFilters((p) => ({ ...p, q: e.target.value }))}
-              placeholder={dict.dash.tx.q}
+              placeholder="Search by transaction reference..."
               className="w-full bg-transparent py-2.5 text-xs outline-none"
             />
           </div>
@@ -239,43 +239,48 @@ export default function TransactionsPage() {
             <p className="px-6 py-12 text-center text-sm text-navy-600">{dict.dash.tx.empty}</p>
           ) : (
             <div className="overflow-x-auto">
-              <table className="w-full min-w-[820px] text-left text-xs" data-testid="transactions-table">
-                <thead className="bg-navy-50/60 text-navy-600">
+              <table className="w-full min-w-[1120px] text-left text-xs" data-testid="transactions-table">
+                <thead className="bg-navy-50/60 uppercase tracking-wider text-navy-600">
                   <tr>
-                    <th className="px-5 py-3 font-bold">{dict.common.date}</th>
-                    <th className="px-4 py-3 font-bold">{dict.common.description}</th>
-                    <th className="px-4 py-3 font-bold">{dict.dash.tx.kind}</th>
-                    <th className="px-4 py-3 text-end font-bold">{dict.dash.tx.debit}</th>
-                    <th className="px-4 py-3 text-end font-bold">{dict.dash.tx.credit}</th>
-                    <th className="px-4 py-3 text-end font-bold">{dict.dash.tx.running}</th>
-                    <th className="px-5 py-3 font-bold">{dict.common.status}</th>
+                    <th className="px-5 py-4 font-bold">Amount</th>
+                    <th className="px-4 py-4 font-bold">Type</th>
+                    <th className="px-4 py-4 font-bold">Status</th>
+                    <th className="px-4 py-4 font-bold">Reference ID</th>
+                    <th className="px-4 py-4 font-bold">Description</th>
+                    <th className="px-4 py-4 font-bold">Scope</th>
+                    <th className="px-4 py-4 font-bold">Created</th>
+                    <th className="px-5 py-4 font-bold">Action</th>
                   </tr>
                 </thead>
-                <tbody className="divide-y divide-navy-50">
-                  {data.items.map((t) => (
-                    <tr
-                      key={t.id}
-                      onClick={() => void openDetail(t)}
-                      className={`cursor-pointer hover:bg-navy-50/40 ${detailBusy ? 'opacity-70' : ''}`}
-                    >
-                      <td className="whitespace-nowrap px-5 py-3.5 text-navy-600">{dateTime(t.postedAt)}</td>
-                      <td className="max-w-[260px] truncate px-4 py-3.5 font-semibold text-navy-900">
-                        {t.description}
-                        {t.isSandbox && <span className="ms-2 rounded bg-gold-100 px-1.5 py-0.5 text-[9px] font-bold text-gold-800">SIM</span>}
-                      </td>
-                      <td className="px-4 py-3.5 text-navy-600">{txKindLabel(dict, t.kind)}</td>
-                      <td className="px-4 py-3.5 text-end font-bold tabular-nums text-navy-950">
-                        {t.direction === 'DEBIT' ? money(t.debitCents || t.amountCents, t.currency) : '—'}
-                      </td>
-                      <td className="px-4 py-3.5 text-end font-bold tabular-nums text-emerald-700">
-                        {t.direction === 'CREDIT' ? money(t.creditCents || t.amountCents, t.currency) : '—'}
-                      </td>
-                      <td className="px-4 py-3.5 text-end font-medium tabular-nums text-navy-700">
-                        {t.runningBalanceCents ? money(t.runningBalanceCents, t.currency) : '—'}
-                      </td>
-                      <td className="px-5 py-3.5"><StatusPill status={t.status} dict={dict} /></td>
-                    </tr>
-                  ))}
+                <tbody className="divide-y divide-navy-100">
+                  {data.items.map((t) => {
+                    const isDebit = t.direction === 'DEBIT';
+                    return (
+                      <tr key={t.id} onClick={() => void openDetail(t)} className={`cursor-pointer hover:bg-navy-50/40 ${detailBusy ? 'opacity-70' : ''}`}>
+                        <td className={`whitespace-nowrap px-5 py-5 font-bold tabular-nums ${isDebit ? 'text-navy-950' : 'text-emerald-700'}`}>
+                          {isDebit ? '−' : '+'}{money(t.amountCents, t.currency)}
+                        </td>
+                        <td className="px-4 py-5">
+                          <span className={`inline-flex rounded-full px-3 py-1.5 text-xs font-bold ${isDebit ? 'bg-red-100 text-red-800' : 'bg-emerald-100 text-emerald-800'}`}>
+                            {isDebit ? 'Debit' : 'Credit'}
+                          </span>
+                        </td>
+                        <td className="px-4 py-5"><StatusPill status={t.status} dict={dict} /></td>
+                        <td className="whitespace-nowrap px-4 py-5 font-mono text-navy-600">{t.reference || t.transactionId || t.id}</td>
+                        <td className="max-w-[260px] px-4 py-5 font-semibold text-navy-900">
+                          <span className="block truncate">{t.description}</span>
+                          {t.isSandbox && <span className="mt-2 inline-flex max-w-[240px] rounded-xl bg-sky-100 px-3 py-2 text-[11px] font-semibold leading-relaxed text-navy-900">This is a simulated transaction (not real funds).</span>}
+                        </td>
+                        <td className="whitespace-nowrap px-4 py-5 text-navy-600">{t.accountName || (t.accountNumber ? `Account •••• ${t.accountNumber.slice(-4)}` : '—')}</td>
+                        <td className="whitespace-nowrap px-4 py-5 text-navy-600">{dateTime(t.createdAt)}</td>
+                        <td className="whitespace-nowrap px-5 py-5">
+                          <a href={`/api/transactions/${encodeURIComponent(t.id)}/receipt?format=pdf`} onClick={(event) => event.stopPropagation()} className="inline-flex items-center gap-2 font-semibold text-[#173c70] hover:underline" data-testid="transaction-receipt">
+                            <Download className="h-4 w-4" aria-hidden="true" />Receipt
+                          </a>
+                        </td>
+                      </tr>
+                    );
+                  })}
                 </tbody>
               </table>
             </div>
