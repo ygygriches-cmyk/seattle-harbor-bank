@@ -732,8 +732,10 @@ export default function OverviewView() {
                         {date(transaction.postedAt)}
                       </td>
                       <td className="max-w-[280px] truncate px-4 py-3.5 font-semibold text-navy-900">
-                        {transaction.description}
-                      </td>
+                      {{transaction.description
+  .replace(/^\[SIMULATED\]\s*/i, '')
+  .replace(/^Simulated\s+/i, '')
+  .trim()}
                       <td className="px-4 py-3.5 text-navy-600">
                         {txKindLabel(dict, transaction.kind)}
                       </td>
