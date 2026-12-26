@@ -1,218 +1,227 @@
 /**
- * One-time, explicitly simulated balance fixture for the active OWNER user.
+ * One-time simulated OWNER fixture for the two named checking accounts.
+ * Posts two opening allocations plus exactly 20 simulated transactions:
+ * combined opening $800,000 + 9 credits ($100,000) - 11 debits ($250,000)
+ * = combined closing $650,000. Each account closes at $325,000.
  *
- * Creates or reuses the owner's empty checking account and posts:
- * $800,000 opening simulated allocation
- * + $100,000 across 9 simulated credits
- * - $250,000 across 11 simulated debits
- * = $650,000 closing simulated balance.
- *
- * Never runs on Vercel. Remote databases require
- * ALLOW_REMOTE_OWNER_SIMULATION=true. It refuses to modify a non-empty
- * checking account and never touches CUSTOMER accounts.
+ * Never runs on Vercel. Remote DB use requires explicit opt-in. This script
+ * refuses to touch either account unless both are empty and have no ledger
+ * history. It never modifies CUSTOMER accounts or moves real funds.
  */
-
 import { loadEnvConfig } from '@next/env';
 loadEnvConfig(process.cwd());
 
 import { db } from '../src/lib/db';
-import { createAccountTx } from '../src/lib/accounts';
 import { ensureClearingLedger, postJournalTx } from '../src/lib/ledger';
 
-const CREDITS = [100, 200, 5000, 10000, 50000, 25000, 8000, 700, 1000];
-const DEBITS = [100, 200, 5000, 10000, 50000, 40000, 35000, 30000, 25000, 15000, 39700];
 const OWNER_EMAIL = 'ygygriches@gmail.com';
-const SIMULATED_ACCOUNT_NAME = 'Private Owner Checking (SIMULATED)';
+const ACCOUNT_NAMES = ['Personal Checking', 'Davis'] as const;
+const OPENING_EACH_DOLLARS = 400000;
+
+const CREDITS = [
+  { account: 'Personal Checking', dollars: 50000 },
+  { account: 'Davis', dollars: 25000 },
+  { account: 'Davis', dollars: 10000 },
+  { account: 'Davis', dollars: 8000 },
+  { account: 'Davis', dollars: 5000 },
+  { account: 'Davis', dollars: 1000 },
+  { account: 'Davis', dollars: 700 },
+  { account: 'Davis', dollars: 200 },
+  { account: 'Davis', dollars: 100 },
+] as const;
+
+const DEBITS = [
+  { account: 'Personal Checking', dollars: 50000 },
+  { account: 'Personal Checking', dollars: 40000 },
+  { account: 'Personal Checking', dollars: 30000 },
+  { account: 'Personal Checking', dollars: 5000 },
+  { account: 'Davis', dollars: 39700 },
+  { account: 'Davis', dollars: 35000 },
+  { account: 'Davis', dollars: 25000 },
+  { account: 'Davis', dollars: 15000 },
+  { account: 'Davis', dollars: 10000 },
+  { account: 'Davis', dollars: 200 },
+  { account: 'Davis', dollars: 100 },
+] as const;
 
 async function main() {
   if (process.env.VERCEL === '1' || process.env.VERCEL_ENV) {
-    throw new Error('This one-time owner simulation must never run on Vercel.');
+    throw new Error('This owner simulation must never run on Vercel.');
   }
 
   const databaseUrl = process.env.DATABASE_URL || '';
   if (!databaseUrl) throw new Error('DATABASE_URL is not configured.');
 
-  const isLocalDb = /127\.0\.0\.1|localhost|\[::1\]/i.test(databaseUrl);
+  const isLocalDb = /127\\.0\\.0\\.1|localhost|\\[::1\\]/i.test(databaseUrl);
   if (!isLocalDb && process.env.ALLOW_REMOTE_OWNER_SIMULATION !== 'true') {
-    throw new Error(
-      'Remote database blocked. Set ALLOW_REMOTE_OWNER_SIMULATION=true only after confirming the target database is correct and backed up.',
-    );
+    throw new Error('Remote database blocked; explicit backup-database opt-in is required.');
   }
 
-  const creditTotal = CREDITS.reduce((sum, amount) => sum + amount, 0);
-  const debitTotal = DEBITS.reduce((sum, amount) => sum + amount, 0);
-  if (CREDITS.length !== 9 || creditTotal !== 100000 || DEBITS.length !== 11 || debitTotal !== 250000) {
-    throw new Error('Owner simulation amount invariant failed.');
+  const creditTotal = CREDITS.reduce((sum, item) => sum + item.dollars, 0);
+  const debitTotal = DEBITS.reduce((sum, item) => sum + item.dollars, 0);
+  const personalCredits = CREDITS.filter((item) => item.account === 'Personal Checking').reduce((sum, item) => sum + item.dollars, 0);
+  const davisCredits = CREDITS.filter((item) => item.account === 'Davis').reduce((sum, item) => sum + item.dollars, 0);
+  const personalDebits = DEBITS.filter((item) => item.account === 'Personal Checking').reduce((sum, item) => sum + item.dollars, 0);
+  const davisDebits = DEBITS.filter((item) => item.account === 'Davis').reduce((sum, item) => sum + item.dollars, 0);
+
+  if (
+    CREDITS.length !== 9 || creditTotal !== 100000 ||
+    DEBITS.length !== 11 || debitTotal !== 250000 ||
+    personalCredits !== 50000 || davisCredits !== 50000 ||
+    personalDebits !== 125000 || davisDebits !== 125000
+  ) {
+    throw new Error('Simulation allocation totals failed validation.');
   }
 
   const result = await db().$transaction(async (tx) => {
     const owners = await tx.user.findMany({
-      where: {
-        email: OWNER_EMAIL,
-        role: 'OWNER',
-        status: 'ACTIVE',
-      },
-      select: { id: true, email: true, fullName: true },
+      where: { email: OWNER_EMAIL, role: 'OWNER', status: 'ACTIVE' },
+      select: { id: true, email: true },
       take: 2,
     });
-
     if (owners.length !== 1) {
-      throw new Error(`Expected exactly one active OWNER account for ygygriches@gmail.com; found ${owners.length}.`);
+      throw new Error(`Expected exactly one active OWNER for ${OWNER_EMAIL}; found ${owners.length}.`);
     }
-
     const owner = owners[0];
-    // Never guess between the owner's existing checking accounts. Use only
-    // this dedicated, explicitly simulated account; leave Personal Checking
-    // and every other existing account untouched.
-    const existing = await tx.account.findMany({
-      where: {
-        userId: owner.id,
-        type: 'CHECKING',
-        name: SIMULATED_ACCOUNT_NAME,
-      },
+
+    const accounts = await tx.account.findMany({
+      where: { userId: owner.id, type: 'CHECKING', name: { in: [...ACCOUNT_NAMES] } },
       include: { ledgerAccount: true },
-      orderBy: [{ openedAt: 'asc' }, { id: 'asc' }],
     });
 
-    if (existing.length > 1) {
-      throw new Error('More than one dedicated simulated OWNER checking account exists; refusing to continue.');
+    if (accounts.length !== 2 || ACCOUNT_NAMES.some((name) => accounts.filter((a) => a.name === name).length !== 1)) {
+      throw new Error('Could not identify exactly one Personal Checking and one Davis checking account; no changes made.');
     }
 
-    let account: Awaited<ReturnType<typeof createAccountTx>>;
-    if (existing.length === 1) {
-      const current = existing[0];
-      if (!current.isSandbox) {
-        throw new Error('The dedicated OWNER account is not marked simulated; no changes were made.');
-      }
+    for (const account of accounts) {
       const [lineCount, journalCount] = await Promise.all([
-        tx.ledgerLine.count({ where: { ledgerAccountId: current.ledgerAccountId } }),
-        tx.journalEntry.count({
-          where: { lines: { some: { ledgerAccountId: current.ledgerAccountId } } },
-        }),
+        tx.ledgerLine.count({ where: { ledgerAccountId: account.ledgerAccountId } }),
+        tx.journalEntry.count({ where: { lines: { some: { ledgerAccountId: account.ledgerAccountId } } }),
       ]);
-
-      if (current.ledgerAccount.balanceCents !== 0n || lineCount !== 0 || journalCount !== 0) {
-        throw new Error(
-          'The OWNER checking account is not empty. No changes were made; review it before adding a separate simulated account.',
-        );
+      if (account.ledgerAccount.balanceCents !== 0n || lineCount !== 0 || journalCount !== 0) {
+        throw new Error(`${account.name} is not empty; no account or ledger data was changed.`);
       }
+    }
 
-      account = await tx.account.update({
-        where: { id: current.id },
-        data: { name: SIMULATED_ACCOUNT_NAME, isSandbox: true },
-        include: { ledgerAccount: true },
-      });
-      await tx.ledgerAccount.update({
-        where: { id: current.ledgerAccountId },
-        data: { name: SIMULATED_ACCOUNT_NAME },
-      });
-    } else {
-      account = await createAccountTx(
-        {
-          userId: owner.id,
-          type: 'CHECKING',
-          name: SIMULATED_ACCOUNT_NAME,
-          isSandbox: true,
-        },
-        tx,
-      );
+    const accountByName = new Map(accounts.map((account) => [account.name, account]));
+    for (const account of accounts) {
+      await tx.account.update({ where: { id: account.id }, data: { isSandbox: true } });
     }
 
     const clearing = await ensureClearingLedger(tx);
-    type Item = {
+    const baseTime = Date.now() - 52 * 24 * 60 * 60 * 1000;
+
+    // Separate opening allocations are not counted among the 20 transactions.
+    for (let index = 0; index < ACCOUNT_NAMES.length; index += 1) {
+      const name = ACCOUNT_NAMES[index];
+      const account = accountByName.get(name)!;
+      const amountCents = BigInt(OPENING_EACH_DOLLARS) * 100n;
+      const memo = `[SIMULATED] Opening allocation for ${name} — not real funds`;
+      await postJournalTx({
+        kind: 'OPENING_BALANCE',
+        description: memo,
+        currency: 'USD',
+        isSandbox: true,
+        provider: 'owner-simulation',
+        providerReference: `owner_sim_${owner.id}_opening_${index + 1}`,
+        metadata: { simulation: 'owner-private-account', nonRealFunds: true, accountName: name },
+        isSandboxSimulatedTimestamp: new Date(baseTime + index * 60000),
+        lines: [
+          { ledgerAccountId: clearing.id, direction: 'DEBIT', amountCents },
+          { ledgerAccountId: account.ledgerAccountId, direction: 'CREDIT', amountCents, memo },
+        ],
+      }, tx);
+    }
+
+    type TxItem = {
+      account: typeof ACCOUNT_NAMES[number];
       side: 'credit' | 'debit';
       dollars: number;
-      kind: 'OPENING_BALANCE' | 'DEPOSIT' | 'WITHDRAWAL' | 'BILL_PAYMENT' | 'CARD_PURCHASE' | 'EXTERNAL_TRANSFER';
+      kind: 'DEPOSIT' | 'WITHDRAWAL' | 'BILL_PAYMENT' | 'CARD_PURCHASE' | 'EXTERNAL_TRANSFER';
       description: string;
     };
 
-    const items: Item[] = [
-      {
+    const items: TxItem[] = [
+      ...CREDITS.map((item, index): TxItem => ({
+        ...item,
         side: 'credit',
-        dollars: 800000,
-        kind: 'OPENING_BALANCE',
-        description: 'Opening simulated allocation',
-      },
+        kind: 'DEPOSIT',
+        description: `Simulated credit ${String(index + 1).padStart(2, '0')}`,
+      })),
+      ...DEBITS.map((item, index): TxItem => ({
+        ...item,
+        side: 'debit',
+        kind: (['CARD_PURCHASE', 'BILL_PAYMENT', 'WITHDRAWAL', 'EXTERNAL_TRANSFER'] as const)[index % 4],
+        description: `Simulated debit ${String(index + 1).padStart(2, '0')}`,
+      })),
     ];
 
-    for (let i = 0; i < 9; i += 1) {
-      items.push({
-        side: 'credit',
-        dollars: CREDITS[i],
-        kind: 'DEPOSIT',
-        description: `Simulated credit ${String(i + 1).padStart(2, '0')}`,
-      });
-      const debitKind = (['CARD_PURCHASE', 'BILL_PAYMENT', 'WITHDRAWAL', 'EXTERNAL_TRANSFER'] as const)[i % 4];
-      items.push({
-        side: 'debit',
-        dollars: DEBITS[i],
-        kind: debitKind,
-        description: `Simulated debit ${String(i + 1).padStart(2, '0')}`,
-      });
+    // Interleave credit/debit activity in date order without changing the
+    // requested 9-credit / 11-debit totals or the per-account allocations.
+    const ordered: TxItem[] = [];
+    for (let index = 0; index < Math.max(CREDITS.length, DEBITS.length); index += 1) {
+      if (index < CREDITS.length) ordered.push(items[index]);
+      if (index < DEBITS.length) ordered.push(items[CREDITS.length + index]);
     }
+    if (ordered.length !== 20) throw new Error('Expected exactly 20 simulated transactions.');
 
-    for (let i = 9; i < DEBITS.length; i += 1) {
-      items.push({
-        side: 'debit',
-        dollars: DEBITS[i],
-        kind: (['CARD_PURCHASE', 'BILL_PAYMENT'] as const)[i % 2],
-        description: `Simulated debit ${String(i + 1).padStart(2, '0')}`,
-      });
-    }
-
-    if (items.length !== 21) throw new Error('Expected one opening allocation plus 20 transactions.');
-
-    const baseTime = Date.now() - 52 * 24 * 60 * 60 * 1000;
-    for (let i = 0; i < items.length; i += 1) {
-      const item = items[i];
-      const timestamp = new Date(baseTime + (i * 2.5 * 24 + (i % 7) * 0.13) * 60 * 60 * 1000);
+    for (let index = 0; index < ordered.length; index += 1) {
+      const item = ordered[index];
+      const account = accountByName.get(item.account)!;
       const amountCents = BigInt(item.dollars) * 100n;
-      const memo = `[SIMULATED] ${item.description} — not real funds`;
+      const memo = `[SIMULATED] ${item.description} — ${item.account}; not real funds`;
+      const isCredit = item.side === 'credit';
 
-      await postJournalTx(
-        {
-          kind: item.kind,
-          description: memo,
-          currency: 'USD',
-          isSandbox: true,
-          provider: 'owner-simulation',
-          providerReference: `owner_sim_${owner.id}_${i + 1}`,
-          metadata: {
-            simulation: 'owner-private-account',
-            nonRealFunds: true,
-            sequence: i + 1,
-          },
-          isSandboxSimulatedTimestamp: timestamp,
-          lines: item.side === 'credit'
-            ? [
-                { ledgerAccountId: clearing.id, direction: 'DEBIT', amountCents },
-                { ledgerAccountId: account.ledgerAccountId, direction: 'CREDIT', amountCents, memo },
-              ]
-            : [
-                { ledgerAccountId: account.ledgerAccountId, direction: 'DEBIT', amountCents, memo },
-                { ledgerAccountId: clearing.id, direction: 'CREDIT', amountCents },
-              ],
+      await postJournalTx({
+        kind: item.kind,
+        description: memo,
+        currency: 'USD',
+        isSandbox: true,
+        provider: 'owner-simulation',
+        providerReference: `owner_sim_${owner.id}_transaction_${String(index + 1).padStart(2, '0')}`,
+        metadata: {
+          simulation: 'owner-private-account',
+          nonRealFunds: true,
+          sequence: index + 1,
+          accountName: item.account,
         },
-        tx,
-      );
+        isSandboxSimulatedTimestamp: new Date(baseTime + (index + 1) * 2.5 * 60 * 60 * 1000),
+        lines: isCredit
+          ? [
+              { ledgerAccountId: clearing.id, direction: 'DEBIT', amountCents },
+              { ledgerAccountId: account.ledgerAccountId, direction: 'CREDIT', amountCents, memo },
+            ]
+          : [
+              { ledgerAccountId: account.ledgerAccountId, direction: 'DEBIT', amountCents, memo },
+              { ledgerAccountId: clearing.id, direction: 'CREDIT', amountCents },
+            ],
+      }, tx);
     }
 
-    const finalAccount = await tx.account.findUniqueOrThrow({
-      where: { id: account.id },
+    const finalAccounts = await tx.account.findMany({
+      where: { id: { in: accounts.map((account) => account.id) } },
       include: { ledgerAccount: true },
     });
-
-    if (finalAccount.ledgerAccount.balanceCents !== 65000000n) {
-      throw new Error('Final OWNER simulated balance was not $650,000.00; transaction rolled back.');
+    const balances = Object.fromEntries(finalAccounts.map((account) => [account.name, account.ledgerAccount.balanceCents.toString()]));
+    if (finalAccounts.length !== 2 || finalAccounts.some((account) => account.ledgerAccount.balanceCents !== 32500000n)) {
+      throw new Error('Expected both simulated checking accounts to close at $325,000.00; transaction rolled back.');
     }
 
     return {
       email: owner.email,
-      accountLast4: finalAccount.accountNumber.slice(-4),
-      balanceCents: finalAccount.ledgerAccount.balanceCents.toString(),
-      openingAndTransactionCount: items.length,
+      accounts: finalAccounts.map((account) => ({
+        name: account.name,
+        last4: account.accountNumber.slice(-4),
+        balanceCents: account.ledgerAccount.balanceCents.toString(),
+      })),
+      totalBalanceCents: Object.values(balances).reduce((sum, value) => sum + BigInt(value), 0n).toString(),
+      transactionCount: ordered.length,
       credits: CREDITS.length,
+      creditTotalDollars: creditTotal,
       debits: DEBITS.length,
+      debitTotalDollars: debitTotal,
+      openingAllocationDollars: OPENING_EACH_DOLLARS * 2,
+      clearlySimulated: true,
     };
   }, { timeout: 120000 });
 
