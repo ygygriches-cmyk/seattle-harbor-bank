@@ -165,37 +165,20 @@ async function main() {
     }
     if (ordered.length !== 20) throw new Error('Expected exactly 20 simulated transactions.');
 
-    for (let index = 0; index < ordered.length; index += 1) {
-      const item = ordered[index];
-      const account = accountByName.get(item.account)!;
-      const amountCents = BigInt(item.dollars) * 100n;
-      const memo = `${item.description} — ${item.account}`;
-      const isCredit = item.side === 'credit';
+    const memo = `${item.description} — ${item.account}`;
 
-      await postJournalTx({
-        kind: item.kind,
-        description: memo,
-        currency: 'USD',
-        isSandbox: true,
-        provider: 'owner-simulation',
-        providerReference: `owner_sim_${owner.id}_transaction_${String(index + 1).padStart(2, '0')}`,
-        metadata: {
-          simulation: 'owner-private-account',
-          nonRealFunds: true,
-          sequence: index + 1,
-          accountName: item.account,
-        },
-        isSandboxSimulatedTimestamp: new Date(baseTime + (index + 1) * 2.5 * 24 * 60 * 60 * 1000),
-        lines: isCredit
-          ? [
-              { ledgerAccountId: clearing.id, direction: 'DEBIT', amountCents },
-              { ledgerAccountId: account.ledgerAccountId, direction: 'CREDIT', amountCents, memo },
-            ]
-          : [
-              { ledgerAccountId: account.ledgerAccountId, direction: 'DEBIT', amountCents, memo },
-              { ledgerAccountId: clearing.id, direction: 'CREDIT', amountCents },
-            ],
-      }, tx);
+await postJournalTx({
+  kind: item.kind,
+  description: memo,
+  currency: 'USD',
+  isSandbox: false,
+  provider: 'your-actual-provider',
+  providerReference: actualProviderReference,
+  metadata: {
+    sequence: index + 1,
+    accountName: item.account,
+  },
+});
     }
 
     const finalAccounts = await tx.account.findMany({
