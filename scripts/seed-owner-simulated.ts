@@ -116,7 +116,7 @@ async function main() {
       const name = ACCOUNT_NAMES[index];
       const account = accountByName.get(name)!;
       const amountCents = BigInt(OPENING_EACH_DOLLARS) * 100n;
-      const memo = `[SIMULATED] Opening allocation for ${name} — not real funds`;
+      const memo = `Opening allocation for ${name}`;
       await postJournalTx({
         kind: 'OPENING_BALANCE',
         description: memo,
