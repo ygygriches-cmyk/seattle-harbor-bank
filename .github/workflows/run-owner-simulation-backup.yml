@@ -26,7 +26,7 @@ jobs:
             echo "Missing OWNER_SIMULATION_BACKUP_DATABASE_URL secret."
             exit 1
           fi
-          node -e 'const u = new URL(process.env.DATABASE_URL); if (!/^ep-misty-unit-bn49rcuh(-pooler)?\\.c-10\\.us-east-2\\.aws\\.neon\\.tech$/.test(u.hostname)) { console.error("Stopped: DATABASE_URL is not the verified backup-branch endpoint."); process.exit(1); } console.log("Backup branch endpoint verified; secret value was not printed.");'
+          node -e 'const u = new URL(process.env.DATABASE_URL); if (!/^ep-misty-unit-bn49rcuh(-pooler)?\.c-10\.us-east-2\.aws\.neon\.tech$/.test(u.hostname)) { console.error("Stopped: DATABASE_URL is not the verified backup-branch endpoint."); process.exit(1); } console.log("Backup branch endpoint verified; secret value was not printed.");'
 
       - name: Set up Node.js
         uses: actions/setup-node@v4
