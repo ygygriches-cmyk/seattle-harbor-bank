@@ -22,6 +22,7 @@ import { ensureClearingLedger, postJournalTx } from '../src/lib/ledger';
 const CREDITS = [100, 200, 5000, 10000, 50000, 25000, 8000, 700, 1000];
 const DEBITS = [100, 200, 5000, 10000, 50000, 40000, 35000, 30000, 25000, 15000, 39700];
 const OWNER_EMAIL = 'ygygriches@gmail.com';
+const SIMULATED_ACCOUNT_NAME = 'Private Owner Checking (SIMULATED)';
 
 async function main() {
   if (process.env.VERCEL === '1' || process.env.VERCEL_ENV) {
@@ -60,19 +61,29 @@ async function main() {
     }
 
     const owner = owners[0];
+    // Never guess between the owner's existing checking accounts. Use only
+    // this dedicated, explicitly simulated account; leave Personal Checking
+    // and every other existing account untouched.
     const existing = await tx.account.findMany({
-      where: { userId: owner.id, type: 'CHECKING' },
+      where: {
+        userId: owner.id,
+        type: 'CHECKING',
+        name: SIMULATED_ACCOUNT_NAME,
+      },
       include: { ledgerAccount: true },
       orderBy: [{ openedAt: 'asc' }, { id: 'asc' }],
     });
 
     if (existing.length > 1) {
-      throw new Error('More than one OWNER checking account exists; refusing to guess which account to use.');
+      throw new Error('More than one dedicated simulated OWNER checking account exists; refusing to continue.');
     }
 
     let account: Awaited<ReturnType<typeof createAccountTx>>;
     if (existing.length === 1) {
       const current = existing[0];
+      if (!current.isSandbox) {
+        throw new Error('The dedicated OWNER account is not marked simulated; no changes were made.');
+      }
       const [lineCount, journalCount] = await Promise.all([
         tx.ledgerLine.count({ where: { ledgerAccountId: current.ledgerAccountId } }),
         tx.journalEntry.count({
@@ -88,19 +99,19 @@ async function main() {
 
       account = await tx.account.update({
         where: { id: current.id },
-        data: { name: 'Private Owner Checking (SIMULATED)', isSandbox: true },
+        data: { name: SIMULATED_ACCOUNT_NAME, isSandbox: true },
         include: { ledgerAccount: true },
       });
       await tx.ledgerAccount.update({
         where: { id: current.ledgerAccountId },
-        data: { name: 'Private Owner Checking (SIMULATED)' },
+        data: { name: SIMULATED_ACCOUNT_NAME },
       });
     } else {
       account = await createAccountTx(
         {
           userId: owner.id,
           type: 'CHECKING',
-          name: 'Private Owner Checking (SIMULATED)',
+          name: SIMULATED_ACCOUNT_NAME,
           isSandbox: true,
         },
         tx,
