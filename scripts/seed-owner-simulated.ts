@@ -146,13 +146,13 @@ async function main() {
         ...item,
         side: 'credit',
         kind: 'DEPOSIT',
-        description: `Simulated credit ${String(index + 1).padStart(2, '0')}`,
+        description: `Credit ${String(index + 1).padStart(2, '0')}`,
       })),
       ...DEBITS.map((item, index): TxItem => ({
         ...item,
         side: 'debit',
         kind: (['CARD_PURCHASE', 'BILL_PAYMENT', 'WITHDRAWAL', 'EXTERNAL_TRANSFER'] as const)[index % 4],
-        description: `Simulated debit ${String(index + 1).padStart(2, '0')}`,
+        description: `Debit ${String(index + 1).padStart(2, '0')}`,
       })),
     ];
 
