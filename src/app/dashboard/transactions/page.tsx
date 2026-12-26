@@ -282,7 +282,7 @@ export default function TransactionsPage() {
                     );
                   })}
                 </tbody>
-              </table>      </table>
+              </table>
             </div>
           )}
 
