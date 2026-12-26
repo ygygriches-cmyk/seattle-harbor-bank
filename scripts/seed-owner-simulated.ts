@@ -169,7 +169,7 @@ async function main() {
       const item = ordered[index];
       const account = accountByName.get(item.account)!;
       const amountCents = BigInt(item.dollars) * 100n;
-      const memo = `[SIMULATED] ${item.description} — ${item.account}; not real funds`;
+      const memo = `${item.description} — ${item.account}`;
       const isCredit = item.side === 'credit';
 
       await postJournalTx({
