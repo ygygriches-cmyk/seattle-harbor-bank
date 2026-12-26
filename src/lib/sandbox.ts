@@ -11,13 +11,12 @@ import { isSandboxAllowed } from './provider-config';
 
 
 const SANDBOX_SMALL_CREDITS = [
-  5000, 2500, 7500, 3000, 6000, 4000,
-  8000, 2500, 4500, 5000, 2000,
+  100, 200, 5000, 10000, 50000, 15000, 8000, 700, 1000,
 ];
 
 const SANDBOX_DEBITS = [
-  1000, 50000, 25000, 40000, 15000,
-  30000, 20000, 35000, 34000,
+  100, 200, 5000, 10000, 50000, 40000,
+  35000, 30000, 25000, 15000, 39700,
 ];
 
 export function sandboxSimulatorEnabled(): boolean {
@@ -64,8 +63,9 @@ export async function createSandboxExplorer(input: {
 
     // Build a chronological sequence of 21 customer-account postings:
     // Credit #1: simulated opening allocation of $800,000.
-    // Remaining 8 credits ($10,000 total) and 12 debits ($10,000 total).
-    // Ending ledger balance = exactly $800,000.00, backed by 21 balanced journal entries.
+    // Followed by 20 simulated transactions: 9 credits ($100,000 total)
+    // and 11 debits ($250,000 total).
+    // Ending ledger balance = exactly $650,000.00, backed by 21 balanced journal entries.
     type SimItem = { side: 'credit' | 'debit'; dollars: number; kind: 'OPENING_BALANCE' | 'DEPOSIT' | 'WITHDRAWAL' | 'EXTERNAL_TRANSFER' | 'BILL_PAYMENT' | 'CARD_PURCHASE'; code: string };
     const sequence: SimItem[] = [
       { side: 'credit', dollars: 800000, kind: 'OPENING_BALANCE', code: 'Opening simulated funding' },
