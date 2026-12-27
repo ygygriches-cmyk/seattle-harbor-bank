@@ -731,12 +731,12 @@ export default function OverviewView() {
                     : transaction.debitCents || transaction.amountCents;
 
                   return (
-                    <tr key={transaction.id} className="hover:bg-navy-50/30">
-                      <{transaction.isSandbox
-  ? {transaction.description
-  .replace(/^\[SIMULATED\]\s*/i, '')
-  .replace(/^Simulated\s*/i, '')
-  .trim()}
+                  <td className="max-w-[280px] truncate px-4 py-3.5 font-semibold text-navy-900">
+  {transaction.description
+    .replace(/^\[SIMULATED\]\s*/i, '')
+    .replace(/^Simulated\s*/i, '')
+    .trim()}
+</td>
                       <td className="max-w-[280px] truncate px-4 py-3.5 font-semibold text-navy-900">
                         {transaction.description}
                       </td>
