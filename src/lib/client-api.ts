@@ -127,7 +127,13 @@ export async function apiFetch<T = Record<string, unknown>>(path: string, opts: 
 export function errorMessage(dict: Dictionary, err: unknown): string {
   const code = err instanceof ApiClientError ? err.code : '';
   const dictErrors = dict.errors as unknown as Record<string, string>;
-  return dictErrors[code] || dict.common.errorGeneric;
+  const phoneErrors: Record<string, string> = {
+    PHONE_VERIFICATION_NOT_CONFIGURED: 'Phone verification is not configured yet. The site administrator must add the Twilio Verify credentials before new accounts can be created.',
+    PHONE_VERIFICATION_DELIVERY_FAILED: 'We could not send or check the SMS code. Please try again later.',
+    PHONE_NOT_VERIFIED: 'Verify your phone number before signing in.',
+    INVALID_VERIFICATION_CODE: 'The SMS code is invalid or expired. Request a new code and try again.',
+  };
+  return dictErrors[code] || phoneErrors[code] || dict.common.errorGeneric;
 }
 
 export function fieldErrorMessage(dict: Dictionary, codeOrMessage: string): string {
