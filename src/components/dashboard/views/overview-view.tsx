@@ -52,15 +52,8 @@ interface OverviewResponse {
     activeHoldsCents: string;
     allReconciled: boolean;
   };
-  monthlyActivity: Array<{
-    monthKey: string;
-    creditsCents: string;
-    debitsCents: string;
-  }>;
-  spendingOverview: Array<{
-    kind: string;
-    amountCents: string;
-  }>;
+  monthlyActivity: Array<{ monthKey: string; creditsCents: string; debitsCents: string }>;
+  spendingOverview: Array<{ kind: string; amountCents: string }>;
   recentTransactions: TxItem[];
   unreadNotifications: number;
 }
@@ -77,21 +70,12 @@ function greetingForHour(hour: number) {
 
 export default function OverviewView() {
   const { dict, money, date } = useApp();
-
   const [data, setData] = useState<OverviewResponse | null>(null);
   const [error, setError] = useState('');
   const [loading, setLoading] = useState(true);
   const [greeting, setGreeting] = useState('Welcome');
-
-  const [visibleAccountNumbers, setVisibleAccountNumbers] = useState<
-    Record<string, boolean>
-  >({});
-
-  const {
-    hidden: balancesHidden,
-    toggle: toggleBalances,
-  } = useHiddenBalances();
-
+  const [visibleAccountNumbers, setVisibleAccountNumbers] = useState<Record<string, boolean>>({});
+  const { hidden: balancesHidden, toggle: toggleBalances } = useHiddenBalances();
   const fmt = (cents: string, currency = 'USD') =>
     balancesHidden ? MASKED_BALANCE : money(cents, currency);
 
@@ -101,7 +85,6 @@ export default function OverviewView() {
 
   useEffect(() => {
     let active = true;
-
     apiFetch<OverviewResponse>('/api/dashboard/overview')
       .then((res) => {
         if (active) {
@@ -115,7 +98,6 @@ export default function OverviewView() {
       .finally(() => {
         if (active) setLoading(false);
       });
-
     return () => {
       active = false;
     };
@@ -131,10 +113,7 @@ export default function OverviewView() {
 
   if (!data) {
     return (
-      <div
-        className="panel p-10 text-center text-sm font-semibold text-red-600"
-        role="alert"
-      >
+      <div className="panel p-10 text-center text-sm font-semibold text-red-600" role="alert">
         {error || 'Unable to load account information.'}
       </div>
     );
@@ -146,21 +125,15 @@ export default function OverviewView() {
       Math.max(Number(m.creditsCents) || 0, Number(m.debitsCents) || 0),
     ),
   );
-
   const totalSpend = Math.max(
     1,
-    data.spendingOverview.reduce(
-      (sum, item) => sum + (Number(item.amountCents) || 0),
-      0,
-    ),
+    data.spendingOverview.reduce((sum, item) => sum + (Number(item.amountCents) || 0), 0),
   );
-
   const checkingAccounts = data.accounts.filter((a) => a.type === 'CHECKING');
   const savingsAccounts = data.accounts.filter((a) => a.type === 'SAVINGS');
   const otherAccounts = data.accounts.filter(
     (a) => a.type !== 'CHECKING' && a.type !== 'SAVINGS',
   );
-
   const primaryAccounts = [
     ...checkingAccounts.slice(0, 1),
     ...savingsAccounts.slice(0, 1),
@@ -168,6 +141,7 @@ export default function OverviewView() {
   ].filter(Boolean) as AccountSummary[];
 
   const quickActions = [
+    { href: '/dashboard/transfers', label: 'Fund Wallet', icon: Wallet },
     { href: '/dashboard/transfers', label: 'Transfer', icon: ArrowLeftRight },
     { href: '/dashboard/payments', label: 'Pay bills', icon: Send },
     { href: '/dashboard/cards', label: 'Cards', icon: CreditCard },
@@ -191,18 +165,13 @@ export default function OverviewView() {
 
   return (
     <div className="space-y-6" data-testid="dashboard-overview">
-      {/* Header row */}
       <section className="flex flex-wrap items-end justify-between gap-3">
         <div className="min-w-0">
-          <p className="text-xs font-bold uppercase tracking-[0.18em] text-navy-500">
-            Account overview
-          </p>
+          <p className="text-xs font-bold uppercase tracking-[0.18em] text-navy-500">Account overview</p>
           <h1 className="mt-1 font-display text-2xl font-bold tracking-tight text-navy-950 sm:text-3xl">
             {greeting}, {firstName(data.user.fullName)}
           </h1>
-          <p className="mt-1 text-sm text-navy-500">
-            Your balances and recent activity at a glance.
-          </p>
+          <p className="mt-1 text-sm text-navy-500">Your balances and recent activity at a glance.</p>
         </div>
         <BalanceToggleButton
           hidden={balancesHidden}
@@ -211,7 +180,6 @@ export default function OverviewView() {
         />
       </section>
 
-      {/* Primary balance + snapshot */}
       <section className="grid gap-4 lg:grid-cols-12">
         <div className="relative overflow-hidden rounded-3xl bg-[#0a2242] p-6 text-white shadow-soft sm:p-7 lg:col-span-7">
           <div className="pointer-events-none absolute -right-20 -top-24 h-64 w-64 rounded-full bg-[#d4af5a]/10 blur-3xl" />
@@ -234,8 +202,15 @@ export default function OverviewView() {
                 href="/dashboard/transfers"
                 className="inline-flex items-center gap-2 rounded-full bg-[#e7b84f] px-4 py-2.5 text-xs font-extrabold text-[#071b3d] transition hover:bg-[#f0ca70]"
               >
+                <Wallet className="h-3.5 w-3.5" />
+                Fund Wallet
+              </Link>
+              <Link
+                href="/dashboard/transfers"
+                className="inline-flex items-center gap-2 rounded-full border border-white/20 bg-white/10 px-4 py-2.5 text-xs font-bold text-white transition hover:bg-white/15"
+              >
                 <ArrowLeftRight className="h-3.5 w-3.5" />
-                Transfer money
+                Transfer
               </Link>
               <Link
                 href="/dashboard/transactions"
@@ -247,28 +222,16 @@ export default function OverviewView() {
             </div>
             <div className="mt-6 grid grid-cols-2 gap-4 border-t border-white/15 pt-5 sm:grid-cols-3">
               <div>
-                <p className="text-[11px] font-medium uppercase tracking-wide text-white/55">
-                  Current balance
-                </p>
-                <p className="mt-1 text-sm font-bold tabular-nums text-white">
-                  {fmt(data.totals.currentBalanceCents, 'USD')}
-                </p>
+                <p className="text-[11px] font-medium uppercase tracking-wide text-white/55">Current balance</p>
+                <p className="mt-1 text-sm font-bold tabular-nums text-white">{fmt(data.totals.currentBalanceCents, 'USD')}</p>
               </div>
               <div>
-                <p className="text-[11px] font-medium uppercase tracking-wide text-white/55">
-                  Active holds
-                </p>
-                <p className="mt-1 text-sm font-bold tabular-nums text-white">
-                  {fmt(data.totals.activeHoldsCents, 'USD')}
-                </p>
+                <p className="text-[11px] font-medium uppercase tracking-wide text-white/55">Active holds</p>
+                <p className="mt-1 text-sm font-bold tabular-nums text-white">{fmt(data.totals.activeHoldsCents, 'USD')}</p>
               </div>
               <div className="col-span-2 sm:col-span-1">
-                <p className="text-[11px] font-medium uppercase tracking-wide text-white/55">
-                  Accounts
-                </p>
-                <p className="mt-1 text-sm font-bold text-white">
-                  {data.accounts.length} linked
-                </p>
+                <p className="text-[11px] font-medium uppercase tracking-wide text-white/55">Accounts</p>
+                <p className="mt-1 text-sm font-bold text-white">{data.accounts.length} linked</p>
               </div>
             </div>
           </div>
@@ -282,9 +245,7 @@ export default function OverviewView() {
               </div>
               <div>
                 <p className="text-xs font-semibold text-navy-500">Money in</p>
-                <p className="text-lg font-bold tabular-nums text-navy-950">
-                  {fmt(data.totals.totalCreditsCents, 'USD')}
-                </p>
+                <p className="text-lg font-bold tabular-nums text-navy-950">{fmt(data.totals.totalCreditsCents, 'USD')}</p>
               </div>
             </div>
             <p className="mt-3 text-xs text-navy-500">Total credits on linked accounts</p>
@@ -296,9 +257,7 @@ export default function OverviewView() {
               </div>
               <div>
                 <p className="text-xs font-semibold text-navy-500">Money out</p>
-                <p className="text-lg font-bold tabular-nums text-navy-950">
-                  {fmt(data.totals.totalDebitsCents, 'USD')}
-                </p>
+                <p className="text-lg font-bold tabular-nums text-navy-950">{fmt(data.totals.totalDebitsCents, 'USD')}</p>
               </div>
             </div>
             <p className="mt-3 text-xs text-navy-500">Total debits on linked accounts</p>
@@ -306,67 +265,49 @@ export default function OverviewView() {
         </div>
       </section>
 
-      {/* Quick actions — compact real-bank style */}
       <section className="panel rounded-3xl p-4 sm:p-5">
         <div className="mb-3 flex items-center justify-between">
           <h2 className="text-sm font-bold text-navy-950">Quick actions</h2>
-          <Link
-            href="/dashboard/transfers"
-            className="text-xs font-bold text-[#173c70] hover:underline"
-          >
-            See all
-          </Link>
+          <Link href="/dashboard/transfers" className="text-xs font-bold text-[#173c70] hover:underline">See all</Link>
         </div>
-        <div className="grid grid-cols-3 gap-2 sm:grid-cols-6">
+        <div className="grid grid-cols-3 gap-2 sm:grid-cols-4 lg:grid-cols-7">
           {quickActions.map((item) => {
             const Icon = item.icon;
             return (
               <Link
-                key={item.href}
+                key={item.label}
                 href={item.href}
                 className="flex flex-col items-center gap-2 rounded-2xl border border-navy-100 bg-[#f8fafc] px-2 py-3 text-center transition hover:border-navy-200 hover:bg-white hover:shadow-sm"
               >
                 <span className="flex h-10 w-10 items-center justify-center rounded-full bg-white text-[#173c70] shadow-sm ring-1 ring-navy-100">
-                  <Icon className="h-4.5 w-4.5" strokeWidth={2.2} />
+                  <Icon className="h-4 w-4" strokeWidth={2.2} />
                 </span>
-                <span className="text-[11px] font-semibold text-navy-800 sm:text-xs">
-                  {item.label}
-                </span>
+                <span className="text-[11px] font-semibold text-navy-800 sm:text-xs">{item.label}</span>
               </Link>
             );
           })}
         </div>
       </section>
 
-      {/* Accounts */}
       <section className="space-y-3">
         <div className="flex items-end justify-between gap-3">
           <div>
             <h2 className="font-display text-xl font-bold text-navy-950">Your accounts</h2>
             <p className="mt-0.5 text-sm text-navy-500">Balances and account details</p>
           </div>
-          <Link
-            href="/dashboard/accounts"
-            className="inline-flex items-center gap-1 text-xs font-bold text-[#173c70] hover:underline"
-          >
+          <Link href="/dashboard/accounts" className="inline-flex items-center gap-1 text-xs font-bold text-[#173c70] hover:underline">
             Manage <ArrowRight className="h-3.5 w-3.5" />
           </Link>
         </div>
-
         <div className="grid gap-3 md:grid-cols-2">
           {primaryAccounts.length === 0 ? (
-            <div className="panel rounded-3xl p-6 text-sm text-navy-500 md:col-span-2">
-              No accounts are linked yet.
-            </div>
+            <div className="panel rounded-3xl p-6 text-sm text-navy-500 md:col-span-2">No accounts are linked yet.</div>
           ) : (
             primaryAccounts.map((account) => {
               const isNumberVisible = Boolean(visibleAccountNumbers[account.id]);
               const Icon = account.type === 'SAVINGS' ? PiggyBank : Wallet;
               return (
-                <div
-                  key={account.id}
-                  className="panel flex flex-col justify-between rounded-3xl p-5 transition hover:shadow-md"
-                >
+                <div key={account.id} className="panel flex flex-col justify-between rounded-3xl p-5 transition hover:shadow-md">
                   <div className="flex items-start justify-between gap-3">
                     <div className="flex items-center gap-3">
                       <div className="flex h-11 w-11 items-center justify-center rounded-2xl bg-[#edf3fc] text-[#173c70]">
@@ -376,65 +317,47 @@ export default function OverviewView() {
                         <p className="font-display text-base font-bold text-navy-950">
                           {account.name || accountTypeLabel(dict, account.type)}
                         </p>
-                        <p className="text-xs font-medium text-navy-500">
-                          {accountTypeLabel(dict, account.type)}
-                        </p>
+                        <p className="text-xs font-medium text-navy-500">{accountTypeLabel(dict, account.type)}</p>
                       </div>
                     </div>
-                    <span
-                      className={`rounded-full px-2.5 py-1 text-[10px] font-extrabold uppercase tracking-wider ${
-                        account.status === 'ACTIVE'
-                          ? 'bg-emerald-50 text-emerald-700'
-                          : 'bg-amber-50 text-amber-700'
-                      }`}
-                    >
+                    <span className={`rounded-full px-2.5 py-1 text-[10px] font-extrabold uppercase tracking-wider ${account.status === 'ACTIVE' ? 'bg-emerald-50 text-emerald-700' : 'bg-amber-50 text-amber-700'}`}>
                       {account.status}
                     </span>
                   </div>
-
                   <div className="mt-5 flex items-center justify-between gap-2 rounded-2xl bg-[#f1f5fb] px-3.5 py-3">
                     <div className="min-w-0">
-                      <p className="text-[10px] font-bold uppercase tracking-wider text-navy-500">
-                        Account number
-                      </p>
+                      <p className="text-[10px] font-bold uppercase tracking-wider text-navy-500">Account number</p>
                       <p className="mt-1 font-mono text-sm font-bold tracking-wider text-navy-950" dir="ltr">
-                        {isNumberVisible
-                          ? account.accountNumber
-                          : `•••• ${String(account.accountNumber).slice(-4)}`}
+                        {isNumberVisible ? account.accountNumber : `•••• ${String(account.accountNumber).slice(-4)}`}
                       </p>
                     </div>
                     <button
                       type="button"
-                      onClick={() =>
-                        setVisibleAccountNumbers((prev) => ({
-                          ...prev,
-                          [account.id]: !prev[account.id],
-                        }))
-                      }
+                      onClick={() => setVisibleAccountNumbers((prev) => ({ ...prev, [account.id]: !prev[account.id] }))}
                       className="flex h-9 w-9 shrink-0 items-center justify-center rounded-xl border border-navy-200 bg-white text-navy-700 hover:bg-navy-50"
                       aria-label={isNumberVisible ? 'Hide account number' : 'Show account number'}
                     >
-                      {isNumberVisible ? (
-                        <EyeOff className="h-4 w-4" />
-                      ) : (
-                        <Eye className="h-4 w-4" />
-                      )}
+                      {isNumberVisible ? <EyeOff className="h-4 w-4" /> : <Eye className="h-4 w-4" />}
                     </button>
                   </div>
-
                   <div className="mt-5 flex items-end justify-between border-t border-navy-100 pt-4">
                     <div>
                       <p className="text-xs font-semibold text-navy-500">Available</p>
-                      <p className="mt-1 text-2xl font-bold tabular-nums text-navy-950">
-                        {fmt(account.availableBalanceCents, account.currency)}
-                      </p>
+                      <p className="mt-1 text-2xl font-bold tabular-nums text-navy-950">{fmt(account.availableBalanceCents, account.currency)}</p>
                     </div>
                     <div className="text-end">
                       <p className="text-xs font-semibold text-navy-500">Current</p>
-                      <p className="mt-1 text-sm font-bold tabular-nums text-navy-800">
-                        {fmt(account.currentBalanceCents, account.currency)}
-                      </p>
+                      <p className="mt-1 text-sm font-bold tabular-nums text-navy-800">{fmt(account.currentBalanceCents, account.currency)}</p>
                     </div>
+                  </div>
+                  <div className="mt-4">
+                    <Link
+                      href="/dashboard/transfers"
+                      className="inline-flex items-center gap-1.5 rounded-full bg-[#0a2242] px-3.5 py-2 text-xs font-bold text-white transition hover:bg-[#12305a]"
+                    >
+                      <Wallet className="h-3.5 w-3.5" />
+                      Fund Wallet
+                    </Link>
                   </div>
                 </div>
               );
@@ -443,7 +366,6 @@ export default function OverviewView() {
         </div>
       </section>
 
-      {/* Activity + spending */}
       <section className="grid gap-4 xl:grid-cols-5">
         <div className="panel overflow-hidden rounded-3xl xl:col-span-3">
           <div className="flex items-center justify-between border-b border-navy-100 px-5 py-4">
@@ -451,57 +373,28 @@ export default function OverviewView() {
               <h2 className="font-display text-lg font-bold text-navy-950">Recent activity</h2>
               <p className="text-xs text-navy-500">Latest transactions across your accounts</p>
             </div>
-            <Link
-              href="/dashboard/transactions"
-              className="text-xs font-bold text-[#173c70] hover:underline"
-            >
-              View all
-            </Link>
+            <Link href="/dashboard/transactions" className="text-xs font-bold text-[#173c70] hover:underline">View all</Link>
           </div>
           {data.recentTransactions.length === 0 ? (
-            <p className="px-5 py-10 text-center text-sm text-navy-500">
-              {dict.common.noResults}
-            </p>
+            <p className="px-5 py-10 text-center text-sm text-navy-500">{dict.common.noResults}</p>
           ) : (
             <ul className="divide-y divide-navy-100">
               {data.recentTransactions.slice(0, 8).map((transaction) => {
                 const isCredit = transaction.direction === 'CREDIT';
                 const desc = cleanDescription(transaction.description);
                 const kindLabel = txKindLabel(dict, transaction.kind);
-                const display =
-                  desc && /\s-\s/i.test(desc) ? desc : `${desc || kindLabel}`;
-
+                const display = desc && /\s-\s/i.test(desc) ? desc : `${desc || kindLabel}`;
                 return (
-                  <li
-                    key={transaction.id}
-                    className="flex items-center gap-3 px-5 py-3.5 transition hover:bg-navy-50/40"
-                  >
-                    <div
-                      className={`flex h-10 w-10 shrink-0 items-center justify-center rounded-full ${
-                        isCredit
-                          ? 'bg-emerald-50 text-emerald-700'
-                          : 'bg-navy-50 text-navy-700'
-                      }`}
-                    >
-                      {isCredit ? (
-                        <ArrowDownRight className="h-4 w-4" />
-                      ) : (
-                        <ArrowUpRight className="h-4 w-4" />
-                      )}
+                  <li key={transaction.id} className="flex items-center gap-3 px-5 py-3.5 transition hover:bg-navy-50/40">
+                    <div className={`flex h-10 w-10 shrink-0 items-center justify-center rounded-full ${isCredit ? 'bg-emerald-50 text-emerald-700' : 'bg-navy-50 text-navy-700'}`}>
+                      {isCredit ? <ArrowDownRight className="h-4 w-4" /> : <ArrowUpRight className="h-4 w-4" />}
                     </div>
                     <div className="min-w-0 flex-1">
                       <p className="truncate text-sm font-semibold text-navy-950">{display}</p>
-                      <p className="mt-0.5 text-xs text-navy-500">
-                        {date(transaction.postedAt)} · {kindLabel}
-                      </p>
+                      <p className="mt-0.5 text-xs text-navy-500">{date(transaction.postedAt)} · {kindLabel}</p>
                     </div>
-                    <p
-                      className={`shrink-0 text-sm font-bold tabular-nums ${
-                        isCredit ? 'text-emerald-700' : 'text-navy-950'
-                      }`}
-                    >
-                      {isCredit ? '+' : '−'}
-                      {money(transaction.amountCents, transaction.currency)}
+                    <p className={`shrink-0 text-sm font-bold tabular-nums ${isCredit ? 'text-emerald-700' : 'text-navy-950'}`}>
+                      {isCredit ? '+' : '−'}{money(transaction.amountCents, transaction.currency)}
                     </p>
                   </li>
                 );
@@ -516,33 +409,21 @@ export default function OverviewView() {
             <p className="mt-0.5 text-xs text-navy-500">Spending by category</p>
             <div className="mt-4 space-y-4">
               {data.spendingOverview.length === 0 ? (
-                <p className="py-6 text-center text-sm text-navy-500">
-                  No spending recorded this month.
-                </p>
+                <p className="py-6 text-center text-sm text-navy-500">No spending recorded this month.</p>
               ) : (
                 data.spendingOverview
                   .slice()
                   .sort((a, b) => Number(b.amountCents) - Number(a.amountCents))
                   .map((item) => {
-                    const pct = Math.min(
-                      100,
-                      Math.round((Number(item.amountCents) / totalSpend) * 100),
-                    );
+                    const pct = Math.min(100, Math.round((Number(item.amountCents) / totalSpend) * 100));
                     return (
                       <div key={item.kind}>
                         <div className="flex items-center justify-between gap-3 text-sm">
-                          <span className="font-semibold text-navy-900">
-                            {txKindLabel(dict, item.kind)}
-                          </span>
-                          <span className="font-bold tabular-nums text-navy-950">
-                            {fmt(item.amountCents)}
-                          </span>
+                          <span className="font-semibold text-navy-900">{txKindLabel(dict, item.kind)}</span>
+                          <span className="font-bold tabular-nums text-navy-950">{fmt(item.amountCents)}</span>
                         </div>
                         <div className="mt-2 h-2 overflow-hidden rounded-full bg-navy-100">
-                          <div
-                            className="h-full rounded-full bg-[#c9a24a]"
-                            style={{ width: `${pct}%` }}
-                          />
+                          <div className="h-full rounded-full bg-[#c9a24a]" style={{ width: `${pct}%` }} />
                         </div>
                       </div>
                     );
@@ -564,19 +445,11 @@ export default function OverviewView() {
                   <div key={m.monthKey}>
                     <div className="mb-1 flex items-center justify-between text-xs font-semibold text-navy-700">
                       <span>{m.monthKey}</span>
-                      <span className="tabular-nums text-navy-500">
-                        +{fmt(m.creditsCents)} / −{fmt(m.debitsCents)}
-                      </span>
+                      <span className="tabular-nums text-navy-500">+{fmt(m.creditsCents)} / −{fmt(m.debitsCents)}</span>
                     </div>
                     <div className="flex h-2 gap-1 overflow-hidden rounded-full bg-navy-100">
-                      <div
-                        className="h-full rounded-full bg-emerald-500"
-                        style={{ width: `${cPct}%` }}
-                      />
-                      <div
-                        className="h-full rounded-full bg-navy-400"
-                        style={{ width: `${dPct}%` }}
-                      />
+                      <div className="h-full rounded-full bg-emerald-500" style={{ width: `${cPct}%` }} />
+                      <div className="h-full rounded-full bg-navy-400" style={{ width: `${dPct}%` }} />
                     </div>
                   </div>
                 );
