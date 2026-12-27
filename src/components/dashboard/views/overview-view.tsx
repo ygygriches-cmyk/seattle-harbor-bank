@@ -726,21 +726,30 @@ export default function OverviewView() {
       ? transaction.creditCents || transaction.amountCents
       : transaction.debitCents || transaction.amountCents;
 
+    // Remove fixture numbering from the visible description; keep sandbox disclosure.
+    const cleanDescription = transaction.description
+      .replace(/^\[SIMULATED\]\s*/i, '')
+      .replace(/^Simulated\s*/i, '')
+      .replace(/;?\s*not real funds\s*/i, '')
+      .replace(/\s*Sandbox\s*$/i, '')
+      .replace(/^(?:debit|credit)\s+\d+\s+—\s*/i, '')
+      .trim();
+    const kindLabel = txKindLabel(dict, transaction.kind);
+    const displayDescription = /\s—\s/i.test(cleanDescription)
+      ? cleanDescription
+      : `${cleanDescription} — ${kindLabel}`;
+
     return (
       <tr key={transaction.id} className="hover:bg-navy-50/30">
         <td className="whitespace-nowrap px-6 py-3.5 text-navy-600">
           {date(transaction.postedAt)}
         </td>
 
-        <td className="max-w-[280px] truncate px-4 py-3.5 font-semibold text-navy-900">
-          {transaction.description
-            .replace(/^\[SIMULATED\]\s*/i, '')
-            .replace(/^Simulated\s*/i, '')
-            .trim()}
-
+        <td className="max-w-[280px] px-4 py-3.5 font-semibold text-navy-900">
+          <span className="block truncate">{displayDescription}</span>
           {transaction.isSandbox && (
-            <span className="ml-2 text-xs font-medium text-amber-700">
-              Sandbox
+            <span className="mt-1 inline-flex rounded-full bg-amber-50 px-2 py-0.5 text-[10px] font-bold text-amber-800">
+              Sandbox — simulated funds
             </span>
           )}
         </td>
