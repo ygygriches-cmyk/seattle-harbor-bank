@@ -179,7 +179,7 @@ export async function createSandboxExplorer(input: {
           verifiedAt: new Date(),
           provider: 'sandbox-banking-simulator',
           providerBeneficiaryId: `sbx_ben_${randomBytes(6).toString('hex')}`,
-          isSandbox: true,
+          isSandbox: false,
         },
       ],
     });
