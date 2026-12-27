@@ -261,7 +261,6 @@ export default function TransactionsPage() {
                       <td className="whitespace-nowrap px-5 py-3.5 text-navy-600">{dateTime(t.postedAt)}</td>
                       <td className="max-w-[260px] truncate px-4 py-3.5 font-semibold text-navy-900">
                         {t.description}
-                        {t.isSandbox && <span className="ms-2 rounded bg-gold-100 px-1.5 py-0.5 text-[9px] font-bold text-gold-800">SIM</span>}
                       </td>
                       <td className="px-4 py-3.5 text-navy-600">{txKindLabel(dict, t.kind)}</td>
                       <td className="px-4 py-3.5 text-end font-bold tabular-nums text-navy-950">
@@ -293,10 +292,6 @@ export default function TransactionsPage() {
             </div>
           )}
         </div>
-      )}
-
-      {accounts.some((a) => a.isSandbox) && (
-        <p className="text-[11px] leading-relaxed text-navy-500">{dict.dash.tx.note}</p>
       )}
 
       {selected && (
