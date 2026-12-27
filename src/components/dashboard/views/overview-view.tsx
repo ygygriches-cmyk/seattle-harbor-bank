@@ -5,7 +5,7 @@ import Link from 'next/link';
 import {
   ArrowLeftRight, Send, CreditCard, FileText, ArrowUpRight, ArrowDownRight,
   Wallet, PiggyBank, Eye, EyeOff, ArrowRight, Building2, ShieldCheck, Zap, Receipt, Clock,
-  Landmark, Users, Bell, LifeBuoy, ChevronDown, ChevronUp,
+  Landmark, Users, Bell, LifeBuoy, ChevronDown, ChevronUp, Plus, History,
 } from 'lucide-react';
 import { useApp } from '@/components/app-provider';
 import { apiFetch, errorMessage } from '@/lib/client-api';
@@ -32,7 +32,7 @@ const SLIDES = [
 ];
 
 const ALL_ACTIONS = [
-  { href: '/dashboard/transfers', label: 'Fund Wallet', icon: Wallet, desc: 'Add money to your accounts' },
+  { href: '/dashboard/transfers', label: 'Add Money', icon: Plus, desc: 'Add money to your accounts' },
   { href: '/dashboard/transfers', label: 'Transfer', icon: ArrowLeftRight, desc: 'Send money between accounts' },
   { href: '/dashboard/payments', label: 'Pay bills', icon: Send, desc: 'Schedule and pay bills' },
   { href: '/dashboard/cards', label: 'Cards', icon: CreditCard, desc: 'Manage your cards' },
@@ -115,6 +115,10 @@ export default function OverviewView() {
   const recent = data.recentTransactions || [];
   const visibleActions = showAllActions ? ALL_ACTIONS : ALL_ACTIONS.slice(0, 7);
 
+  const primary = (data.accounts || []).find((a) => a.status !== 'CLOSED' && (a.type === 'CHECKING' || a.type === 'PERSONAL')) || (data.accounts || [])[0];
+  const primaryNumber = primary?.accountNumber || '';
+  const maskedNumber = primaryNumber ? `•••• ${String(primaryNumber).slice(-4)}` : '';
+
   return (
     <div className="space-y-5" data-testid="dashboard-overview">
       <section className="flex flex-wrap items-start justify-between gap-3">
@@ -131,22 +135,24 @@ export default function OverviewView() {
 
       <section className="grid gap-4 lg:grid-cols-12">
         <div className="relative overflow-hidden rounded-2xl bg-[#0a2242] p-5 text-white shadow-sm lg:col-span-7">
-          <div className="flex items-center justify-between">
-            <p className="text-sm text-white/70">Available balance</p>
-            <span className="rounded-full bg-emerald-400/15 px-2.5 py-1 text-[10px] font-bold uppercase text-emerald-300">Active</span>
+          <div className="flex items-center justify-between gap-3">
+            <p className="text-sm font-medium text-white/90 truncate">
+              {primaryNumber ? `${hidden ? maskedNumber : primaryNumber} | ${data.user.fullName}` : 'Available balance'}
+            </p>
+            <button type="button" onClick={toggle} className="flex h-8 w-8 shrink-0 items-center justify-center rounded-full bg-white/10 text-white hover:bg-white/20" aria-label={hidden ? 'Show balance' : 'Hide balance'}>
+              {hidden ? <EyeOff className="h-4 w-4" /> : <Eye className="h-4 w-4" />}
+            </button>
           </div>
-          <p className="mt-2 font-display text-3xl font-bold tabular-nums sm:text-4xl" data-testid="overview-available-balance">
+          <p className="mt-3 font-display text-3xl font-bold tabular-nums sm:text-4xl" data-testid="overview-available-balance">
             {fmt(data.totals.availableBalanceCents)}
           </p>
+          <p className="mt-1 text-xs text-white/60">Last updated just now</p>
           <div className="mt-5 flex flex-wrap gap-2">
-            <Link href="/dashboard/transfers" className="inline-flex items-center gap-2 rounded-full bg-[#e7b84f] px-4 py-2 text-xs font-extrabold text-[#071b3d]">
-              <Wallet className="h-3.5 w-3.5" /> Fund Wallet
+            <Link href="/dashboard/transfers" className="inline-flex items-center gap-1.5 rounded-full bg-white/15 px-4 py-2 text-xs font-semibold text-white hover:bg-white/25">
+              <Plus className="h-3.5 w-3.5" /> Add Money
             </Link>
-            <Link href="/dashboard/transfers" className="inline-flex items-center gap-2 rounded-full border border-white/20 bg-white/10 px-4 py-2 text-xs font-bold text-white">
-              <ArrowLeftRight className="h-3.5 w-3.5" /> Transfer
-            </Link>
-            <Link href="/dashboard/transactions" className="inline-flex items-center gap-2 rounded-full border border-white/20 bg-white/10 px-4 py-2 text-xs font-bold text-white">
-              Activity <ArrowRight className="h-3.5 w-3.5" />
+            <Link href="/dashboard/transactions" className="inline-flex items-center gap-1.5 rounded-full bg-white/15 px-4 py-2 text-xs font-semibold text-white hover:bg-white/25">
+              <History className="h-3.5 w-3.5" /> History
             </Link>
           </div>
           <div className="mt-5 grid grid-cols-3 gap-3 border-t border-white/15 pt-4 text-sm">
@@ -268,8 +274,16 @@ export default function OverviewView() {
 
       {monthly.length > 0 && (
         <section className="rounded-2xl border border-navy-100 bg-white p-5 shadow-sm">
-          <h2 className="font-display text-lg font-bold text-navy-950">Monthly activity</h2>
-          <p className="mt-0.5 text-xs text-navy-500">Credits vs debits</p>
+          <div className="flex items-center justify-between">
+            <div>
+              <h2 className="font-display text-lg font-bold text-navy-950">Monthly activity</h2>
+              <p className="mt-0.5 text-xs text-navy-500">Credits vs debits</p>
+            </div>
+            <div className="flex items-center gap-4 text-xs">
+              <span className="flex items-center gap-1.5"><span className="h-2.5 w-2.5 rounded-full bg-emerald-500" /> Credits</span>
+              <span className="flex items-center gap-1.5"><span className="h-2.5 w-2.5 rounded-full bg-navy-400" /> Debits</span>
+            </div>
+          </div>
           <div className="mt-4 space-y-3">
             {monthly.map((m) => {
               const c = Number(m.creditsCents) || 0;
