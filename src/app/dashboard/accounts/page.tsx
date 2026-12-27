@@ -62,7 +62,11 @@ export default function DashboardAccountsPage() {
       const cleanName = name.trim().replace(/[\u0000-\u001F\u007F]/g, '');
 
       if (cleanName.length < 2) {
-        setError(dict.errors.INVALID_ACCOUNT_NAME);
+        const errMap = dict.errors as Record<string, string>;
+        setError(
+          errMap.INVALID_ACCOUNT_NAME ||
+            'Enter an account name between 2 and 60 characters.'
+        );
         return;
       }
 
@@ -76,7 +80,8 @@ export default function DashboardAccountsPage() {
 
       setAccounts(res.accounts);
       setName('');
-      setOkMsg(dict.dash.accounts.opened);
+      const acct = dict.dash.accounts as Record<string, string>;
+      setOkMsg(acct.opened || 'Account opened successfully.');
 
       window.dispatchEvent(new Event('shb:shell-refresh'));
     } catch (err) {
@@ -112,14 +117,17 @@ export default function DashboardAccountsPage() {
     }
   }
 
+  const acct = dict.dash.accounts as Record<string, string>;
+  const c = dict.dash.c as Record<string, string>;
+
   return (
     <div className="space-y-6" data-testid="accounts-page">
       <div className="flex flex-wrap items-start justify-between gap-3">
         <div>
           <h1 className="font-display text-3xl font-bold text-navy-950">
-            {dict.dash.accounts.title}
+            {acct.title || 'Accounts'}
           </h1>
-          <p className="mt-1 text-sm text-navy-600">{dict.dash.accounts.sub}</p>
+          <p className="mt-1 text-sm text-navy-600">{acct.sub || 'Manage your accounts and balances.'}</p>
         </div>
 
         <div className="flex flex-wrap items-center gap-2">
@@ -164,7 +172,7 @@ export default function DashboardAccountsPage() {
             <LoadingBlock label={dict.common.loading} />
           ) : accounts.length === 0 ? (
             <div className="panel p-10 text-center text-sm text-navy-600">
-              {dict.dash.accounts.empty}
+              {acct.empty || 'You do not have any accounts yet.'}
             </div>
           ) : (
             <div className="grid gap-5 sm:grid-cols-2">
@@ -206,19 +214,19 @@ export default function DashboardAccountsPage() {
 
                     <div className="mt-5 space-y-2.5 rounded-2xl bg-navy-50/50 p-4 text-xs">
                       <div className="flex items-center justify-between">
-                        <span className="text-navy-600">{dict.dash.c.current}</span>
+                        <span className="text-navy-600">{c.current || 'Current balance'}</span>
                         <strong className="tabular-nums text-navy-950">
                           {fmt(a.currentBalanceCents, a.currency)}
                         </strong>
                       </div>
                       <div className="flex items-center justify-between">
-                        <span className="text-navy-600">{dict.dash.c.available}</span>
+                        <span className="text-navy-600">{c.available || 'Available'}</span>
                         <strong className="tabular-nums text-navy-950">
                           {fmt(a.availableBalanceCents, a.currency)}
                         </strong>
                       </div>
                       <div className="flex items-center justify-between">
-                        <span className="text-navy-600">{dict.dash.c.holds}</span>
+                        <span className="text-navy-600">{c.holds || 'Holds'}</span>
                         <strong className="tabular-nums text-navy-950">
                           {fmt(a.activeHoldsCents, a.currency)}
                         </strong>
@@ -248,8 +256,8 @@ export default function DashboardAccountsPage() {
                           <Lock className="h-3.5 w-3.5" />
                         )}
                         {a.status === 'FROZEN'
-                          ? dict.dash.accounts.unfreeze
-                          : dict.dash.accounts.freeze}
+                          ? (acct.unfreeze || 'Unfreeze')
+                          : (acct.freeze || 'Freeze')}
                       </button>
                     )}
                   </div>
@@ -261,7 +269,7 @@ export default function DashboardAccountsPage() {
 
         <aside className="panel h-fit p-6">
           <h2 className="font-display text-lg font-bold text-navy-950">
-            {dict.dash.accounts.openTitle}
+            {acct.openTitle || 'Open an account'}
           </h2>
 
           <form
@@ -271,7 +279,7 @@ export default function DashboardAccountsPage() {
           >
             <div>
               <label htmlFor="acct-name" className="field-label">
-                {dict.dash.accounts.nameLabel}
+                {acct.nameLabel || 'Account name'}
               </label>
               <input
                 id="acct-name"
@@ -287,7 +295,7 @@ export default function DashboardAccountsPage() {
 
             <div>
               <label htmlFor="acct-type" className="field-label">
-                {dict.dash.accounts.typeLabel}
+                {acct.typeLabel || 'Account type'}
               </label>
               <select
                 id="acct-type"
@@ -298,15 +306,15 @@ export default function DashboardAccountsPage() {
                 }
                 className="field-input"
               >
-                <option value="CHECKING">{dict.dash.c.typeChecking}</option>
-                <option value="SAVINGS">{dict.dash.c.typeSavings}</option>
-                <option value="BUSINESS">{dict.dash.c.typeBusiness}</option>
+                <option value="CHECKING">{c.typeChecking || 'Checking'}</option>
+                <option value="SAVINGS">{c.typeSavings || 'Savings'}</option>
+                <option value="BUSINESS">{c.typeBusiness || 'Business'}</option>
               </select>
             </div>
 
             <button type="submit" disabled={busy} className="btn-primary w-full">
               <PlusCircle className="h-4 w-4" aria-hidden="true" />
-              {busy ? dict.common.loading : dict.dash.accounts.openBtn}
+              {busy ? dict.common.loading : (acct.openBtn || 'Open account')}
             </button>
           </form>
         </aside>
