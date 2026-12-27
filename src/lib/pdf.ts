@@ -195,7 +195,10 @@ export async function buildReceiptPdf(tx: SerializedTransaction): Promise<Uint8A
     ['Date', new Date(tx.postedAt).toISOString().slice(0, 10)],
     ['Time (UTC)', new Date(tx.postedAt).toISOString().slice(11, 19)],
     ['Status', tx.status],
-    ...(tx.accountNumber ? [['Account', `${tx.accountName || ''} ••${tx.accountNumber.slice(-4)}`]] as Array<[string, string]> : []),
+    ...(tx.accountNumber ? [
+      ['Account name', tx.accountName || '—'],
+      ['Full account number', tx.accountNumber],
+    ] as Array<[string, string]> : []),
     ...(tx.providerReference ? ([['Provider reference', tx.providerReference]] as Array<[string, string]>) : []),
   ];
 
