@@ -3,6 +3,7 @@
 
 import { useEffect, useState } from 'react';
 import Link from 'next/link';
+import { useRouter } from 'next/navigation';
 import {
   ArrowLeftRight,
   Send,
@@ -118,6 +119,7 @@ function GreetingClock({ fullName }: { fullName: string }) {
 }
 
 export default function OverviewView() {
+  const router = useRouter();
   const { dict, money, date } = useApp();
 
   const [data, setData] = useState<OverviewResponse | null>(null);
@@ -791,7 +793,15 @@ export default function OverviewView() {
                     : `${cleanDescription} — ${kindLabel}`;
 
                   return (
-                    <tr key={transaction.id} className="hover:bg-navy-50/30">
+                    <tr
+                      key={transaction.id}
+                      onClick={() => router.push(`/dashboard/transactions/${encodeURIComponent(transaction.id)}`)}
+                      onKeyDown={(e) => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); router.push(`/dashboard/transactions/${encodeURIComponent(transaction.id)}`); } }}
+                      tabIndex={0}
+                      role="link"
+                      aria-label={`View details for ${displayDescription}`}
+                      className="cursor-pointer hover:bg-navy-50/30 focus:bg-navy-50/50 focus:outline-none"
+                    >
                       <td className="whitespace-nowrap px-6 py-3.5 text-navy-600">
                         {date(transaction.postedAt)}
                       </td>
