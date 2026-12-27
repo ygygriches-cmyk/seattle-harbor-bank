@@ -780,6 +780,7 @@ export default function OverviewView() {
                   // Keep internal fixture wording out of the description.
                   const cleanDescription = transaction.description
                     .replace(/^\[SIMULATED\]\s*/i, '')
+                    .replace(/^Simulated\s+/i, '')
                     .replace(/;?\s*not real funds\s*/i, '')
                     .replace(/\s*Sandbox\s*$/i, '')
                     .replace(/^(?:debit|credit)\s+\d+\s+—\s*/i, '')
