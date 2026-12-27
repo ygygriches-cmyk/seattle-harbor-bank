@@ -217,7 +217,7 @@ async function main() {
 
       await postJournalTx({
         kind: 'OPENING_BALANCE',
-        description: Opening Balance,
+        description: memo,
         currency: 'USD',
         isSandbox: false,
         provider: 'seattle-harbor-bank',
