@@ -4,7 +4,7 @@ import { requireAuth } from '@/lib/auth';
 import { ApiError } from '@/lib/errors';
 import { serializeLedgerLine } from '@/lib/ledger';
 import { getTransactionLineForUser } from '@/lib/transaction-query';
-import { buildReceiptPdf, toCsv } from '@/lib/pdf';
+import { buildReceiptPdf, cleanDisplayDescription, cleanProviderReference, toCsv } from '@/lib/pdf';
 
 export const runtime = 'nodejs';
 export const dynamic = 'force-dynamic';
@@ -21,7 +21,7 @@ export const GET = apiRoute(async (req, ctx) => {
       ['Field', 'Value'],
       ['Reference', tx.reference],
       ['Transaction ID', tx.transactionId],
-      ['Description', tx.description],
+      ['Description', cleanDisplayDescription(tx.description)],
       ['Type', tx.kind],
       ['Direction', tx.direction],
       ['Debit', tx.debitCents],
@@ -30,6 +30,7 @@ export const GET = apiRoute(async (req, ctx) => {
       ['Running Balance (cents)', tx.runningBalanceCents],
       ['Status', tx.status],
       ['Date (UTC)', new Date(tx.postedAt).toISOString()],
+      ['Provider reference', cleanProviderReference(tx.providerReference, tx.transactionId) || ''],
     ]);
     return new NextResponse(`\uFEFF${csv}`, {
       headers: {
