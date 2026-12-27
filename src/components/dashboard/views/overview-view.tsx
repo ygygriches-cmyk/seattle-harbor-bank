@@ -123,6 +123,21 @@ export default function OverviewView() {
   const [data, setData] = useState<OverviewResponse | null>(null);
   const [error, setError] = useState('');
   const [loading, setLoading] = useState(true);
+  const [promoIndex, setPromoIndex] = useState(0);
+
+  const promotions = [
+    { title: 'Seattle Harbor Bank', description: 'Banking made simple, secure and convenient.' },
+    { title: 'Digital Best Bank Ever', description: 'Experience the future of digital banking.' },
+    { title: 'Your Money, Your Control', description: 'Manage your finances anytime, anywhere.' },
+    { title: 'Bank Smarter, Live Better', description: 'A better digital banking experience.' },
+  ];
+
+  useEffect(() => {
+    const timer = window.setInterval(() => {
+      setPromoIndex((current) => (current + 1) % promotions.length);
+    }, 4500);
+    return () => window.clearInterval(timer);
+  }, []);
 
   const [visibleAccountNumbers, setVisibleAccountNumbers] = useState<
     Record<string, boolean>
@@ -379,6 +394,15 @@ export default function OverviewView() {
             {fmt(data.totals.availableBalanceCents, 'USD')}
           </p>
 
+          <div className="mt-6 flex flex-wrap items-center gap-3">
+            <Link href="/dashboard/accounts" className="inline-flex items-center gap-2 rounded-xl bg-[#e7b84f] px-5 py-3 text-sm font-extrabold text-[#071b3d] shadow-lg transition hover:bg-[#f0ca70]">
+              <Wallet className="h-4 w-4" /> Fund Wallet
+            </Link>
+            <Link href="/dashboard/transactions" className="inline-flex items-center gap-2 rounded-xl border border-white/25 bg-white/10 px-5 py-3 text-sm font-bold text-white transition hover:bg-white/15">
+              View activity <ArrowRight className="h-4 w-4" />
+            </Link>
+          </div>
+
           <div className="mt-7 grid gap-4 border-t border-white/15 pt-5 sm:grid-cols-2">
             <div>
               <p className="text-xs text-white/65">
@@ -483,6 +507,33 @@ export default function OverviewView() {
             ))}
           </div>
         )}
+      </section>
+
+      {/* Rotating brand message — one message at a time */}
+      <section
+        aria-live="polite"
+        aria-atomic="true"
+        className="relative overflow-hidden rounded-3xl bg-[#0a2242] p-6 text-white shadow-soft sm:p-8"
+      >
+        <div className="pointer-events-none absolute -right-10 -top-16 h-48 w-48 rounded-full bg-[#d4af5a]/15 blur-3xl" />
+        <div className="relative flex min-h-[112px] items-center justify-between gap-5">
+          <div key={promoIndex} className="min-w-0 animate-[harbor-promo-in_550ms_ease-out_both]">
+            <p className="text-[10px] font-extrabold uppercase tracking-[0.22em] text-[#e7b84f]">
+              Seattle Harbor Bank
+            </p>
+            <h2 className="mt-2 font-display text-2xl font-bold tracking-tight sm:text-3xl">
+              {promotions[promoIndex].title}
+            </h2>
+            <p className="mt-2 max-w-xl text-sm leading-relaxed text-white/75 sm:text-base">
+              {promotions[promoIndex].description}
+            </p>
+          </div>
+          <div className="hidden shrink-0 gap-1.5 sm:flex" aria-hidden="true">
+            {promotions.map((item, index) => (
+              <span key={item.title} className={`h-1.5 rounded-full transition-all duration-300 ${index === promoIndex ? 'w-7 bg-[#e7b84f]' : 'w-1.5 bg-white/30'}`} />
+            ))}
+          </div>
+        </div>
       </section>
 
       {/* Savings promotion */}
@@ -692,11 +743,6 @@ export default function OverviewView() {
             <p className="mt-1 text-xs text-navy-500">
               Your latest account activity
             </p>
-            {data.recentTransactions.some((transaction) => transaction.isSandbox) && (
-              <p className="mt-2 inline-flex rounded-full bg-amber-50 px-2.5 py-1 text-[10px] font-bold text-amber-800">
-                
-              </p>
-            )}
           </div>
 
           <Link
@@ -723,60 +769,62 @@ export default function OverviewView() {
                 </tr>
               </thead>
 
-             <tbody className="divide-y divide-navy-50">
-  {data.recentTransactions.slice(0, 20).map((transaction) => {
-    const isCredit = transaction.direction === 'CREDIT';
+              <tbody className="divide-y divide-navy-50">
+                {data.recentTransactions.slice(0, 20).map((transaction) => {
+                  const isCredit = transaction.direction === 'CREDIT';
 
-    const value = isCredit
-      ? transaction.creditCents || transaction.amountCents
-      : transaction.debitCents || transaction.amountCents;
+                  const value = isCredit
+                    ? transaction.creditCents || transaction.amountCents
+                    : transaction.debitCents || transaction.amountCents;
 
-    // Remove fixture numbering from the visible description; keep sandbox disclosure.
-    const cleanDescription = transaction.description
-      .replace(/^\[SIMULATED\]\s*/i, '')
-      .replace(/^Simulated\s*/i, '')
-      .replace(/;?\s*not real funds\s*/i, '')
-      .replace(/\s*Sandbox\s*$/i, '')
-      .replace(/^(?:debit|credit)\s+\d+\s+—\s*/i, '')
-      .trim();
-    const kindLabel = txKindLabel(dict, transaction.kind);
-    const displayDescription = /\s—\s/i.test(cleanDescription)
-      ? cleanDescription
-      : `${cleanDescription} — ${kindLabel}`;
+                  // Keep internal fixture wording out of the description, while
+                  // retaining an explicit Sandbox marker for simulated records.
+                  const cleanDescription = transaction.description
+                    .replace(/^\[SIMULATED\]\s*/i, '')
+                    .replace(/;?\s*not real funds\s*/i, '')
+                    .replace(/\s*Sandbox\s*$/i, '')
+                    .replace(/^(?:debit|credit)\s+\d+\s+—\s*/i, '')
+                    .trim();
+                  const kindLabel = txKindLabel(dict, transaction.kind);
+                  const displayDescription = /\s—\s/i.test(cleanDescription)
+                    ? cleanDescription
+                    : `${cleanDescription} — ${kindLabel}`;
 
-    return (
-      <tr key={transaction.id} className="hover:bg-navy-50/30">
-        <td className="whitespace-nowrap px-6 py-3.5 text-navy-600">
-          {date(transaction.postedAt)}
-        </td>
-
-        <td className="max-w-[280px] px-4 py-3.5 font-semibold text-navy-900">
-          <span className="block truncate">{displayDescription}</span>
-        </td>
-
-        <td className="px-4 py-3.5 text-navy-600">
-          {txKindLabel(dict, transaction.kind)}
-        </td>
-
-        <td
-          className={`whitespace-nowrap px-6 py-3.5 text-end font-bold tabular-nums ${
-            isCredit ? 'text-emerald-700' : 'text-navy-950'
-          }`}
-        >
-          <span className="inline-flex items-center gap-1">
-            {isCredit ? (
-              <ArrowUpRight className="h-3.5 w-3.5" />
-            ) : (
-              <ArrowDownRight className="h-3.5 w-3.5" />
-            )}
-            {isCredit ? '+' : '-'}
-            {money(value, transaction.currency)}
-          </span>
-        </td>
-      </tr>
-    );
-  })}
-</tbody>
+                  return (
+                    <tr key={transaction.id} className="hover:bg-navy-50/30">
+                      <td className="whitespace-nowrap px-6 py-3.5 text-navy-600">
+                        {date(transaction.postedAt)}
+                      </td>
+                      <td className="max-w-[280px] px-4 py-3.5 font-semibold text-navy-900">
+                        <span className="block truncate">{displayDescription}</span>
+                        {transaction.isSandbox && (
+                          <span className="mt-1 inline-flex rounded-full bg-amber-50 px-2 py-0.5 text-[10px] font-bold text-amber-800">
+                            Sandbox — simulated funds
+                          </span>
+                        )}
+                      </td>
+<td className="px-4 py-3.5 text-navy-600">
+                        {txKindLabel(dict, transaction.kind)}
+                      </td>
+                      <td
+                        className={`whitespace-nowrap px-6 py-3.5 text-end font-bold tabular-nums ${
+                          isCredit ? 'text-emerald-700' : 'text-navy-950'
+                        }`}
+                      >
+                        <span className="inline-flex items-center gap-1">
+                          {isCredit ? (
+                            <ArrowUpRight className="h-3.5 w-3.5" />
+                          ) : (
+                            <ArrowDownRight className="h-3.5 w-3.5" />
+                          )}
+                          {isCredit ? '+' : '-'}
+                          {money(value, transaction.currency)}
+                        </span>
+                      </td>
+                    </tr>
+                  );
+                })}
+              </tbody>
             </table>
           </div>
         )}
