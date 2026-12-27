@@ -15,7 +15,8 @@ import ig from './locales/ig.json';
 import ha from './locales/ha.json';
 import sw from './locales/sw.json';
 
-const en = { ...enA, ...enB, ...enC } as typeof enA & typeof enB & typeof enC;
+// eslint-disable-next-line @typescript-eslint/no-explicit-any
+const en: any = { ...enA, ...enB, ...enC };
 
 export type LocaleCode =
   | 'en'
@@ -34,7 +35,7 @@ export type LocaleCode =
   | 'sw';
 export type TextDirection = 'ltr' | 'rtl';
 
-/** Fully open nested string maps so incomplete locale JSON cannot break the build */
+/** Open dictionary type so incomplete locale keys never fail the production build */
 // eslint-disable-next-line @typescript-eslint/no-explicit-any
 export type Dictionary = any;
 
@@ -47,19 +48,19 @@ export interface LocaleMeta {
 }
 export const LOCALES: LocaleMeta[] = [
   { code: 'en', name: 'English', nativeName: en.meta.name, bcp47: 'en-US', dir: 'ltr' },
-  { code: 'fr', name: 'French', nativeName: fr.meta.name, bcp47: 'fr-FR', dir: 'ltr' },
-  { code: 'es', name: 'Spanish', nativeName: es.meta.name, bcp47: 'es-ES', dir: 'ltr' },
-  { code: 'pt', name: 'Portuguese', nativeName: pt.meta.name, bcp47: 'pt-PT', dir: 'ltr' },
-  { code: 'de', name: 'German', nativeName: de.meta.name, bcp47: 'de-DE', dir: 'ltr' },
-  { code: 'it', name: 'Italian', nativeName: it.meta.name, bcp47: 'it-IT', dir: 'ltr' },
-  { code: 'nl', name: 'Dutch', nativeName: nl.meta.name, bcp47: 'nl-NL', dir: 'ltr' },
-  { code: 'ar', name: 'Arabic', nativeName: ar.meta.name, bcp47: 'ar-SA', dir: 'rtl' },
-  { code: 'zh', name: 'Chinese', nativeName: zh.meta.name, bcp47: 'zh-CN', dir: 'ltr' },
-  { code: 'ja', name: 'Japanese', nativeName: ja.meta.name, bcp47: 'ja-JP', dir: 'ltr' },
-  { code: 'yo', name: 'Yoruba', nativeName: yo.meta.name, bcp47: 'yo-NG', dir: 'ltr' },
-  { code: 'ig', name: 'Igbo', nativeName: ig.meta.name, bcp47: 'ig-NG', dir: 'ltr' },
-  { code: 'ha', name: 'Hausa', nativeName: ha.meta.name, bcp47: 'ha-NG', dir: 'ltr' },
-  { code: 'sw', name: 'Swahili', nativeName: sw.meta.name, bcp47: 'sw-KE', dir: 'ltr' },
+  { code: 'fr', name: 'French', nativeName: (fr as { meta: { name: string } }).meta.name, bcp47: 'fr-FR', dir: 'ltr' },
+  { code: 'es', name: 'Spanish', nativeName: (es as { meta: { name: string } }).meta.name, bcp47: 'es-ES', dir: 'ltr' },
+  { code: 'pt', name: 'Portuguese', nativeName: (pt as { meta: { name: string } }).meta.name, bcp47: 'pt-PT', dir: 'ltr' },
+  { code: 'de', name: 'German', nativeName: (de as { meta: { name: string } }).meta.name, bcp47: 'de-DE', dir: 'ltr' },
+  { code: 'it', name: 'Italian', nativeName: (it as { meta: { name: string } }).meta.name, bcp47: 'it-IT', dir: 'ltr' },
+  { code: 'nl', name: 'Dutch', nativeName: (nl as { meta: { name: string } }).meta.name, bcp47: 'nl-NL', dir: 'ltr' },
+  { code: 'ar', name: 'Arabic', nativeName: (ar as { meta: { name: string } }).meta.name, bcp47: 'ar-SA', dir: 'rtl' },
+  { code: 'zh', name: 'Chinese', nativeName: (zh as { meta: { name: string } }).meta.name, bcp47: 'zh-CN', dir: 'ltr' },
+  { code: 'ja', name: 'Japanese', nativeName: (ja as { meta: { name: string } }).meta.name, bcp47: 'ja-JP', dir: 'ltr' },
+  { code: 'yo', name: 'Yoruba', nativeName: (yo as { meta: { name: string } }).meta.name, bcp47: 'yo-NG', dir: 'ltr' },
+  { code: 'ig', name: 'Igbo', nativeName: (ig as { meta: { name: string } }).meta.name, bcp47: 'ig-NG', dir: 'ltr' },
+  { code: 'ha', name: 'Hausa', nativeName: (ha as { meta: { name: string } }).meta.name, bcp47: 'ha-NG', dir: 'ltr' },
+  { code: 'sw', name: 'Swahili', nativeName: (sw as { meta: { name: string } }).meta.name, bcp47: 'sw-KE', dir: 'ltr' },
 ];
 const LOCALE_SET = new Set<string>(LOCALES.map((l) => l.code));
 export function isLocale(value: unknown): value is LocaleCode {
@@ -102,21 +103,23 @@ function mergeWithEnglish(
   }
   return out;
 }
-const RAW: Record<LocaleCode, typeof en> = {
+
+// eslint-disable-next-line @typescript-eslint/no-explicit-any
+const RAW: Record<LocaleCode, any> = {
   en,
-  fr: fr as typeof en,
-  es: es as typeof en,
-  pt: pt as typeof en,
-  de: de as typeof en,
-  it: it as typeof en,
-  nl: nl as typeof en,
-  ar: ar as typeof en,
-  zh: zh as typeof en,
-  ja: ja as typeof en,
-  yo: yo as typeof en,
-  ig: ig as typeof en,
-  ha: ha as typeof en,
-  sw: sw as typeof en,
+  fr,
+  es,
+  pt,
+  de,
+  it,
+  nl,
+  ar,
+  zh,
+  ja,
+  yo,
+  ig,
+  ha,
+  sw,
 };
 const MERGED = new Map<LocaleCode, Dictionary>();
 export function getDictionary(
@@ -130,8 +133,8 @@ export function getDictionary(
     code === 'en'
       ? en
       : mergeWithEnglish(
-          en as unknown as JsonObject,
-          translation as unknown as JsonObject
+          en as JsonObject,
+          translation as JsonObject
         );
   MERGED.set(code, merged);
   return merged;
@@ -157,18 +160,18 @@ export function errorText(
   dict: Dictionary,
   code: string | undefined | null
 ): string {
-  if (!code) return dict.common.errorGeneric;
-  const map = dict.errors as Record<string, string>;
-  const enMap = en.errors as Record<string, string>;
-  return map[code] || enMap[code] || dict.common.errorGeneric;
+  if (!code) return dict.common?.errorGeneric || 'Something went wrong.';
+  const map = (dict.errors || {}) as Record<string, string>;
+  const enMap = (en.errors || {}) as Record<string, string>;
+  return map[code] || enMap[code] || dict.common?.errorGeneric || 'Something went wrong.';
 }
 export function fieldErrorText(
   dict: Dictionary,
   code: string | undefined | null
 ): string {
   if (!code) return '';
-  const map = dict.validation as Record<string, string>;
-  const enMap = en.validation as Record<string, string>;
+  const map = (dict.validation || {}) as Record<string, string>;
+  const enMap = (en.validation || {}) as Record<string, string>;
   const shortKey =
     code.startsWith('validation') && code.length > 10
       ? code.slice(10).charAt(0).toLowerCase() + code.slice(11)
