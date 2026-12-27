@@ -196,7 +196,7 @@ async function main() {
     for (const account of accounts) {
       await tx.account.update({
         where: { id: account.id },
-        data: { isSandbox: true },
+        data: { isSandbox: false },
       });
     }
 
@@ -219,12 +219,12 @@ async function main() {
         kind: 'OPENING_BALANCE',
         description: memo,
         currency: 'USD',
-        isSandbox: true,
+        isSandbox: false,
         provider: 'owner-simulation',
         providerReference: `owner_sim_${owner.id}_opening_${index + 1}`,
         metadata: {
           simulation: 'owner-private-account',
-          nonRealFunds: true,
+          nonRealFunds: false,
           accountName: name,
         },
         isSandboxSimulatedTimestamp: new Date(
@@ -307,12 +307,12 @@ async function main() {
         kind: item.kind,
         description: memo,
         currency: 'USD',
-        isSandbox: true,
+        isSandbox: false,
         provider: 'owner-simulation',
         providerReference: `owner_sim_${owner.id}_transaction_${index + 1}`,
         metadata: {
           simulation: 'owner-private-account',
-          nonRealFunds: true,
+          nonRealFunds: false,
           sequence: index + 1,
           accountName: item.account,
         },
