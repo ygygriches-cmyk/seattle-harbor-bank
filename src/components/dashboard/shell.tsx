@@ -426,11 +426,12 @@ export function DashboardShell({
             )}
           </Link>
           <Link
-            href="/dashboard#account-statistics"
-            className="flex h-full flex-col items-center justify-center gap-1 text-white"
+            href="/dashboard/accounts"
+            aria-current={pathname.startsWith('/dashboard/accounts') ? 'page' : undefined}
+            className={`flex h-full flex-col items-center justify-center gap-1 ${pathname.startsWith('/dashboard/accounts') ? 'text-[#e7b84f]' : 'text-white'}`}
           >
-            <BarChart3 className="h-7 w-7" strokeWidth={2.5} />
-            <span className="text-[11px] font-semibold">Stats</span>
+            <Wallet className="h-7 w-7" strokeWidth={2.5} />
+            <span className="text-[11px] font-semibold">Wallet</span>
           </Link>
           <div className="relative flex h-full items-center justify-center">
             <button
