@@ -36,7 +36,7 @@ export const POST = apiRoute(async (req) => {
       data: {
         ...(isEmailChange ? { email: record.email, pendingEmail: null } : {}),
         emailVerifiedAt: user.emailVerifiedAt || new Date(),
-        status: 'ACTIVE',
+        status: user.phoneVerificationRequired && !user.phoneVerifiedAt ? 'PENDING_VERIFICATION' : 'ACTIVE',
         failedLoginAttempts: 0,
         lockedUntil: null,
       },
@@ -45,13 +45,13 @@ export const POST = apiRoute(async (req) => {
       where: { email: record.email, type: 'EMAIL_VERIFICATION', usedAt: null },
       data: { usedAt: new Date() },
     });
-    if (!user.emailVerifiedAt) {
+    if (!user.emailVerifiedAt && (!user.phoneVerificationRequired || user.phoneVerifiedAt)) {
       await createNotification(
         {
           userId: user.id,
           category: 'ACCOUNT',
           title: 'Welcome to Seattle Harbor Bank',
-          body: 'Your email is verified and your personal ledger account is ready.',
+          body: 'Your email address and phone number are verified. Your account setup is complete.',
           titleKey: 'notifWelcomeTitle',
           bodyKey: 'notifWelcomeBody',
           href: '/dashboard',
