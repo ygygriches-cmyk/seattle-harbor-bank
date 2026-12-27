@@ -16,6 +16,37 @@ function ascii(text: string | null | undefined, max = 80): string {
     .slice(0, max);
 }
 
+/** Strip sandbox / simulated wording from transaction descriptions for display. */
+export function cleanDisplayDescription(desc: string | null | undefined): string {
+  if (!desc) return '';
+  return desc
+    .replace(/^\[SANDBOX\]\s*/i, '')
+    .replace(/^\[SIMULATED\]\s*/i, '')
+    .replace(/^Simulated\s+/i, '')
+    .replace(/;?\s*not real funds\s*/i, '')
+    .replace(/\s*Sandbox\s*$/i, '')
+    // Fix non-ASCII dashes that become "?" after ascii()
+    .replace(/\s*\?\s*/g, ' - ')
+    .replace(/\s*[—–]\s*/g, ' - ')
+    .replace(/\s{2,}/g, ' ')
+    .trim();
+}
+
+/** Turn internal sim provider refs into a bank-style reference. */
+export function cleanProviderReference(
+  ref: string | null | undefined,
+  fallbackId?: string | null,
+): string | null {
+  if (!ref) return null;
+  if (/sim_|sandbox|owner_sim/i.test(ref)) {
+    const hex =
+      ref.replace(/[^a-z0-9]/gi, '').slice(-16).toUpperCase() ||
+      (fallbackId || 'REF').replace(/[^a-z0-9]/gi, '').slice(-12).toUpperCase();
+    return `SHB-${hex}`;
+  }
+  return ref;
+}
+
 function simpleMoney(cents: string, currency = 'USD'): string {
   const value = BigInt(cents);
   const abs = value < 0n ? -value : value;
@@ -117,7 +148,7 @@ export async function buildStatementPdf(input: {
     }
     const dateText = new Date(row.date).toISOString().slice(0, 10);
     page.drawText(dateText, { x: 41, y, size: 7, font: regular, color: SLATE });
-    page.drawText(ascii(row.description, 24), { x: 103, y, size: 7, font: regular, color: NAVY });
+    page.drawText(ascii(cleanDisplayDescription(row.description), 24), { x: 103, y, size: 7, font: regular, color: NAVY });
     page.drawText(ascii(row.reference, 20), { x: 245, y, size: 6.8, font: regular, color: SLATE });
     if (row.debitCents !== '0') {
       const val = simpleMoney(row.debitCents, input.currency).replace('$', '');
@@ -168,11 +199,14 @@ export async function buildReceiptPdf(tx: SerializedTransaction): Promise<Uint8A
   });
   y -= 32;
 
+  const displayDescription = cleanDisplayDescription(tx.description);
+  const displayProviderRef = cleanProviderReference(tx.providerReference, tx.transactionId || tx.id);
+
   const fields: Array<[string, string]> = [
     ['Transaction ID', tx.transactionId],
     ['Entry ID', tx.id],
     ['Reference number', tx.reference],
-    ['Description', tx.description],
+    ['Description', displayDescription],
     ['Transaction type', `${tx.kind} (${tx.direction})`],
     ['Debit amount', simpleMoney(tx.debitCents, tx.currency)],
     ['Credit amount', simpleMoney(tx.creditCents, tx.currency)],
@@ -180,11 +214,15 @@ export async function buildReceiptPdf(tx: SerializedTransaction): Promise<Uint8A
     ['Date', new Date(tx.postedAt).toISOString().slice(0, 10)],
     ['Time (UTC)', new Date(tx.postedAt).toISOString().slice(11, 19)],
     ['Status', tx.status],
-    ...(tx.accountNumber ? [
-      ['Account name', tx.accountName || '—'],
-      ['Full account number', tx.accountNumber],
-    ] as Array<[string, string]> : []),
-    ...(tx.providerReference ? ([['Provider reference', tx.providerReference]] as Array<[string, string]>) : []),
+    ...(tx.accountNumber
+      ? ([
+          ['Account name', tx.accountName || '—'],
+          ['Full account number', tx.accountNumber],
+        ] as Array<[string, string]>)
+      : []),
+    ...(displayProviderRef
+      ? ([['Provider reference', displayProviderRef]] as Array<[string, string]>)
+      : []),
   ];
 
   for (const [label, value] of fields) {
