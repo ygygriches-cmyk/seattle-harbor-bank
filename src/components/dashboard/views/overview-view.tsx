@@ -4,13 +4,13 @@ import { useEffect, useState } from 'react';
 import Link from 'next/link';
 import {
   ArrowLeftRight, Send, CreditCard, FileText, ArrowUpRight, ArrowDownRight,
-  Wallet, PiggyBank, Eye, EyeOff, ArrowRight, Building2, ShieldCheck, Zap, Receipt, Clock,
+  Wallet, PiggyBank, Eye, EyeOff, ArrowRight, Building2, ShieldCheck, Zap, Receipt,
   Landmark, Users, Bell, LifeBuoy, ChevronDown, ChevronUp, Plus, History,
 } from 'lucide-react';
 import { useApp } from '@/components/app-provider';
 import { apiFetch, errorMessage } from '@/lib/client-api';
 import { accountTypeLabel, txKindLabel, type AccountSummary, type TxItem } from '../shared';
-import { BalanceToggleButton, useHiddenBalances, MASKED_BALANCE } from '@/components/balance-visibility';
+import { useHiddenBalances, MASKED_BALANCE } from '@/components/balance-visibility';
 import { LiveDateTime } from '@/components/live-datetime';
 
 interface OverviewResponse {
@@ -121,16 +121,12 @@ export default function OverviewView() {
 
   return (
     <div className="space-y-5" data-testid="dashboard-overview">
-      <section className="flex flex-wrap items-start justify-between gap-3">
-        <div>
-          <p className="text-[11px] font-bold uppercase tracking-[0.16em] text-navy-400">Seattle Harbor Bank</p>
-          <h1 className="mt-1 font-display text-2xl font-bold text-navy-950">{greet}, {firstName(data.user.fullName)}</h1>
-          <div className="mt-1.5 flex items-center gap-2 text-xs text-navy-500">
-            <Clock className="h-3.5 w-3.5 text-navy-400" aria-hidden="true" />
-            <LiveDateTime className="font-medium tabular-nums text-navy-600" />
-          </div>
+      <section>
+        <p className="text-[11px] font-bold uppercase tracking-[0.16em] text-navy-400">Seattle Harbor Bank</p>
+        <h1 className="mt-1 font-display text-2xl font-bold text-navy-950">{greet}, {firstName(data.user.fullName)}</h1>
+        <div className="mt-1.5 text-xs text-navy-500">
+          <LiveDateTime className="font-medium tabular-nums text-navy-600" />
         </div>
-        <BalanceToggleButton hidden={hidden} onToggle={toggle} className="border-navy-200 text-navy-800 hover:bg-navy-50" />
       </section>
 
       <section className="grid gap-4 lg:grid-cols-12">
