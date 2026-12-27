@@ -729,13 +729,13 @@ export default function OverviewView() {
                   // Keep internal fixture wording out of the description, while
                   // retaining an explicit Sandbox marker for simulated records.
                   const cleanDescription = transaction.description
-                    .replace(/^\\[SIMULATED\\]\\s*/i, '')
-                    .replace(/;?\\s*not real funds\\s*/i, '')
-                    .replace(/\\s*Sandbox\\s*$/i, '')
-                    .replace(/^(?:debit|credit)\\s+\\d+\\s+—\\s*/i, '')
+                    .replace(/^\[SIMULATED\]\s*/i, '')
+                    .replace(/;?\s*not real funds\s*/i, '')
+                    .replace(/\s*Sandbox\s*$/i, '')
+                    .replace(/^(?:debit|credit)\s+\d+\s+—\s*/i, '')
                     .trim();
                   const kindLabel = txKindLabel(dict, transaction.kind);
-                  const displayDescription = /\\s—\\s/i.test(cleanDescription)
+                  const displayDescription = /\s—\s/i.test(cleanDescription)
                     ? cleanDescription
                     : `${cleanDescription} — ${kindLabel}`;
 
