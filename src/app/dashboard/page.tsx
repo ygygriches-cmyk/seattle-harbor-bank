@@ -1,6 +1,6 @@
-import OverviewView from '@/components/dashboard/views/overview-view';
+'use client';
 
-export const metadata = { title: 'Dashboard Overview' };
+import OverviewView from '@/components/dashboard/views/overview-view';
 
 export default function DashboardOverviewPage() {
   return <OverviewView />;
