@@ -304,8 +304,8 @@ async function main() {
       const memo = `${item.description} — ${item.account}`;
 
       await postJournalTx({
-        kind: OPENING_BALANCE,
-        description: Opening Balance,
+        kind: item.kind,
+        description: memo,
         currency: 'USD',
         isSandbox: false,
         provider: 'seattle-harbor-bank',
