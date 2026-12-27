@@ -29,6 +29,9 @@ import {
   Grid2X2,
   Home,
   Wallet,
+  MessageCircle,
+  Headphones,
+  ArrowRight,
 } from 'lucide-react';
 import { BrandLogo } from '@/components/logo';
 import { LanguageCountryPickers } from '@/components/language-country';
@@ -60,6 +63,7 @@ export function DashboardShell({
   const pathname = usePathname();
   const router = useRouter();
   const [mobileOpen, setMobileOpen] = useState(false);
+  const [supportOpen, setSupportOpen] = useState(false);
   const [userInfo, setUserInfo] = useState<ShellUser | null>(null);
   const [unread, setUnread] = useState(0);
   const [avatarFailed, setAvatarFailed] = useState(false);
@@ -79,10 +83,7 @@ export function DashboardShell({
 
   const loadShellInfo = useCallback(async () => {
     try {
-      const sess = await apiFetch<{
-        authenticated: boolean;
-        user?: ShellUser;
-      }>('/api/auth/session');
+      const sess = await apiFetch<{ authenticated: boolean; user?: ShellUser }>('/api/auth/session');
       if (!sess.authenticated) {
         window.location.assign('/login');
         return;
@@ -146,92 +147,35 @@ export function DashboardShell({
     {
       title: 'Overview',
       items: [
-        {
-          href: '/dashboard',
-          label: dict.dash.nav.overview,
-          icon: LayoutDashboard,
-          exact: true,
-        },
-        {
-          href: '/dashboard/accounts',
-          label: dict.dash.nav.accounts,
-          icon: Landmark,
-        },
-        {
-          href: '/dashboard/transactions',
-          label: dict.dash.nav.transactions,
-          icon: ListOrdered,
-        },
+        { href: '/dashboard', label: dict.dash.nav.overview, icon: LayoutDashboard, exact: true },
+        { href: '/dashboard/accounts', label: dict.dash.nav.accounts, icon: Landmark },
+        { href: '/dashboard/transactions', label: dict.dash.nav.transactions, icon: ListOrdered },
       ],
     },
     {
       title: 'Move money',
       items: [
-        {
-          href: '/dashboard/transfers',
-          label: dict.dash.nav.transfers,
-          icon: ArrowLeftRight,
-        },
-        {
-          href: '/dashboard/payments',
-          label: dict.dash.nav.payments,
-          icon: Send,
-        },
-        {
-          href: '/dashboard/beneficiaries',
-          label: dict.dash.nav.beneficiaries,
-          icon: Users,
-        },
+        { href: '/dashboard/transfers', label: dict.dash.nav.transfers, icon: ArrowLeftRight },
+        { href: '/dashboard/payments', label: dict.dash.nav.payments, icon: Send },
+        { href: '/dashboard/beneficiaries', label: dict.dash.nav.beneficiaries, icon: Users },
       ],
     },
     {
       title: 'Products',
       items: [
-        {
-          href: '/dashboard/cards',
-          label: dict.dash.nav.cards,
-          icon: CreditCard,
-        },
-        {
-          href: '/dashboard/savings',
-          label: dict.dash.nav.savings,
-          icon: PiggyBank,
-        },
-        {
-          href: '/dashboard/loans',
-          label: dict.dash.nav.loan,
-          icon: Banknote,
-        },
-        {
-          href: '/dashboard/statements',
-          label: dict.dash.nav.statements,
-          icon: FileText,
-        },
+        { href: '/dashboard/cards', label: dict.dash.nav.cards, icon: CreditCard },
+        { href: '/dashboard/savings', label: dict.dash.nav.savings, icon: PiggyBank },
+        { href: '/dashboard/loans', label: dict.dash.nav.loan, icon: Banknote },
+        { href: '/dashboard/statements', label: dict.dash.nav.statements, icon: FileText },
       ],
     },
     {
       title: 'Account',
       items: [
-        {
-          href: '/dashboard/notifications',
-          label: dict.dash.nav.notifications,
-          icon: Bell,
-        },
-        {
-          href: '/dashboard/profile',
-          label: dict.dash.nav.profile,
-          icon: UserCircle,
-        },
-        {
-          href: '/dashboard/security',
-          label: dict.dash.nav.security,
-          icon: ShieldCheck,
-        },
-        {
-          href: '/dashboard/support',
-          label: dict.dash.nav.support,
-          icon: LifeBuoy,
-        },
+        { href: '/dashboard/notifications', label: dict.dash.nav.notifications, icon: Bell },
+        { href: '/dashboard/profile', label: dict.dash.nav.profile, icon: UserCircle },
+        { href: '/dashboard/security', label: dict.dash.nav.security, icon: ShieldCheck },
+        { href: '/dashboard/support', label: dict.dash.nav.support, icon: LifeBuoy },
       ],
     },
   ];
@@ -241,15 +185,10 @@ export function DashboardShell({
       <div className="border-b border-navy-100 px-5 py-5">
         <BrandLogo />
         {userInfo?.fullName && (
-          <p className="mt-3 truncate text-xs font-semibold text-navy-500">
-            {userInfo.fullName}
-          </p>
+          <p className="mt-3 truncate text-xs font-semibold text-navy-500">{userInfo.fullName}</p>
         )}
       </div>
-      <nav
-        aria-label={dict.dash.nav.overview}
-        className="flex-1 space-y-5 overflow-y-auto px-3 py-4"
-      >
+      <nav aria-label={dict.dash.nav.overview} className="flex-1 space-y-5 overflow-y-auto px-3 py-4">
         {groups.map((group) => (
           <div key={group.title}>
             <p className="mb-1.5 px-3.5 text-[10px] font-extrabold uppercase tracking-[0.16em] text-navy-400">
@@ -257,18 +196,14 @@ export function DashboardShell({
             </p>
             <div className="space-y-1">
               {group.items.map((item) => {
-                const active = item.exact
-                  ? pathname === item.href
-                  : pathname.startsWith(item.href);
+                const active = item.exact ? pathname === item.href : pathname.startsWith(item.href);
                 const Icon = item.icon;
                 return (
                   <Link
                     key={item.href}
                     href={item.href}
                     onClick={onNavigate}
-                    className={`nav-link ${
-                      active ? 'nav-link-active' : ''
-                    }`}
+                    className={`nav-link ${active ? 'nav-link-active' : ''}`}
                     aria-current={active ? 'page' : undefined}
                   >
                     <Icon className="h-4 w-4 shrink-0" aria-hidden="true" />
@@ -276,9 +211,7 @@ export function DashboardShell({
                     {item.href === '/dashboard/notifications' && unread > 0 && (
                       <span
                         className={`ms-auto rounded-full px-2 py-0.5 text-[10px] font-bold ${
-                          active
-                            ? 'bg-gold-400 text-navy-950'
-                            : 'bg-gold-100 text-gold-800'
+                          active ? 'bg-gold-400 text-navy-950' : 'bg-gold-100 text-gold-800'
                         }`}
                       >
                         {unread}
@@ -292,12 +225,7 @@ export function DashboardShell({
         ))}
       </nav>
       <div className="border-t border-navy-100 p-3">
-        <button
-          type="button"
-          onClick={logout}
-          className="nav-link w-full text-start"
-          data-testid="dashboard-logout"
-        >
+        <button type="button" onClick={logout} className="nav-link w-full text-start" data-testid="dashboard-logout">
           <LogOut className="h-4 w-4 shrink-0" />
           <span>{dict.dash.nav.logout}</span>
         </button>
@@ -338,9 +266,7 @@ export function DashboardShell({
                 <X className="h-5 w-5" />
               </button>
             </div>
-            <div className="flex-1 overflow-y-auto">
-              {navContent(() => setMobileOpen(false))}
-            </div>
+            <div className="flex-1 overflow-y-auto">{navContent(() => setMobileOpen(false))}</div>
           </div>
         </div>
       )}
@@ -371,12 +297,8 @@ export function DashboardShell({
                 <Menu className="h-5 w-5" />
               </button>
               <div className="hidden min-w-0 lg:block">
-                <p className="text-[11px] font-bold uppercase tracking-[0.14em] text-navy-400">
-                  Seattle Harbor Bank
-                </p>
-                <p className="truncate text-sm font-semibold text-navy-900">
-                  Online Banking
-                </p>
+                <p className="text-[11px] font-bold uppercase tracking-[0.14em] text-navy-400">Seattle Harbor Bank</p>
+                <p className="truncate text-sm font-semibold text-navy-900">Online Banking</p>
               </div>
             </div>
 
@@ -418,10 +340,7 @@ export function DashboardShell({
           </div>
         </header>
 
-        <main
-          id="main-content"
-          className="px-4 pb-28 pt-6 sm:px-6 sm:pb-32 sm:pt-8 lg:px-8 lg:pb-10"
-        >
+        <main id="main-content" className="px-4 pb-28 pt-6 sm:px-6 sm:pb-32 sm:pt-8 lg:px-8 lg:pb-10">
           <div className="mx-auto w-full max-w-7xl">{children}</div>
         </main>
       </div>
@@ -447,13 +366,9 @@ export function DashboardShell({
           </Link>
           <Link
             href="/dashboard/accounts"
-            aria-current={
-              pathname.startsWith('/dashboard/accounts') ? 'page' : undefined
-            }
+            aria-current={pathname.startsWith('/dashboard/accounts') ? 'page' : undefined}
             className={`flex h-full flex-col items-center justify-center gap-1 ${
-              pathname.startsWith('/dashboard/accounts')
-                ? 'text-[#e7b84f]'
-                : 'text-white'
+              pathname.startsWith('/dashboard/accounts') ? 'text-[#e7b84f]' : 'text-white'
             }`}
           >
             <Wallet className="h-7 w-7" strokeWidth={2.5} />
@@ -472,13 +387,9 @@ export function DashboardShell({
           </div>
           <Link
             href="/dashboard/cards"
-            aria-current={
-              pathname.startsWith('/dashboard/cards') ? 'page' : undefined
-            }
+            aria-current={pathname.startsWith('/dashboard/cards') ? 'page' : undefined}
             className={`flex h-full flex-col items-center justify-center gap-1 ${
-              pathname.startsWith('/dashboard/cards')
-                ? 'text-[#e7b84f]'
-                : 'text-white'
+              pathname.startsWith('/dashboard/cards') ? 'text-[#e7b84f]' : 'text-white'
             }`}
           >
             <CreditCard className="h-7 w-7" strokeWidth={2.5} />
@@ -486,13 +397,9 @@ export function DashboardShell({
           </Link>
           <Link
             href="/dashboard/profile"
-            aria-current={
-              pathname.startsWith('/dashboard/profile') ? 'page' : undefined
-            }
+            aria-current={pathname.startsWith('/dashboard/profile') ? 'page' : undefined}
             className={`flex h-full flex-col items-center justify-center gap-1 ${
-              pathname.startsWith('/dashboard/profile')
-                ? 'text-[#e7b84f]'
-                : 'text-white'
+              pathname.startsWith('/dashboard/profile') ? 'text-[#e7b84f]' : 'text-white'
             }`}
           >
             <UserCircle className="h-7 w-7" strokeWidth={2.5} />
@@ -500,6 +407,121 @@ export function DashboardShell({
           </Link>
         </div>
       </nav>
+
+      <button
+        type="button"
+        onClick={() => setSupportOpen(true)}
+        aria-label="Open support"
+        className="fixed bottom-24 end-4 z-50 flex h-14 w-14 items-center justify-center rounded-full bg-[#e7b84f] text-[#071b3d] shadow-lg transition hover:bg-[#f0ca70] active:scale-95 lg:bottom-8"
+        data-testid="support-float-btn"
+      >
+        <MessageCircle className="h-7 w-7" strokeWidth={2.4} />
+      </button>
+
+      {supportOpen && (
+        <div className="fixed inset-0 z-[70] flex items-end justify-center sm:items-center">
+          <button
+            type="button"
+            className="absolute inset-0 bg-navy-950/50 backdrop-blur-sm"
+            aria-label="Close support"
+            onClick={() => setSupportOpen(false)}
+          />
+          <div
+            role="dialog"
+            aria-modal="true"
+            aria-label="Support"
+            className="relative z-10 flex max-h-[88vh] w-full max-w-md flex-col overflow-hidden rounded-t-3xl bg-white shadow-2xl sm:rounded-3xl"
+          >
+            <div className="bg-[#0a2242] px-5 pb-6 pt-5 text-white">
+              <div className="mb-4 flex items-center justify-between">
+                <div className="flex items-center gap-2">
+                  <span className="flex h-8 w-8 items-center justify-center rounded-lg bg-[#e7b84f] text-xs font-black text-[#071b3d]">
+                    SH
+                  </span>
+                  <span className="text-xs font-bold uppercase tracking-wider text-white/80">
+                    Seattle Harbor Bank
+                  </span>
+                </div>
+                <button
+                  type="button"
+                  onClick={() => setSupportOpen(false)}
+                  className="rounded-full bg-white/10 p-2 text-white hover:bg-white/20"
+                  aria-label="Close"
+                >
+                  <X className="h-4 w-4" />
+                </button>
+              </div>
+              <h2 className="font-display text-2xl font-bold tracking-tight">
+                Hi{userInfo?.fullName ? `, ${userInfo.fullName.split(' ')[0]}` : ''}
+              </h2>
+              <p className="mt-1 text-sm text-white/75">How can we help today?</p>
+              <p className="mt-3 inline-flex items-center gap-1.5 rounded-full bg-emerald-400/15 px-2.5 py-1 text-[11px] font-bold text-emerald-300">
+                <span className="h-1.5 w-1.5 rounded-full bg-emerald-400" />
+                Online · Replies in mins
+              </p>
+            </div>
+
+            <div className="space-y-3 overflow-y-auto p-4">
+              <div className="rounded-2xl border border-navy-100 bg-white p-4 shadow-sm">
+                <p className="text-sm font-bold text-navy-950">Quick actions</p>
+                <div className="mt-3 grid grid-cols-4 gap-2">
+                  {[
+                    { href: '/dashboard/transfers', label: 'Transfer', icon: ArrowLeftRight },
+                    { href: '/dashboard/payments', label: 'Pay bills', icon: Send },
+                    { href: '/dashboard/cards', label: 'Cards', icon: CreditCard },
+                    { href: '/dashboard/accounts', label: 'Accounts', icon: Wallet },
+                  ].map((item) => {
+                    const Icon = item.icon;
+                    return (
+                      <Link
+                        key={item.label}
+                        href={item.href}
+                        onClick={() => setSupportOpen(false)}
+                        className="flex flex-col items-center gap-1.5 rounded-xl bg-navy-50/80 px-1 py-3 text-center transition hover:bg-navy-100"
+                      >
+                        <span className="flex h-10 w-10 items-center justify-center rounded-xl bg-white text-[#173c70] shadow-sm">
+                          <Icon className="h-4 w-4" />
+                        </span>
+                        <span className="text-[10px] font-semibold text-navy-800">{item.label}</span>
+                      </Link>
+                    );
+                  })}
+                </div>
+              </div>
+
+              <Link
+                href="/dashboard/support"
+                onClick={() => setSupportOpen(false)}
+                className="flex items-center gap-3 rounded-2xl border border-navy-100 bg-white p-4 shadow-sm transition hover:border-navy-200 hover:shadow-md"
+              >
+                <span className="flex h-11 w-11 items-center justify-center rounded-xl bg-amber-50 text-amber-700">
+                  <Headphones className="h-5 w-5" />
+                </span>
+                <div className="min-w-0 flex-1">
+                  <p className="text-sm font-bold text-navy-950">Talk to support</p>
+                  <p className="text-xs text-navy-500">Real humans, real fast</p>
+                </div>
+                <ArrowRight className="h-4 w-4 text-navy-400" />
+              </Link>
+
+              <Link
+                href="/dashboard/security"
+                onClick={() => setSupportOpen(false)}
+                className="flex items-center gap-3 rounded-2xl border border-navy-100 bg-white p-4 shadow-sm transition hover:border-navy-200"
+              >
+                <span className="flex h-11 w-11 items-center justify-center rounded-xl bg-navy-50 text-navy-700">
+                  <ShieldCheck className="h-5 w-5" />
+                </span>
+                <div className="min-w-0 flex-1">
+                  <p className="text-sm font-bold text-navy-950">Security center</p>
+                  <p className="text-xs text-navy-500">Password, 2FA & devices</p>
+                </div>
+                <ArrowRight className="h-4 w-4 text-navy-400" />
+              </Link>
+            </div>
+          </div>
+        </div>
+      )}
     </div>
   );
 }
