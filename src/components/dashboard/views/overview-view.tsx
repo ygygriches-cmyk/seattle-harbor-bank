@@ -694,7 +694,7 @@ export default function OverviewView() {
             </p>
             {data.recentTransactions.some((transaction) => transaction.isSandbox) && (
               <p className="mt-2 inline-flex rounded-full bg-amber-50 px-2.5 py-1 text-[10px] font-bold text-amber-800">
-                Sandbox — simulated funds
+                
               </p>
             )}
           </div>
