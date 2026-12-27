@@ -5,6 +5,7 @@ import Link from 'next/link';
 import {
   ArrowLeftRight, Send, CreditCard, FileText, ArrowUpRight, ArrowDownRight,
   Wallet, PiggyBank, Eye, EyeOff, ArrowRight, Building2, ShieldCheck, Zap, Receipt, Clock,
+  Landmark, Users, Bell, LifeBuoy, ChevronDown, ChevronUp,
 } from 'lucide-react';
 import { useApp } from '@/components/app-provider';
 import { apiFetch, errorMessage } from '@/lib/client-api';
@@ -28,6 +29,22 @@ const SLIDES = [
   { id: '2', title: 'Pay all your', highlight: 'bills', sub: 'Schedule payments from one place.', cta: 'Pay bills', href: '/dashboard/payments', icon: Receipt },
   { id: '3', title: 'Our services are', highlight: 'Faster & Better', sub: 'Instant transfers and real-time alerts.', cta: 'Explore', href: '/dashboard/transfers', icon: Zap },
   { id: '4', title: 'Your money,', highlight: 'Protected', sub: 'Bank-grade security and full control.', cta: 'Security', href: '/dashboard/security', icon: ShieldCheck },
+];
+
+const ALL_ACTIONS = [
+  { href: '/dashboard/transfers', label: 'Fund Wallet', icon: Wallet, desc: 'Add money to your accounts' },
+  { href: '/dashboard/transfers', label: 'Transfer', icon: ArrowLeftRight, desc: 'Send money between accounts' },
+  { href: '/dashboard/payments', label: 'Pay bills', icon: Send, desc: 'Schedule and pay bills' },
+  { href: '/dashboard/cards', label: 'Cards', icon: CreditCard, desc: 'Manage your cards' },
+  { href: '/dashboard/statements', label: 'Statements', icon: FileText, desc: 'Download statements' },
+  { href: '/dashboard/accounts', label: 'Accounts', icon: Building2, desc: 'View account details' },
+  { href: '/dashboard/security', label: 'Security', icon: ShieldCheck, desc: 'Security and 2FA' },
+  { href: '/dashboard/savings', label: 'Savings', icon: PiggyBank, desc: 'Savings goals and accounts' },
+  { href: '/dashboard/loans', label: 'Loans', icon: Landmark, desc: 'Apply and manage loans' },
+  { href: '/dashboard/beneficiaries', label: 'Beneficiaries', icon: Users, desc: 'Manage beneficiaries' },
+  { href: '/dashboard/transactions', label: 'Transactions', icon: Receipt, desc: 'Full transaction history' },
+  { href: '/dashboard/notifications', label: 'Notifications', icon: Bell, desc: 'Alerts and messages' },
+  { href: '/dashboard/support', label: 'Support', icon: LifeBuoy, desc: 'Help and contact' },
 ];
 
 function firstName(n: string) { return n.trim().split(/\s+/)[0] || n; }
@@ -75,6 +92,7 @@ export default function OverviewView() {
   const [loading, setLoading] = useState(true);
   const [greet, setGreet] = useState('Welcome');
   const [vis, setVis] = useState<Record<string, boolean>>({});
+  const [showAllActions, setShowAllActions] = useState(false);
   const { hidden, toggle } = useHiddenBalances();
   const fmt = (c: string, cur = 'USD') => (hidden ? MASKED_BALANCE : money(c, cur));
 
@@ -95,15 +113,7 @@ export default function OverviewView() {
   const maxM = Math.max(1, ...monthly.map((m) => Math.max(Number(m.creditsCents) || 0, Number(m.debitsCents) || 0)));
   const accounts = (data.accounts || []).filter((a) => a.status !== 'CLOSED').slice(0, 4);
   const recent = data.recentTransactions || [];
-  const actions = [
-    { href: '/dashboard/transfers', label: 'Fund Wallet', icon: Wallet },
-    { href: '/dashboard/transfers', label: 'Transfer', icon: ArrowLeftRight },
-    { href: '/dashboard/payments', label: 'Pay bills', icon: Send },
-    { href: '/dashboard/cards', label: 'Cards', icon: CreditCard },
-    { href: '/dashboard/statements', label: 'Statements', icon: FileText },
-    { href: '/dashboard/accounts', label: 'Accounts', icon: Building2 },
-    { href: '/dashboard/security', label: 'Security', icon: ShieldCheck },
-  ];
+  const visibleActions = showAllActions ? ALL_ACTIONS : ALL_ACTIONS.slice(0, 7);
 
   return (
     <div className="space-y-5" data-testid="dashboard-overview">
@@ -160,19 +170,50 @@ export default function OverviewView() {
       <section className="rounded-2xl border border-navy-100 bg-white p-4 shadow-sm">
         <div className="mb-3 flex items-center justify-between">
           <h2 className="text-sm font-bold text-navy-950">Quick actions</h2>
-          <Link href="/dashboard/transfers" className="text-xs font-bold text-[#173c70]">See all</Link>
+          <button
+            type="button"
+            onClick={() => setShowAllActions((v) => !v)}
+            className="inline-flex items-center gap-1 text-xs font-bold text-[#173c70]"
+            aria-expanded={showAllActions}
+          >
+            {showAllActions ? 'Show less' : 'See all'}
+            {showAllActions ? <ChevronUp className="h-3.5 w-3.5" /> : <ChevronDown className="h-3.5 w-3.5" />}
+          </button>
         </div>
-        <div className="grid grid-cols-3 gap-2 sm:grid-cols-4 lg:grid-cols-7">
-          {actions.map((a) => {
-            const Icon = a.icon;
-            return (
-              <Link key={a.label} href={a.href} className="flex flex-col items-center gap-2 rounded-xl border border-navy-100 bg-[#f8fafc] px-2 py-3 text-center hover:bg-white hover:shadow-sm">
-                <span className="flex h-10 w-10 items-center justify-center rounded-full bg-white text-[#173c70] shadow-sm ring-1 ring-navy-100"><Icon className="h-4 w-4" strokeWidth={2.2} /></span>
-                <span className="text-[11px] font-semibold text-navy-800">{a.label}</span>
-              </Link>
-            );
-          })}
-        </div>
+        {showAllActions ? (
+          <div className="grid gap-2 sm:grid-cols-2">
+            {ALL_ACTIONS.map((a) => {
+              const Icon = a.icon;
+              return (
+                <Link
+                  key={a.label}
+                  href={a.href}
+                  className="flex items-center gap-3 rounded-xl border border-navy-100 bg-[#f8fafc] px-3 py-3 hover:bg-white hover:shadow-sm"
+                >
+                  <span className="flex h-10 w-10 shrink-0 items-center justify-center rounded-full bg-white text-[#173c70] shadow-sm ring-1 ring-navy-100">
+                    <Icon className="h-4 w-4" strokeWidth={2.2} />
+                  </span>
+                  <div className="min-w-0">
+                    <p className="text-sm font-semibold text-navy-950">{a.label}</p>
+                    <p className="text-[11px] text-navy-500">{a.desc}</p>
+                  </div>
+                </Link>
+              );
+            })}
+          </div>
+        ) : (
+          <div className="grid grid-cols-3 gap-2 sm:grid-cols-4 lg:grid-cols-7">
+            {visibleActions.map((a) => {
+              const Icon = a.icon;
+              return (
+                <Link key={a.label} href={a.href} className="flex flex-col items-center gap-2 rounded-xl border border-navy-100 bg-[#f8fafc] px-2 py-3 text-center hover:bg-white hover:shadow-sm">
+                  <span className="flex h-10 w-10 items-center justify-center rounded-full bg-white text-[#173c70] shadow-sm ring-1 ring-navy-100"><Icon className="h-4 w-4" strokeWidth={2.2} /></span>
+                  <span className="text-[11px] font-semibold text-navy-800">{a.label}</span>
+                </Link>
+              );
+            })}
+          </div>
+        )}
       </section>
 
       <PromoCarousel />
