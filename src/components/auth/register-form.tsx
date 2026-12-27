@@ -30,7 +30,46 @@ export default function RegisterForm() {
   const [busy, setBusy] = useState(false);
   const [error, setError] = useState('');
   const [fields, setFields] = useState<Record<string, string>>({});
-  const [done, setDone] = useState<{ devPath?: string; redirectTo?: string } | null>(null);
+  const [done, setDone] = useState<{ devPath?: string; redirectTo?: string; email: string } | null>(null);
+  const [phoneCode, setPhoneCode] = useState('');
+  const [phoneBusy, setPhoneBusy] = useState(false);
+  const [phoneVerified, setPhoneVerified] = useState(false);
+  const [phoneMessage, setPhoneMessage] = useState('');
+
+  async function verifyPhone(e: FormEvent) {
+    e.preventDefault();
+    if (!done || phoneBusy) return;
+    setPhoneBusy(true);
+    setPhoneMessage('');
+    try {
+      const result = await apiFetch<{ ok: boolean; accountReady: boolean }>('/api/auth/verify-phone', {
+        method: 'POST',
+        body: { email: done.email, code: phoneCode },
+      });
+      setPhoneVerified(true);
+      setPhoneMessage(result.accountReady
+        ? 'Phone verified. Your email and phone are both verified; your account is ready.'
+        : 'Phone verified. Please also confirm the email verification link we sent you.');
+    } catch (err) {
+      setPhoneMessage(errorMessage(dict, err));
+    } finally {
+      setPhoneBusy(false);
+    }
+  }
+
+  async function resendPhone() {
+    if (!done || phoneBusy) return;
+    setPhoneBusy(true);
+    setPhoneMessage('');
+    try {
+      await apiFetch('/api/auth/resend-phone-verification', { method: 'POST', body: { email: done.email } });
+      setPhoneMessage('A new SMS verification code has been requested.');
+    } catch (err) {
+      setPhoneMessage(errorMessage(dict, err));
+    } finally {
+      setPhoneBusy(false);
+    }
+  }
 
   const update = (key: keyof typeof form, value: string | boolean) => {
     setForm((prev) => {
@@ -59,7 +98,7 @@ export default function RegisterForm() {
           language: form.language || locale,
         },
       });
-      setDone({ devPath: res.devPath, redirectTo: res.redirectTo });
+      setDone({ devPath: res.devPath, redirectTo: res.redirectTo, email: form.email.trim().toLowerCase() });
     } catch (err) {
       setError(errorMessage(dict, err));
       if (err instanceof ApiClientError) {
@@ -85,6 +124,23 @@ export default function RegisterForm() {
           ) : (
             <p className="mt-5 text-xs leading-relaxed text-navy-600">{dict.pages.security.disclosure}</p>
           )}
+          <div className="mt-6 rounded-xl border border-navy-100 p-4">
+            <h2 className="font-semibold text-navy-950">Verify your phone number</h2>
+            <p className="mt-1 text-xs leading-relaxed text-navy-700">Enter the six-digit SMS code sent to the phone number you provided.</p>
+            {phoneVerified ? (
+              <AlertBanner kind="success">{phoneMessage || 'Phone number verified.'}</AlertBanner>
+            ) : (
+              <form onSubmit={verifyPhone} className="mt-3 space-y-3">
+                <label htmlFor="phone-verification-code" className="field-label">SMS verification code</label>
+                <input id="phone-verification-code" inputMode="numeric" autoComplete="one-time-code" pattern="[0-9]{6}" maxLength={6} required value={phoneCode} onChange={(e) => setPhoneCode(e.target.value.replace(/\D/g, '').slice(0, 6))} className="field-input" />
+                {phoneMessage && <AlertBanner kind="info">{phoneMessage}</AlertBanner>}
+                <button type="submit" disabled={phoneBusy || phoneCode.length !== 6} className="btn-primary w-full">
+                  {phoneBusy ? dict.common.loading : 'Verify phone'}
+                </button>
+                <button type="button" onClick={resendPhone} disabled={phoneBusy} className="btn-outline w-full">Resend SMS code</button>
+              </form>
+            )}
+          </div>
           <div className="mt-6 flex flex-wrap gap-3">
             <Link href={done.redirectTo || '/login?registered=1'} className="btn-outline">
               {dict.auth.backLogin}
