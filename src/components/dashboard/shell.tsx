@@ -34,6 +34,7 @@ import { BrandLogo } from '@/components/logo';
 import { LanguageCountryPickers } from '@/components/language-country';
 import { useApp } from '@/components/app-provider';
 import { apiFetch } from '@/lib/client-api';
+
 interface ShellUser {
   id?: string;
   fullName?: string;
@@ -42,6 +43,14 @@ interface ShellUser {
   avatarUrl?: string | null;
   timezone?: string;
 }
+
+type NavItem = {
+  href: string;
+  label: string;
+  icon: typeof LayoutDashboard;
+  exact?: boolean;
+};
+
 export function DashboardShell({
   children,
 }: {
@@ -54,18 +63,20 @@ export function DashboardShell({
   const [userInfo, setUserInfo] = useState<ShellUser | null>(null);
   const [unread, setUnread] = useState(0);
   const [avatarFailed, setAvatarFailed] = useState(false);
-  // Correct profile photo API endpoint.
+
   const avatarSrc = userInfo?.avatarUrl
     ? userInfo.avatarUrl
     : userInfo?.avatarAssetId
       ? `/api/profile/avatar/${encodeURIComponent(userInfo.avatarAssetId)}`
       : null;
+
   const initials = (userInfo?.fullName || 'User')
     .trim()
     .split(/\s+/)
     .slice(0, 2)
     .map((part) => part.charAt(0).toUpperCase())
     .join('');
+
   const loadShellInfo = useCallback(async () => {
     try {
       const sess = await apiFetch<{
@@ -78,17 +89,17 @@ export function DashboardShell({
       }
       setUserInfo(sess.user || null);
       setAvatarFailed(false);
-      const notif = await apiFetch<{ unreadCount: number }>(
-        '/api/notifications',
-      );
+      const notif = await apiFetch<{ unreadCount: number }>('/api/notifications');
       setUnread(notif.unreadCount || 0);
     } catch {
       // Page-level calls handle expired sessions.
     }
   }, []);
+
   useEffect(() => {
     void loadShellInfo();
   }, [loadShellInfo, pathname]);
+
   useEffect(() => {
     const handler = () => {
       void loadShellInfo();
@@ -98,17 +109,17 @@ export function DashboardShell({
       window.removeEventListener('shb:shell-refresh', handler);
     };
   }, [loadShellInfo]);
+
   useEffect(() => {
     setMobileOpen(false);
   }, [pathname]);
+
   useEffect(() => {
     if (!mobileOpen) return;
     const previousOverflow = document.body.style.overflow;
     document.body.style.overflow = 'hidden';
     const onKey = (event: KeyboardEvent) => {
-      if (event.key === 'Escape') {
-        setMobileOpen(false);
-      }
+      if (event.key === 'Escape') setMobileOpen(false);
     };
     window.addEventListener('keydown', onKey);
     return () => {
@@ -116,141 +127,169 @@ export function DashboardShell({
       window.removeEventListener('keydown', onKey);
     };
   }, [mobileOpen]);
+
   function goBack() {
-    if (window.history.length > 1) {
-      router.back();
-    } else {
-      router.push('/dashboard');
-    }
+    if (window.history.length > 1) router.back();
+    else router.push('/dashboard');
   }
+
   async function logout() {
     try {
-      await apiFetch('/api/auth/logout', {
-        method: 'POST',
-        body: {},
-      });
+      await apiFetch('/api/auth/logout', { method: 'POST', body: {} });
     } catch {
       // Continue if the session has already expired.
     }
     window.location.assign('/');
   }
-  const items = [
+
+  const groups: Array<{ title: string; items: NavItem[] }> = [
     {
-      href: '/dashboard',
-      label: dict.dash.nav.overview,
-      icon: LayoutDashboard,
-      exact: true,
+      title: 'Overview',
+      items: [
+        {
+          href: '/dashboard',
+          label: dict.dash.nav.overview,
+          icon: LayoutDashboard,
+          exact: true,
+        },
+        {
+          href: '/dashboard/accounts',
+          label: dict.dash.nav.accounts,
+          icon: Landmark,
+        },
+        {
+          href: '/dashboard/transactions',
+          label: dict.dash.nav.transactions,
+          icon: ListOrdered,
+        },
+      ],
     },
     {
-      href: '/dashboard/accounts',
-      label: dict.dash.nav.accounts,
-      icon: Landmark,
+      title: 'Move money',
+      items: [
+        {
+          href: '/dashboard/transfers',
+          label: dict.dash.nav.transfers,
+          icon: ArrowLeftRight,
+        },
+        {
+          href: '/dashboard/payments',
+          label: dict.dash.nav.payments,
+          icon: Send,
+        },
+        {
+          href: '/dashboard/beneficiaries',
+          label: dict.dash.nav.beneficiaries,
+          icon: Users,
+        },
+      ],
     },
     {
-      href: '/dashboard/transactions',
-      label: dict.dash.nav.transactions,
-      icon: ListOrdered,
+      title: 'Products',
+      items: [
+        {
+          href: '/dashboard/cards',
+          label: dict.dash.nav.cards,
+          icon: CreditCard,
+        },
+        {
+          href: '/dashboard/savings',
+          label: dict.dash.nav.savings,
+          icon: PiggyBank,
+        },
+        {
+          href: '/dashboard/loans',
+          label: dict.dash.nav.loan,
+          icon: Banknote,
+        },
+        {
+          href: '/dashboard/statements',
+          label: dict.dash.nav.statements,
+          icon: FileText,
+        },
+      ],
     },
     {
-      href: '/dashboard/transfers',
-      label: dict.dash.nav.transfers,
-      icon: ArrowLeftRight,
-    },
-    {
-      href: '/dashboard/payments',
-      label: dict.dash.nav.payments,
-      icon: Send,
-    },
-    {
-      href: '/dashboard/cards',
-      label: dict.dash.nav.cards,
-      icon: CreditCard,
-    },
-    {
-      href: '/dashboard/savings',
-      label: dict.dash.nav.savings,
-      icon: PiggyBank,
-    },
-    {
-      href: '/dashboard/beneficiaries',
-      label: dict.dash.nav.beneficiaries,
-      icon: Users,
-    },
-    {
-      href: '/dashboard/statements',
-      label: dict.dash.nav.statements,
-      icon: FileText,
-    },
-    {
-      href: '/dashboard/notifications',
-      label: dict.dash.nav.notifications,
-      icon: Bell,
-    },
-    {
-      href: '/dashboard/profile',
-      label: dict.dash.nav.profile,
-      icon: UserCircle,
-    },
-    {
-      href: '/dashboard/security',
-      label: dict.dash.nav.security,
-      icon: ShieldCheck,
-    },
-    {
-      href: '/dashboard/loans',
-      label: dict.dash.nav.loan,
-      icon: Banknote,
-    },
-    {
-      href: '/dashboard/support',
-      label: dict.dash.nav.support,
-      icon: LifeBuoy,
+      title: 'Account',
+      items: [
+        {
+          href: '/dashboard/notifications',
+          label: dict.dash.nav.notifications,
+          icon: Bell,
+        },
+        {
+          href: '/dashboard/profile',
+          label: dict.dash.nav.profile,
+          icon: UserCircle,
+        },
+        {
+          href: '/dashboard/security',
+          label: dict.dash.nav.security,
+          icon: ShieldCheck,
+        },
+        {
+          href: '/dashboard/support',
+          label: dict.dash.nav.support,
+          icon: LifeBuoy,
+        },
+      ],
     },
   ];
+
   const navContent = (onNavigate?: () => void) => (
     <div className="flex h-full flex-col">
       <div className="border-b border-navy-100 px-5 py-5">
         <BrandLogo />
+        {userInfo?.fullName && (
+          <p className="mt-3 truncate text-xs font-semibold text-navy-500">
+            {userInfo.fullName}
+          </p>
+        )}
       </div>
       <nav
         aria-label={dict.dash.nav.overview}
-        className="flex-1 space-y-1 overflow-y-auto px-3 py-4"
+        className="flex-1 space-y-5 overflow-y-auto px-3 py-4"
       >
-        {items.map((item) => {
-          const active = item.exact
-            ? pathname === item.href
-            : pathname.startsWith(item.href);
-          const Icon = item.icon;
-          return (
-            <Link
-              key={item.href}
-              href={item.href}
-              onClick={onNavigate}
-              className={`nav-link ${
-                active ? 'nav-link-active' : ''
-              }`}
-              aria-current={active ? 'page' : undefined}
-            >
-              <Icon
-                className="h-4 w-4 shrink-0"
-                aria-hidden="true"
-              />
-              <span className="truncate">{item.label}</span>
-              {item.href === '/dashboard/notifications' &&
-                unread > 0 && (
-                  <span
-                    className={`ms-auto rounded-full px-2 py-0.5 text-[10px] font-bold ${
-                      active
-                        ? 'bg-gold-400 text-navy-950'
-                        : 'bg-gold-100 text-gold-800'
+        {groups.map((group) => (
+          <div key={group.title}>
+            <p className="mb-1.5 px-3.5 text-[10px] font-extrabold uppercase tracking-[0.16em] text-navy-400">
+              {group.title}
+            </p>
+            <div className="space-y-1">
+              {group.items.map((item) => {
+                const active = item.exact
+                  ? pathname === item.href
+                  : pathname.startsWith(item.href);
+                const Icon = item.icon;
+                return (
+                  <Link
+                    key={item.href}
+                    href={item.href}
+                    onClick={onNavigate}
+                    className={`nav-link ${
+                      active ? 'nav-link-active' : ''
                     }`}
+                    aria-current={active ? 'page' : undefined}
                   >
-                    {unread}
-                  </span>
-                )}
-            </Link>
-          );
-        })}
+                    <Icon className="h-4 w-4 shrink-0" aria-hidden="true" />
+                    <span className="truncate">{item.label}</span>
+                    {item.href === '/dashboard/notifications' && unread > 0 && (
+                      <span
+                        className={`ms-auto rounded-full px-2 py-0.5 text-[10px] font-bold ${
+                          active
+                            ? 'bg-gold-400 text-navy-950'
+                            : 'bg-gold-100 text-gold-800'
+                        }`}
+                      >
+                        {unread}
+                      </span>
+                    )}
+                  </Link>
+                );
+              })}
+            </div>
+          </div>
+        ))}
       </nav>
       <div className="border-t border-navy-100 p-3">
         <button
@@ -265,13 +304,13 @@ export function DashboardShell({
       </div>
     </div>
   );
+
   return (
-    <div className="min-h-screen bg-[#f7f6f2] text-navy-950">
-      {/* Desktop sidebar */}
+    <div className="min-h-screen bg-[#f4f6f9] text-navy-950">
       <aside className="fixed inset-y-0 start-0 z-30 hidden w-64 border-e border-navy-100 bg-white lg:block">
         {navContent()}
       </aside>
-      {/* Mobile navigation drawer */}
+
       {mobileOpen && (
         <div className="fixed inset-0 z-[60] lg:hidden">
           <button
@@ -289,9 +328,7 @@ export function DashboardShell({
             className="absolute inset-y-0 start-0 flex w-72 max-w-[85vw] flex-col bg-white shadow-2xl"
           >
             <div className="flex items-center justify-between border-b border-navy-100 px-4 py-3">
-              <span className="text-sm font-bold text-navy-900">
-                Menu
-              </span>
+              <span className="text-sm font-bold text-navy-900">Menu</span>
               <button
                 type="button"
                 onClick={() => setMobileOpen(false)}
@@ -307,11 +344,10 @@ export function DashboardShell({
           </div>
         </div>
       )}
+
       <div className="lg:ps-64">
-        {/* Shared dashboard header */}
-        <header className="sticky top-0 z-20 border-b border-navy-100 bg-white/95 backdrop-blur">
+        <header className="sticky top-0 z-20 border-b border-navy-100/80 bg-white/90 backdrop-blur-md">
           <div className="flex min-h-16 items-center justify-between gap-3 px-4 py-3 sm:px-6 lg:px-8">
-            {/* Back and menu */}
             <div className="flex shrink-0 items-center gap-2">
               {pathname !== '/dashboard' && (
                 <button
@@ -320,10 +356,7 @@ export function DashboardShell({
                   aria-label="Go back"
                   className="inline-flex h-11 w-11 items-center justify-center rounded-xl border border-navy-200 bg-white text-navy-900 transition hover:bg-navy-50 active:scale-95"
                 >
-                  <ChevronLeft
-                    className="h-6 w-6"
-                    strokeWidth={2.5}
-                  />
+                  <ChevronLeft className="h-6 w-6" strokeWidth={2.5} />
                 </button>
               )}
               <button
@@ -333,12 +366,20 @@ export function DashboardShell({
                 aria-controls="dashboard-mobile-nav"
                 aria-label={dict.nav.openMenu}
                 onClick={() => setMobileOpen(true)}
-                className="inline-flex h-11 w-11 shrink-0 items-center justify-center rounded-xl border border-navy-200 bg-white text-navy-900 hover:bg-navy-50"
+                className="inline-flex h-11 w-11 shrink-0 items-center justify-center rounded-xl border border-navy-200 bg-white text-navy-900 hover:bg-navy-50 lg:hidden"
               >
                 <Menu className="h-5 w-5" />
               </button>
+              <div className="hidden min-w-0 lg:block">
+                <p className="text-[11px] font-bold uppercase tracking-[0.14em] text-navy-400">
+                  Seattle Harbor Bank
+                </p>
+                <p className="truncate text-sm font-semibold text-navy-900">
+                  Online Banking
+                </p>
+              </div>
             </div>
-            {/* Language, notifications and profile */}
+
             <div className="flex min-w-0 items-center gap-2 sm:gap-3">
               <LanguageCountryPickers compact />
               <Link
@@ -353,7 +394,6 @@ export function DashboardShell({
                   </span>
                 )}
               </Link>
-              {/* Profile photo */}
               <Link
                 href="/dashboard/profile"
                 aria-label="View profile"
@@ -370,42 +410,33 @@ export function DashboardShell({
                   />
                 ) : (
                   <span className="flex h-full w-full items-center justify-center text-sm font-bold">
-                    {initials || (
-                      <UserCircle className="h-6 w-6" />
-                    )}
+                    {initials || <UserCircle className="h-6 w-6" />}
                   </span>
                 )}
               </Link>
             </div>
           </div>
         </header>
+
         <main
           id="main-content"
-          className="px-4 pb-28 pt-6 sm:px-6 sm:pb-32 sm:pt-8 lg:px-8 lg:pb-8"
+          className="px-4 pb-28 pt-6 sm:px-6 sm:pb-32 sm:pt-8 lg:px-8 lg:pb-10"
         >
-          <div className="mx-auto w-full max-w-7xl">
-            {children}
-          </div>
+          <div className="mx-auto w-full max-w-7xl">{children}</div>
         </main>
       </div>
-      {/* Fixed mobile bottom navigation */}
+
       <nav
         aria-label="Main navigation"
         className="fixed inset-x-0 bottom-0 z-40 border-t border-white/10 bg-[#071b3d] text-white shadow-[0_-8px_28px_rgba(7,27,61,0.18)] lg:hidden"
-        style={{
-          paddingBottom: 'env(safe-area-inset-bottom)',
-        }}
+        style={{ paddingBottom: 'env(safe-area-inset-bottom)' }}
       >
         <div className="relative mx-auto grid h-[76px] max-w-2xl grid-cols-5 items-center px-2">
           <Link
             href="/dashboard"
-            aria-current={
-              pathname === '/dashboard' ? 'page' : undefined
-            }
+            aria-current={pathname === '/dashboard' ? 'page' : undefined}
             className={`relative flex h-full flex-col items-center justify-center gap-1 ${
-              pathname === '/dashboard'
-                ? 'text-[#e7b84f]'
-                : 'text-white'
+              pathname === '/dashboard' ? 'text-[#e7b84f]' : 'text-white'
             }`}
           >
             <Home className="h-7 w-7" strokeWidth={2.5} />
@@ -416,11 +447,17 @@ export function DashboardShell({
           </Link>
           <Link
             href="/dashboard/accounts"
-            aria-current={pathname.startsWith('/dashboard/accounts') ? 'page' : undefined}
-            className={`flex h-full flex-col items-center justify-center gap-1 ${pathname.startsWith('/dashboard/accounts') ? 'text-[#e7b84f]' : 'text-white'}`}
+            aria-current={
+              pathname.startsWith('/dashboard/accounts') ? 'page' : undefined
+            }
+            className={`flex h-full flex-col items-center justify-center gap-1 ${
+              pathname.startsWith('/dashboard/accounts')
+                ? 'text-[#e7b84f]'
+                : 'text-white'
+            }`}
           >
             <Wallet className="h-7 w-7" strokeWidth={2.5} />
-            <span className="text-[11px] font-semibold">Wallet</span>
+            <span className="text-[11px] font-semibold">Accounts</span>
           </Link>
           <div className="relative flex h-full items-center justify-center">
             <button
@@ -436,9 +473,7 @@ export function DashboardShell({
           <Link
             href="/dashboard/cards"
             aria-current={
-              pathname.startsWith('/dashboard/cards')
-                ? 'page'
-                : undefined
+              pathname.startsWith('/dashboard/cards') ? 'page' : undefined
             }
             className={`flex h-full flex-col items-center justify-center gap-1 ${
               pathname.startsWith('/dashboard/cards')
@@ -452,9 +487,7 @@ export function DashboardShell({
           <Link
             href="/dashboard/profile"
             aria-current={
-              pathname.startsWith('/dashboard/profile')
-                ? 'page'
-                : undefined
+              pathname.startsWith('/dashboard/profile') ? 'page' : undefined
             }
             className={`flex h-full flex-col items-center justify-center gap-1 ${
               pathname.startsWith('/dashboard/profile')
