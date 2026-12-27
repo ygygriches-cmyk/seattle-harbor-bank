@@ -78,12 +78,12 @@ html {
 }
 
 .tabular-nums {
-  /* Keep the site font so currency uses a normal, unslashed zero glyph. */
-  font-family: 'Manrope', system-ui, -apple-system, 'Segoe UI', sans-serif;
+  /* Compact, familiar sans-serif numerals for clear currency display. */
+  font-family: Arial, Helvetica, sans-serif;
   font-variant-numeric: lining-nums tabular-nums;
   font-feature-settings: 'tnum' 1, 'lnum' 1;
   font-kerning: none;
-  letter-spacing: -0.035em;
+  letter-spacing: -0.025em;
 }
 
 img,
