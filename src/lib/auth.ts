@@ -86,7 +86,7 @@ export async function getSessionByToken(
     return null;
   }
   const { user } = session;
-  if (user.status !== 'ACTIVE' || !user.emailVerifiedAt || (user.phoneVerificationRequired && !user.phoneVerifiedAt)) {
+  if (user.status !== 'ACTIVE' || !user.emailVerifiedAt) {
     return null;
   }
   if (
