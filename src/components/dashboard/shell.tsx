@@ -29,6 +29,7 @@ import {
   Grid2X2,
   BarChart3,
   Home,
+  Wallet,
 } from 'lucide-react';
 import { BrandLogo } from '@/components/logo';
 import { LanguageCountryPickers } from '@/components/language-country';
