@@ -18,6 +18,15 @@ export function formatMoney(
     ? localeOrCountry
     : getLocaleInfo(localeOrCountry).bcp47;
   try {
+    // USD always uses the literal ASCII dollar sign, never an emoji or locale-specific glyph.
+    if (currency.toUpperCase() === 'USD') {
+      const abs = value < 0n ? -value : value;
+      const amount = new Intl.NumberFormat(tag, {
+        minimumFractionDigits: 2,
+        maximumFractionDigits: 2,
+      }).format(Number(abs) / 100);
+      return `${value < 0n ? '-$' : '$'}${amount}`;
+    }
     return new Intl.NumberFormat(tag, {
       style: 'currency',
       currency,
@@ -28,7 +37,10 @@ export function formatMoney(
   } catch {
     const sign = value < 0n ? '-' : '';
     const abs = value < 0n ? -value : value;
-    return `${sign}${abs / 100n}.${(abs % 100n).toString().padStart(2, '0')} ${currency}`;
+    const amount = `${abs / 100n}.${(abs % 100n).toString().padStart(2, '0')}`;
+    return currency.toUpperCase() === 'USD'
+      ? `${sign}$${amount}`
+      : `${sign}${amount} ${currency}`;
   }
 }
 
@@ -89,11 +101,11 @@ function safeTimeZone(timeZone?: string): string {
 export function parseAmountToCents(input: string | number): bigint | null {
   const raw = typeof input === 'number' ? String(input) : input;
   if (typeof raw !== 'string') return null;
-  const trimmed = raw.trim().replace(/\s+/g, '');
+  const trimmed = raw.trim().replace(/\\s+/g, '');
   if (!trimmed) return null;
-  if (/^-|\-|e|E/.test(trimmed)) return null;
+  if (/^-|\\-|e|E/.test(trimmed)) return null;
   const ungrouped = trimmed.replace(/,/g, '');
-  if (!/^\d+(\.\d{1,2})?$/.test(ungrouped)) return null;
+  if (!/^\\d+(\\.\\d{1,2})?$/.test(ungrouped)) return null;
   const [wholeStr, fracStr = ''] = ungrouped.split('.');
   if (wholeStr.length > 12) return null;
   const cents = BigInt(wholeStr) * 100n + BigInt(fracStr.padEnd(2, '0') || '0');
@@ -101,12 +113,12 @@ export function parseAmountToCents(input: string | number): bigint | null {
 }
 
 export function maskAccountNumber(accountNumber: string, reveal = false): string {
-  if (reveal) return accountNumber.replace(/(\d{4})(?=\d)/g, '$1 ').trim();
+  if (reveal) return accountNumber.replace(/(\\d{4})(?=\\d)/g, '$1 ').trim();
   return `•••• ${accountNumber.slice(-4)}`;
 }
 
 export function maskPhone(phone: string): string {
-  const digits = phone.replace(/\D/g, '');
+  const digits = phone.replace(/\\D/g, '');
   if (digits.length < 4) return phone;
   return `••• ••• ${digits.slice(-4)}`;
 }
@@ -116,10 +128,10 @@ export function currencyForCountry(code: string): string {
 }
 
 export function parseNonNegativeAmountToCents(input: string | number): bigint | null {
-  const raw = String(input).trim().replace(/\s+/g, '');
-  if (!raw || /^-|\-|e|E/.test(raw)) return null;
+  const raw = String(input).trim().replace(/\\s+/g, '');
+  if (!raw || /^-|\\-|e|E/.test(raw)) return null;
   const clean = raw.replace(/,/g, '');
-  if (!/^\d+(\.\d{1,2})?$/.test(clean)) return null;
+  if (!/^\\d+(\\.\\d{1,2})?$/.test(clean)) return null;
   const [whole, frac = ''] = clean.split('.');
   if (whole.length > 10) return null;
   const cents = BigInt(whole) * 100n + BigInt(frac.padEnd(2, '0'));
