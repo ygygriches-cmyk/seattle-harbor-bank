@@ -152,6 +152,8 @@ model User {
   passwordHash           String
   passwordChangedAt      DateTime    @default(now())
   emailVerifiedAt        DateTime?
+  phoneVerifiedAt        DateTime?
+  phoneVerificationRequired Boolean @default(false)
   identityVerified       Boolean     @default(false)
   dateOfBirth            DateTime?   @db.Date
   dateOfBirthVerifiedAt  DateTime?
