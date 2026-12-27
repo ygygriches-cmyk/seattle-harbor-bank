@@ -692,6 +692,11 @@ export default function OverviewView() {
             <p className="mt-1 text-xs text-navy-500">
               Your latest account activity
             </p>
+            {data.recentTransactions.some((transaction) => transaction.isSandbox) && (
+              <p className="mt-2 inline-flex rounded-full bg-amber-50 px-2.5 py-1 text-[10px] font-bold text-amber-800">
+                Sandbox — simulated funds
+              </p>
+            )}
           </div>
 
           <Link
@@ -747,11 +752,6 @@ export default function OverviewView() {
 
         <td className="max-w-[280px] px-4 py-3.5 font-semibold text-navy-900">
           <span className="block truncate">{displayDescription}</span>
-          {transaction.isSandbox && (
-            <span className="mt-1 inline-flex rounded-full bg-amber-50 px-2 py-0.5 text-[10px] font-bold text-amber-800">
-              Sandbox — simulated funds
-            </span>
-          )}
         </td>
 
         <td className="px-4 py-3.5 text-navy-600">
