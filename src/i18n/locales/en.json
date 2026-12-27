@@ -1,1 +1,190 @@
-RESTORING_FROM_PRIOR_COMMIT_PLEASE_WAIT
+{
+  "meta": {
+    "name": "English",
+    "dir": "ltr"
+  },
+  "brand": {
+    "name": "Seattle Harbor Bank",
+    "tagline": "A Higher Standard of American Banking.",
+    "honestNote": "Banking services and deposit protection are subject to applicable regulatory authorization and coverage."
+  },
+  "common": {
+    "save": "Save Changes",
+    "cancel": "Cancel",
+    "confirm": "Confirm",
+    "close": "Close",
+    "back": "Go Back",
+    "next": "Continue",
+    "search": "Search",
+    "loading": "Preparing your experience…",
+    "retry": "Try Again",
+    "edit": "Edit Details",
+    "delete": "Delete",
+    "remove": "Remove",
+    "download": "Download",
+    "viewAll": "View All",
+    "details": "View Details",
+    "yes": "Yes",
+    "no": "No",
+    "optional": "Optional",
+    "apply": "Apply Changes",
+    "all": "All",
+    "language": "Language",
+    "country": "Country",
+    "currency": "Currency",
+    "timezone": "Time Zone",
+    "date": "Date",
+    "time": "Time",
+    "status": "Status",
+    "type": "Type",
+    "amount": "Amount",
+    "description": "Description",
+    "reference": "Reference",
+    "email": "Email Address",
+    "phone": "Phone Number",
+    "password": "Password",
+    "balance": "Balance",
+    "success": "Completed Successfully",
+    "errorGeneric": "We couldn't complete that request. Please try again.",
+    "noResults": "No matching results were found.",
+    "sandboxBadge": "Account protected",
+    "sandboxNotice": "Your account is protected with bank-grade security and monitoring.",
+    "notConfigured": "Provider is Connected",
+    "active": "Active",
+    "frozen": "Frozen",
+    "pending": "Pending",
+    "verified": "Verified",
+    "copy": "Copy",
+    "copied": "Copied Successfully"
+  },
+  "nav": {
+    "home": "Home",
+    "personal": "Personal Banking",
+    "business": "Business Solutions",
+    "about": "Our Company",
+    "security": "Security",
+    "support": "Help & Support",
+    "contact": "Contact",
+    "signIn": "Sign In",
+    "createAccount": "Get Started",
+    "logout": "Sign Out",
+    "openMenu": "Open Navigation",
+    "languageSearch": "Find a language…",
+    "countrySearch": "Find a country…",
+    "skipToContent": "Skip to Main Content"
+  },
+  "dash": {
+    "cards": {
+      "title": "Card Management",
+      "liveT": "Live",
+      "liveB": "Request a new debit, virtual, or physical card linked to one of your accounts.",
+      "sub": "View your cards, freeze or unfreeze them, set spending limits, and request a new card.",
+      "sbT": "Your payment cards",
+      "sbB": "Manage debit, virtual, and physical cards linked to your accounts. Freeze, set limits, and view details securely.",
+      "reqT": "Request a Card",
+      "typeD": "Debit Card",
+      "typeV": "Virtual Card",
+      "typeP": "Physical Card",
+      "linkAcct": "Linked Account",
+      "nickname": "Card Nickname (Optional)",
+      "reqBtn": "Submit Card Application",
+      "pendingNote": "New card applications are typically reviewed and activated within 1–2 business days.",
+      "holder": "Cardholder Name",
+      "expiry": "Expiry Date",
+      "number": "Card Number",
+      "freeze": "Freeze Card",
+      "unfreeze": "Unfreeze Card",
+      "limits": "Spending Controls",
+      "daily": "Daily Limit (USD)",
+      "monthly": "Monthly Limit (USD)",
+      "saveLim": "Save Spending Limits",
+      "online": "Online Payments",
+      "replace": "Replace Card",
+      "reveal": "Reveal Card Details",
+      "empty": "You do not have any cards yet.",
+      "notIssued": "Pending activation"
+    },
+    "c": {
+      "updated": "Card settings updated.",
+      "stepTitle": "Verify your identity",
+      "stepPrompt": "Confirm your password and authentication code to view sensitive card details.",
+      "confirmPw": "Current password",
+      "mfaCode": "Authentication code",
+      "stepBtn": "Continue"
+    },
+    "nav": {
+      "security": "Security"
+    },
+    "sec": {
+      "pwTitle": "Update your password",
+      "newPw": "New password",
+      "confPw": "Confirm new password",
+      "changePw": "Update Password",
+      "curPw": "Current password",
+      "pwOk": "Password updated successfully.",
+      "mfaTitle": "Two-Factor Authentication",
+      "mfaOn": "Enabled",
+      "mfaOff": "Disabled",
+      "mfaSetup": "Set up two-factor authentication",
+      "mfaHint": "Scan the QR code with your authenticator app, then enter the 6-digit code.",
+      "mfaEnable": "Enable",
+      "mfaDisable": "Disable two-factor authentication",
+      "recovery": "Recovery codes",
+      "recHint": "Store these codes in a safe place. Each can be used once.",
+      "sessions": "Signed-in devices",
+      "revoke": "Sign out",
+      "activity": "Recent security activity"
+    },
+    "prof": {
+      "title": "Your Profile",
+      "fullName": "Full name",
+      "nickname": "Nickname (optional)",
+      "addr1": "Address line 1",
+      "addr2": "Address line 2",
+      "city": "City",
+      "region": "State / region",
+      "postal": "Postal code",
+      "photo": "Profile photo",
+      "photoHint": "JPEG, PNG or WebP up to 4 MB.",
+      "change": "Change photo",
+      "upload": "Upload photo",
+      "remove": "Remove photo",
+      "save": "Save profile",
+      "saved": "Profile saved.",
+      "photoOk": "Photo updated.",
+      "photoDel": "Photo removed.",
+      "newEmail": "Change email",
+      "emailHint": "We will send a verification link to the new address.",
+      "emailPending": "Check your inbox to verify the new email.",
+      "emailPendingLabel": "Pending email",
+      "emailSendVerify": "Send verification"
+    }
+  },
+  "auth": {
+    "pwHint": "Use at least 12 characters, including uppercase, lowercase and a number.",
+    "mfaCode": "Authentication code"
+  },
+  "validation": {
+    "passwordMismatch": "Passwords do not match.",
+    "email": "Enter a valid email address."
+  },
+  "errors": {
+    "IMAGE_TOO_LARGE": "Image must be 4 MB or smaller.",
+    "IMAGE_TYPE_UNSUPPORTED": "Use JPEG, PNG or WebP.",
+    "NAME_LOCKED_KYC": "Name is locked after identity verification."
+  },
+  "home": {
+    "security": {
+      "note": "Protected pages and requests require a valid authenticated session."
+    },
+    "international": {
+      "p3": "Changing regional settings never changes account balances."
+    }
+  },
+  "footer": {
+    "rights": "All rights reserved."
+  },
+  "pages": {},
+  "notif": {},
+  "chat": {}
+}
