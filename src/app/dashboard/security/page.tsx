@@ -71,7 +71,10 @@ export default function SecurityPage() {
     try {
       await apiFetch('/api/security/password', {
         method: 'POST',
-        body: { currentPassword: isSandbox ? '' : pwForm.currentPassword, newPassword: pwForm.newPassword },
+        body: {
+          currentPassword: isSandbox ? '' : pwForm.currentPassword,
+          newPassword: pwForm.newPassword,
+        },
       });
       setPwForm({ currentPassword: '', newPassword: '', confirm: '' });
       setMsg(dict.dash.sec.pwOk);
@@ -87,10 +90,10 @@ export default function SecurityPage() {
     setError('');
     setMsg('');
     try {
-      const res = await apiFetch<{ secret: string; otpauthUrl: string; qrCode: string }>('/api/security/2fa/setup', {
-        method: 'POST',
-        body: {},
-      });
+      const res = await apiFetch<{ secret: string; otpauthUrl: string; qrCode: string }>(
+        '/api/security/2fa/setup',
+        { method: 'POST', body: {} },
+      );
       setSetup(res);
       setRecoveryCodes([]);
     } catch (err) {
@@ -127,7 +130,10 @@ export default function SecurityPage() {
     try {
       await apiFetch('/api/security/2fa/disable', {
         method: 'POST',
-        body: { password: isSandbox && !disableForm.password ? 'sandbox' : disableForm.password, code: disableForm.code.trim() },
+        body: {
+          password: isSandbox && !disableForm.password ? 'sandbox' : disableForm.password,
+          code: disableForm.code.trim(),
+        },
       });
       setDisableForm({ password: '', code: '' });
       setTwoFaOn(false);
@@ -181,49 +187,88 @@ export default function SecurityPage() {
   return (
     <div className="space-y-6" data-testid="security-page">
       <div>
-        <h1 className="font-display text-3xl font-bold text-navy-950">{dict.dash.nav.security}</h1>
-        <p className="mt-1 text-xs text-navy-600">{dict.home.security.note}</p>
+        <h1 className="font-display text-3xl font-bold text-navy-950">Security Center</h1>
+        <p className="mt-1 text-sm text-navy-600">
+          Manage your password, two-factor authentication, and signed-in devices.
+        </p>
       </div>
 
-      {error && <div role="alert" data-testid="security-error" className="rounded-xl bg-red-50 px-4 py-3 text-sm font-semibold text-red-700">{error}</div>}
-      {msg && <div role="status" className="rounded-xl bg-emerald-50 px-4 py-3 text-xs font-semibold text-emerald-800">{msg}</div>}
+      {error && (
+        <div role="alert" data-testid="security-error" className="rounded-xl bg-red-50 px-4 py-3 text-sm font-semibold text-red-700">
+          {error}
+        </div>
+      )}
+      {msg && (
+        <div role="status" className="rounded-xl bg-emerald-50 px-4 py-3 text-xs font-semibold text-emerald-800">
+          {msg}
+        </div>
+      )}
 
       <div className="grid gap-6 lg:grid-cols-2">
-        {/* Password */}
         <div className="panel h-fit p-6">
           <div className="flex items-center gap-3">
             <KeyRound className="h-5 w-5 text-gold-600" aria-hidden="true" />
-            <h2 className="font-display text-xl font-bold text-navy-950">{dict.dash.sec.pwTitle}</h2>
+            <h2 className="font-display text-xl font-bold text-navy-950">Update your password</h2>
           </div>
-          {isSandbox && <p className="mt-3 rounded-xl bg-gold-50 px-3 py-2.5 text-xs text-navy-800">{dict.dash.sec.sbPwNote}</p>}
+          <p className="mt-3 rounded-xl border border-navy-100 bg-navy-50/70 px-3 py-2.5 text-xs leading-relaxed text-navy-700">
+            For your protection, enter your current password, then choose a new one. Use at least 12 characters with uppercase, lowercase, and a number.
+          </p>
           <form onSubmit={changePassword} className="mt-5 space-y-4">
-            {!isSandbox && (
-              <div>
-                <label htmlFor="cur-pw" className="field-label">{dict.dash.sec.curPw}</label>
-                <input id="cur-pw" type="password" required value={pwForm.currentPassword} onChange={(e) => setPwForm((p) => ({ ...p, currentPassword: e.target.value }))} className="field-input" dir="ltr" />
-              </div>
-            )}
+            <div>
+              <label htmlFor="cur-pw" className="field-label">Current password</label>
+              <input
+                id="cur-pw"
+                type="password"
+                value={pwForm.currentPassword}
+                onChange={(e) => setPwForm((p) => ({ ...p, currentPassword: e.target.value }))}
+                className="field-input"
+                dir="ltr"
+                autoComplete="current-password"
+              />
+            </div>
             <div>
               <label htmlFor="new-pw" className="field-label">{dict.dash.sec.newPw}</label>
-              <input id="new-pw" type="password" required value={pwForm.newPassword} onChange={(e) => setPwForm((p) => ({ ...p, newPassword: e.target.value }))} className="field-input" dir="ltr" />
+              <input
+                id="new-pw"
+                type="password"
+                required
+                value={pwForm.newPassword}
+                onChange={(e) => setPwForm((p) => ({ ...p, newPassword: e.target.value }))}
+                className="field-input"
+                dir="ltr"
+                autoComplete="new-password"
+              />
               <p className="mt-1 text-[11px] text-navy-500">{dict.auth.pwHint}</p>
             </div>
             <div>
               <label htmlFor="conf-pw" className="field-label">{dict.dash.sec.confPw}</label>
-              <input id="conf-pw" type="password" required value={pwForm.confirm} onChange={(e) => setPwForm((p) => ({ ...p, confirm: e.target.value }))} className="field-input" dir="ltr" />
+              <input
+                id="conf-pw"
+                type="password"
+                required
+                value={pwForm.confirm}
+                onChange={(e) => setPwForm((p) => ({ ...p, confirm: e.target.value }))}
+                className="field-input"
+                dir="ltr"
+                autoComplete="new-password"
+              />
             </div>
-            <button type="submit" disabled={busy} className="btn-primary w-full">{busy ? dict.common.loading : dict.dash.sec.changePw}</button>
+            <button type="submit" disabled={busy} className="btn-primary w-full">
+              {busy ? dict.common.loading : dict.dash.sec.changePw}
+            </button>
           </form>
         </div>
 
-        {/* TOTP 2FA */}
         <div className="panel h-fit p-6" data-testid="totp-card">
           <div className="flex flex-wrap items-center justify-between gap-3">
             <div className="flex items-center gap-3">
               <Smartphone className="h-5 w-5 text-gold-600" aria-hidden="true" />
               <h2 className="font-display text-xl font-bold text-navy-950">{dict.dash.sec.mfaTitle}</h2>
             </div>
-            <span className={`badge ${twoFaOn ? 'bg-emerald-100 text-emerald-800' : 'bg-navy-50 text-navy-700'}`} data-testid="2fa-status">
+            <span
+              className={`badge ${twoFaOn ? 'bg-emerald-100 text-emerald-800' : 'bg-navy-50 text-navy-700'}`}
+              data-testid="2fa-status"
+            >
               {twoFaOn ? dict.dash.sec.mfaOn : dict.dash.sec.mfaOff}
             </span>
           </div>
@@ -240,11 +285,21 @@ export default function SecurityPage() {
                   <div className="flex flex-col items-start gap-4 sm:flex-row sm:items-center">
                     {setup.qrCode && (
                       // eslint-disable-next-line @next/next/no-img-element
-                      <img src={setup.qrCode} alt={dict.dash.sec.mfaTitle} className="h-40 w-40 rounded-2xl border border-navy-100 bg-white p-2" />
+                      <img
+                        src={setup.qrCode}
+                        alt={dict.dash.sec.mfaTitle}
+                        className="h-40 w-40 rounded-2xl border border-navy-100 bg-white p-2"
+                      />
                     )}
                     <div className="min-w-0 flex-1">
                       <p className="text-[11px] font-bold text-navy-600">{dict.common.reference}</p>
-                      <p data-testid="mfa-secret" className="mt-1 break-all rounded-lg bg-navy-50 px-3 py-2 font-mono text-xs text-navy-900" dir="ltr">{setup.secret}</p>
+                      <p
+                        data-testid="mfa-secret"
+                        className="mt-1 break-all rounded-lg bg-navy-50 px-3 py-2 font-mono text-xs text-navy-900"
+                        dir="ltr"
+                      >
+                        {setup.secret}
+                      </p>
                     </div>
                   </div>
                   <div>
@@ -260,31 +315,56 @@ export default function SecurityPage() {
                       className="field-input text-center font-mono tracking-widest"
                     />
                   </div>
-                  <button type="submit" disabled={busy} className="btn-gold w-full">{busy ? dict.common.loading : dict.dash.sec.mfaEnable}</button>
+                  <button type="submit" disabled={busy} className="btn-gold w-full">
+                    {busy ? dict.common.loading : dict.dash.sec.mfaEnable}
+                  </button>
                 </form>
               )}
             </div>
           ) : (
             <div className="mt-5 space-y-6">
               <form onSubmit={disable2fa} className="space-y-3">
-                {!isSandbox && (
-                  <div>
-                    <label htmlFor="dis-pw" className="field-label">{dict.dash.sec.curPw}</label>
-                    <input id="dis-pw" type="password" value={disableForm.password} onChange={(e) => setDisableForm((p) => ({ ...p, password: e.target.value }))} className="field-input" />
-                  </div>
-                )}
+                <div>
+                  <label htmlFor="dis-pw" className="field-label">{dict.dash.sec.curPw}</label>
+                  <input
+                    id="dis-pw"
+                    type="password"
+                    value={disableForm.password}
+                    onChange={(e) => setDisableForm((p) => ({ ...p, password: e.target.value }))}
+                    className="field-input"
+                  />
+                </div>
                 <div>
                   <label htmlFor="dis-code" className="field-label">{dict.auth.mfaCode}</label>
-                  <input id="dis-code" required value={disableForm.code} onChange={(e) => setDisableForm((p) => ({ ...p, code: e.target.value }))} className="field-input" dir="ltr" />
+                  <input
+                    id="dis-code"
+                    required
+                    value={disableForm.code}
+                    onChange={(e) => setDisableForm((p) => ({ ...p, code: e.target.value }))}
+                    className="field-input"
+                    dir="ltr"
+                  />
                 </div>
-                <button type="submit" disabled={busy} className="btn-outline text-xs">{dict.dash.sec.mfaDisable}</button>
+                <button type="submit" disabled={busy} className="btn-outline text-xs">
+                  {dict.dash.sec.mfaDisable}
+                </button>
               </form>
 
               <form onSubmit={regenCodes} className="space-y-3 border-t border-navy-100 pt-5">
                 <label htmlFor="regen-code" className="field-label">{dict.dash.sec.recovery}</label>
                 <div className="flex flex-wrap gap-2">
-                  <input id="regen-code" value={regenCode} onChange={(e) => setRegenCode(e.target.value)} required placeholder={dict.auth.mfaCode} className="field-input flex-1 text-xs" dir="ltr" />
-                  <button type="submit" disabled={busy} className="btn-outline text-xs">{dict.common.confirm}</button>
+                  <input
+                    id="regen-code"
+                    value={regenCode}
+                    onChange={(e) => setRegenCode(e.target.value)}
+                    required
+                    placeholder={dict.auth.mfaCode}
+                    className="field-input flex-1 text-xs"
+                    dir="ltr"
+                  />
+                  <button type="submit" disabled={busy} className="btn-outline text-xs">
+                    {dict.common.confirm}
+                  </button>
                 </div>
               </form>
             </div>
@@ -296,7 +376,9 @@ export default function SecurityPage() {
               <p className="mt-1 text-xs text-navy-700">{dict.dash.sec.recHint}</p>
               <div className="mt-3 grid grid-cols-2 gap-2 font-mono text-xs font-bold text-navy-950" dir="ltr">
                 {recoveryCodes.map((c) => (
-                  <span key={c} className="rounded-lg bg-white px-2 py-1.5 text-center">{c}</span>
+                  <span key={c} className="rounded-lg bg-white px-2 py-1.5 text-center">
+                    {c}
+                  </span>
                 ))}
               </div>
               <button type="button" onClick={copyCodes} className="btn-outline mt-4 w-full text-xs">
@@ -308,7 +390,6 @@ export default function SecurityPage() {
         </div>
       </div>
 
-      {/* Sessions */}
       <div className="panel p-6">
         <h2 className="font-display text-lg font-bold text-navy-950">{dict.dash.sec.sessions}</h2>
         <ul className="mt-4 divide-y divide-navy-50">
@@ -335,7 +416,6 @@ export default function SecurityPage() {
         </ul>
       </div>
 
-      {/* Activity */}
       <div className="panel p-6">
         <div className="flex items-center gap-2">
           <ShieldCheck className="h-4 w-4 text-gold-600" />
@@ -346,7 +426,10 @@ export default function SecurityPage() {
         ) : (
           <ul className="mt-4 space-y-2">
             {activity.slice(0, 30).map((a) => (
-              <li key={a.id} className="flex flex-wrap items-center justify-between gap-2 rounded-xl bg-navy-50/50 px-4 py-2.5 text-xs">
+              <li
+                key={a.id}
+                className="flex flex-wrap items-center justify-between gap-2 rounded-xl bg-navy-50/50 px-4 py-2.5 text-xs"
+              >
                 <span className="font-mono font-semibold text-navy-800">{a.action}</span>
                 <span className="text-navy-500">{dateTime(a.createdAt)}</span>
               </li>
