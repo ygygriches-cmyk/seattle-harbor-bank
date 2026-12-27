@@ -17,7 +17,7 @@ export const POST = apiRoute(async (req) => {
   if (!parsedEmail.success || !/^\d{6}$/.test(code)) throw new ApiError(400, 'INVALID_VERIFICATION_CODE');
 
   const user = await db().user.findUnique({ where: { email: parsedEmail.data } });
-  if (!user || !user.phoneVerificationRequired || user.status === 'SUSPENDED') {
+  if (!user || !user.phoneVerificationRequired || (user.status !== 'PENDING_VERIFICATION' && user.status !== 'ACTIVE')) {
     throw new ApiError(400, 'INVALID_VERIFICATION_CODE');
   }
   if (user.phoneVerifiedAt) return { ok: true, accountReady: user.emailVerifiedAt !== null };
