@@ -78,7 +78,11 @@ html {
 }
 
 .tabular-nums {
-  font-variant-numeric: tabular-nums;
+  font-family: 'SFMono-Regular', 'Cascadia Code', 'Roboto Mono', Consolas, 'Liberation Mono', monospace;
+  font-variant-numeric: lining-nums tabular-nums;
+  font-feature-settings: 'tnum' 1, 'lnum' 1;
+  font-kerning: none;
+  letter-spacing: -0.035em;
 }
 
 img,
