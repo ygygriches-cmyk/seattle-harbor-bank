@@ -1,4 +1,6 @@
-import en from './locales/en.json';
+import enA from './locales/en-a.json';
+import enB from './locales/en-b.json';
+import enC from './locales/en-c.json';
 import fr from './locales/fr.json';
 import es from './locales/es.json';
 import pt from './locales/pt.json';
@@ -12,6 +14,9 @@ import yo from './locales/yo.json';
 import ig from './locales/ig.json';
 import ha from './locales/ha.json';
 import sw from './locales/sw.json';
+
+const en = { ...enA, ...enB, ...enC } as typeof enA & typeof enB & typeof enC;
+
 export type LocaleCode =
   | 'en'
   | 'fr'

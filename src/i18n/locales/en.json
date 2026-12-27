@@ -1,1 +1,7 @@
-LOADING
+{
+  "meta": {
+    "name": "English",
+    "dir": "ltr"
+  },
+  "_note": "Locale is loaded from en-a.json + en-b.json + en-c.json via src/i18n/index.ts"
+}
