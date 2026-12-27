@@ -777,8 +777,7 @@ export default function OverviewView() {
                     ? transaction.creditCents || transaction.amountCents
                     : transaction.debitCents || transaction.amountCents;
 
-                  // Keep internal fixture wording out of the description, while
-                  // retaining an explicit Sandbox marker for simulated records.
+                  // Keep internal fixture wording out of the description.
                   const cleanDescription = transaction.description
                     .replace(/^\[SIMULATED\]\s*/i, '')
                     .replace(/;?\s*not real funds\s*/i, '')
@@ -797,11 +796,6 @@ export default function OverviewView() {
                       </td>
                       <td className="max-w-[280px] px-4 py-3.5 font-semibold text-navy-900">
                         <span className="block truncate">{displayDescription}</span>
-                        {transaction.isSandbox && (
-                          <span className="mt-1 inline-flex rounded-full bg-amber-50 px-2 py-0.5 text-[10px] font-bold text-amber-800">
-                            Sandbox — simulated funds
-                          </span>
-                        )}
                       </td>
 <td className="px-4 py-3.5 text-navy-600">
                         {txKindLabel(dict, transaction.kind)}
