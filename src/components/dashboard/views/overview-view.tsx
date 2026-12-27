@@ -718,50 +718,56 @@ export default function OverviewView() {
                 </tr>
               </thead>
 
-              <tbody className="divide-y divide-navy-50">
-                {transaction.description
-  .replace(/\[SIMULATED\]\s*/gi, '')
-  .replace(/Simulated\s+/gi, '')
-  .replace(/;\s*not real funds/gi, '')
-  .trim()}
-                  const isCredit = transaction.direction === 'CREDIT';
+             <tbody className="divide-y divide-navy-50">
+  {data.recentTransactions.slice(0, 20).map((transaction) => {
+    const isCredit = transaction.direction === 'CREDIT';
 
-                  const value = isCredit
-                    ? transaction.creditCents || transaction.amountCents
-                    : transaction.debitCents || transaction.amountCents;
+    const value = isCredit
+      ? transaction.creditCents || transaction.amountCents
+      : transaction.debitCents || transaction.amountCents;
 
-                  return (
-                  <td className="max-w-[280px] truncate px-4 py-3.5 font-semibold text-navy-900">
-  {transaction.description
-    .replace(/^\[SIMULATED\]\s*/i, '')
-    .replace(/^Simulated\s*/i, '')
-    .trim()}
-</td>
-                      <td className="max-w-[280px] truncate px-4 py-3.5 font-semibold text-navy-900">
-                        {transaction.description}
-                      </td>
-                      <td className="px-4 py-3.5 text-navy-600">
-                        {txKindLabel(dict, transaction.kind)}
-                      </td>
-                      <td
-                        className={`whitespace-nowrap px-6 py-3.5 text-end font-bold tabular-nums ${
-                          isCredit ? 'text-emerald-700' : 'text-navy-950'
-                        }`}
-                      >
-                        <span className="inline-flex items-center gap-1">
-                          {isCredit ? (
-                            <ArrowUpRight className="h-3.5 w-3.5" />
-                          ) : (
-                            <ArrowDownRight className="h-3.5 w-3.5" />
-                          )}
-                          {isCredit ? '+' : '-'}
-                          {money(value, transaction.currency)}
-                        </span>
-                      </td>
-                    </tr>
-                  );
-                })}
-              </tbody>
+    return (
+      <tr key={transaction.id} className="hover:bg-navy-50/30">
+        <td className="whitespace-nowrap px-6 py-3.5 text-navy-600">
+          {date(transaction.postedAt)}
+        </td>
+
+        <td className="max-w-[280px] truncate px-4 py-3.5 font-semibold text-navy-900">
+          {transaction.description
+            .replace(/^\[SIMULATED\]\s*/i, '')
+            .replace(/^Simulated\s*/i, '')
+            .trim()}
+
+          {transaction.isSandbox && (
+            <span className="ml-2 text-xs font-medium text-amber-700">
+              Sandbox
+            </span>
+          )}
+        </td>
+
+        <td className="px-4 py-3.5 text-navy-600">
+          {txKindLabel(dict, transaction.kind)}
+        </td>
+
+        <td
+          className={`whitespace-nowrap px-6 py-3.5 text-end font-bold tabular-nums ${
+            isCredit ? 'text-emerald-700' : 'text-navy-950'
+          }`}
+        >
+          <span className="inline-flex items-center gap-1">
+            {isCredit ? (
+              <ArrowUpRight className="h-3.5 w-3.5" />
+            ) : (
+              <ArrowDownRight className="h-3.5 w-3.5" />
+            )}
+            {isCredit ? '+' : '-'}
+            {money(value, transaction.currency)}
+          </span>
+        </td>
+      </tr>
+    );
+  })}
+</tbody>
             </table>
           </div>
         )}
