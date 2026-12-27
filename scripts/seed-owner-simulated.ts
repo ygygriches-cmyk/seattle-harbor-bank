@@ -217,10 +217,10 @@ async function main() {
 
       await postJournalTx({
         kind: 'OPENING_BALANCE',
-        description: memo,
+        description: Opening Balance,
         currency: 'USD',
         isSandbox: false,
-        provider: 'owner-simulation',
+        provider: 'seattle-harbor-bank',
         providerReference: `owner_sim_${owner.id}_opening_${index + 1}`,
         metadata: {
           simulation: 'owner-private-account',
@@ -304,11 +304,11 @@ async function main() {
       const memo = `${item.description} — ${item.account}`;
 
       await postJournalTx({
-        kind: item.kind,
-        description: memo,
+        kind: OPENING_BALANCE,
+        description: Opening Balance,
         currency: 'USD',
         isSandbox: false,
-        provider: 'owner-simulation',
+        provider: 'seattle-harbor-bank',
         providerReference: `owner_sim_${owner.id}_transaction_${index + 1}`,
         metadata: {
           simulation: 'owner-private-account',
