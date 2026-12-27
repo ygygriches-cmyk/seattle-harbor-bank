@@ -91,8 +91,9 @@ export default function OverviewView() {
   if (loading) return <div className="rounded-2xl border border-navy-100 bg-white p-10 text-center text-sm font-semibold text-navy-700">{dict.common.loading}</div>;
   if (!data) return <div className="rounded-2xl border border-red-100 bg-white p-10 text-center text-sm font-semibold text-red-600" role="alert">{error || 'Unable to load.'}</div>;
 
-  const maxM = Math.max(1, ...data.monthlyActivity.map((m) => Math.max(Number(m.creditsCents) || 0, Number(m.debitsCents) || 0)));
-  const accounts = data.accounts.filter((a) => a.status !== 'CLOSED').slice(0, 4);
+  const monthly = data.monthlyActivity || [];
+  const maxM = Math.max(1, ...monthly.map((m) => Math.max(Number(m.creditsCents) || 0, Number(m.debitsCents) || 0)));
+  const accounts = (data.accounts || []).filter((a) => a.status !== 'CLOSED').slice(0, 4);
   const recent = data.recentTransactions || [];
   const actions = [
     { href: '/dashboard/transfers', label: 'Fund Wallet', icon: Wallet },
@@ -224,12 +225,12 @@ export default function OverviewView() {
         </div>
       </section>
 
-      {data.monthlyActivity.length > 0 && (
+      {monthly.length > 0 && (
         <section className="rounded-2xl border border-navy-100 bg-white p-5 shadow-sm">
           <h2 className="font-display text-lg font-bold text-navy-950">Monthly activity</h2>
           <p className="mt-0.5 text-xs text-navy-500">Credits vs debits</p>
           <div className="mt-4 space-y-3">
-            {data.monthlyActivity.map((m) => {
+            {monthly.map((m) => {
               const c = Number(m.creditsCents) || 0;
               const d = Number(m.debitsCents) || 0;
               const cPct = Math.min(100, Math.round((c / maxM) * 100));
@@ -238,7 +239,7 @@ export default function OverviewView() {
                 <div key={m.monthKey}>
                   <div className="mb-1 flex justify-between text-xs font-semibold text-navy-700">
                     <span>{m.monthKey}</span>
-                    <span className="tabular-nums text-navy-500">+{fmt(m.creditsCents)} / −{fmt(m.debitsCents)}</span>
+                    <span className="tabular-nums text-navy-500">+{fmt(m.creditsCents)} / -{fmt(m.debitsCents)}</span>
                   </div>
                   <div className="flex h-2 gap-1 overflow-hidden rounded-full bg-navy-100">
                     <div className="h-full rounded-full bg-emerald-500" style={{ width: `${cPct}%` }} />
@@ -277,7 +278,7 @@ export default function OverviewView() {
                     <p className="mt-0.5 text-[11px] text-navy-500">{date(tx.postedAt || tx.createdAt)} · {txKindLabel(dict, tx.kind)}</p>
                   </div>
                   <p className={`shrink-0 text-sm font-bold tabular-nums ${isCredit ? 'text-emerald-700' : 'text-navy-950'}`}>
-                    {isCredit ? '+' : '−'}{fmt(String(Math.abs(Number(amount))), tx.currency || 'USD')}
+                    {isCredit ? '+' : '-'}{fmt(String(Math.abs(Number(amount))), tx.currency || 'USD')}
                   </p>
                 </li>
               );
