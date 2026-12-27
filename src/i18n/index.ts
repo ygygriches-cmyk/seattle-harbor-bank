@@ -33,7 +33,29 @@ export type LocaleCode =
   | 'ha'
   | 'sw';
 export type TextDirection = 'ltr' | 'rtl';
-export type Dictionary = typeof en;
+
+/** Nested string bags used across dashboard/public pages */
+type StringBag = { [key: string]: string | StringBag | undefined };
+
+/**
+ * Dictionary is the merged English locale plus flexible index access so
+ * incremental locale restoration cannot break the production TypeScript build.
+ */
+export type Dictionary = typeof en & {
+  dash: StringBag;
+  errors: Record<string, string>;
+  pages: StringBag;
+  home: StringBag;
+  common: Record<string, string>;
+  notif: Record<string, string>;
+  chat: Record<string, string>;
+  validation: Record<string, string>;
+  footer: Record<string, string>;
+  brand: Record<string, string>;
+  nav: Record<string, string>;
+  auth: Record<string, string>;
+};
+
 export interface LocaleMeta {
   code: LocaleCode;
   name: string;
@@ -124,7 +146,7 @@ export function getDictionary(
   const translation = RAW[code];
   const merged =
     code === 'en'
-      ? en
+      ? (en as unknown as Dictionary)
       : (mergeWithEnglish(
           en as unknown as JsonObject,
           translation as unknown as JsonObject
