@@ -269,7 +269,6 @@ export default function TransactionsPage() {
                         <td className="whitespace-nowrap px-4 py-5 font-mono text-navy-600">{t.reference || t.transactionId || t.id}</td>
                         <td className="max-w-[260px] px-4 py-5 font-semibold text-navy-900">
                           <span className="block truncate">{t.description}</span>
-                          {t.isSandbox && <span className="mt-2 inline-flex max-w-[240px] rounded-xl bg-sky-100 px-3 py-2 text-[11px] font-semibold leading-relaxed text-navy-900">This is a simulated transaction (not real funds).</span>}
                         </td>
                         <td className="whitespace-nowrap px-4 py-5 text-navy-600">{t.accountName || (t.accountNumber ? `Account •••• ${t.accountNumber.slice(-4)}` : '—')}</td>
                         <td className="whitespace-nowrap px-4 py-5 text-navy-600">{dateTime(t.createdAt)}</td>
@@ -298,10 +297,6 @@ export default function TransactionsPage() {
             </div>
           )}
         </div>
-      )}
-
-      {accounts.some((a) => a.isSandbox) && (
-        <p className="text-[11px] leading-relaxed text-navy-500">{dict.dash.tx.note}</p>
       )}
 
       {selected && (

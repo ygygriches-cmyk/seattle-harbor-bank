@@ -16,7 +16,6 @@ export const GET = apiRoute(async (req, ctx) => {
   if (!line) throw new ApiError(404, 'TRANSACTION_NOT_FOUND');
   const tx = serializeLedgerLine({ ...line, ledgerAccount: { account: line.ledgerAccount.account } });
   const format = req.nextUrl.searchParams.get('format') || 'pdf';
-  const sandboxSuffix = tx.isSandbox ? '-SANDBOX' : '';
   if (format === 'csv') {
     const csv = toCsv([
       ['Field', 'Value'],
@@ -31,12 +30,11 @@ export const GET = apiRoute(async (req, ctx) => {
       ['Running Balance (cents)', tx.runningBalanceCents],
       ['Status', tx.status],
       ['Date (UTC)', new Date(tx.postedAt).toISOString()],
-      ['Simulated Sandbox', tx.isSandbox ? 'YES - NOT REAL FUNDS' : 'NO'],
     ]);
     return new NextResponse(`\uFEFF${csv}`, {
       headers: {
         'Content-Type': 'text/csv; charset=utf-8',
-        'Content-Disposition': `attachment; filename="receipt-${tx.reference}${sandboxSuffix}.csv"`,
+        'Content-Disposition': `attachment; filename="receipt-${tx.reference}.csv"`,
         'Cache-Control': 'no-store',
       },
     });
@@ -45,7 +43,7 @@ export const GET = apiRoute(async (req, ctx) => {
   return new NextResponse(Buffer.from(pdf), {
     headers: {
       'Content-Type': 'application/pdf',
-      'Content-Disposition': `attachment; filename="receipt-${tx.reference}${sandboxSuffix}.pdf"`,
+      'Content-Disposition': `attachment; filename="receipt-${tx.reference}.pdf"`,
       'Cache-Control': 'no-store',
     },
   });
