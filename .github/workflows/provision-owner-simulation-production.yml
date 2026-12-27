@@ -1,0 +1,52 @@
+name: Provision owner demo accounts in production
+
+on:
+  workflow_dispatch:
+    inputs:
+      confirmation:
+        description: 'Type SEED-SIMULATED-OWNER-ACCOUNTS to confirm the one-time demo seed'
+        required: true
+        type: string
+
+permissions:
+  contents: read
+
+concurrency:
+  group: owner-simulation-production
+  cancel-in-progress: false
+
+jobs:
+  provision:
+    if: ${{ inputs.confirmation == 'SEED-SIMULATED-OWNER-ACCOUNTS' }}
+    runs-on: ubuntu-latest
+    environment: production
+    timeout-minutes: 15
+    steps:
+      - name: Check out repository
+        uses: actions/checkout@v4
+
+      - name: Verify the production database target without printing credentials
+        env:
+          DATABASE_URL: ${{ secrets.OWNER_SIMULATION_PRODUCTION_DATABASE_URL }}
+          EXPECTED_DATABASE_HOST: ${{ vars.OWNER_SIMULATION_PRODUCTION_DB_HOST }}
+        run: |
+          if [ -z "$DATABASE_URL" ] || [ -z "$EXPECTED_DATABASE_HOST" ]; then
+            echo "Configure OWNER_SIMULATION_PRODUCTION_DATABASE_URL (secret) and OWNER_SIMULATION_PRODUCTION_DB_HOST (variable) in GitHub."
+            exit 1
+          fi
+          node -e 'const u = new URL(process.env.DATABASE_URL); if (u.hostname !== process.env.EXPECTED_DATABASE_HOST) { console.error("Stopped: database host does not match the explicitly configured production host."); process.exit(1); } console.log("Configured production database host verified; credentials were not printed.");'
+
+      - name: Set up Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+
+      - name: Install dependencies
+        run: npm ci
+
+      - name: Seed the exact owner simulation
+        env:
+          DATABASE_URL: ${{ secrets.OWNER_SIMULATION_PRODUCTION_DATABASE_URL }}
+          ALLOW_REMOTE_OWNER_SIMULATION: "true"
+        run: npm run db:seed:owner-simulated

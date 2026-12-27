@@ -54,7 +54,7 @@ async function main() {
 
   const isLocalDb = /127\\.0\\.0\\.1|localhost|\\[::1\\]/i.test(databaseUrl);
   if (!isLocalDb && process.env.ALLOW_REMOTE_OWNER_SIMULATION !== 'true') {
-    throw new Error('Remote database blocked; explicit backup-database opt-in is required.');
+    throw new Error('Remote database blocked; explicit owner-simulation opt-in is required.');
   }
 
   const creditTotal = CREDITS.reduce((sum, item) => sum + item.dollars, 0);
@@ -102,6 +102,9 @@ async function main() {
         throw new Error(`${account.name} is not empty; no account or ledger data was changed.`);
       }
     }
+
+    // Mark the owning profile as simulated so the public dashboard displays its demo-money disclosure.
+    await tx.user.update({ where: { id: owner.id }, data: { isSandbox: true } });
 
     const accountByName = new Map(accounts.map((account) => [account.name, account]));
     for (const account of accounts) {
