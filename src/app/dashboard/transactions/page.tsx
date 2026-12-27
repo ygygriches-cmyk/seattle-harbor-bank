@@ -1,6 +1,7 @@
 'use client';
 
 import { useCallback, useEffect, useState, type FormEvent } from 'react';
+import { useRouter } from 'next/navigation';
 import { Search, Download, X, Printer, Share2, Check } from 'lucide-react';
 import { useApp } from '@/components/app-provider';
 import { apiFetch, errorMessage } from '@/lib/client-api';
@@ -16,6 +17,7 @@ interface TxResponse {
 }
 
 export default function TransactionsPage() {
+  const router = useRouter();
   const { dict, money, dateTime } = useApp();
   const [accounts, setAccounts] = useState<AccountSummary[]>([]);
   const [data, setData] = useState<TxResponse | null>(null);
@@ -252,7 +254,11 @@ export default function TransactionsPage() {
                   {data.items.map((t) => (
                     <tr
                       key={t.id}
-                      onClick={() => void openDetail(t)}
+                      onClick={() => router.push(`/dashboard/transactions/${encodeURIComponent(t.id)}`)}
+                      onKeyDown={(e) => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); router.push(`/dashboard/transactions/${encodeURIComponent(t.id)}`); } }}
+                      tabIndex={0}
+                      role="link"
+                      aria-label={`View details for ${t.description}`}
                       className={`cursor-pointer hover:bg-navy-50/40 ${detailBusy ? 'opacity-70' : ''}`}
                     >
                       <td className="whitespace-nowrap px-5 py-3.5 text-navy-600">{dateTime(t.postedAt)}</td>
