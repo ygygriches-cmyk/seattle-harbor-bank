@@ -1,7 +1,6 @@
 'use client';
 
 import { useCallback, useEffect, useState, type FormEvent } from 'react';
-import { useRouter } from 'next/navigation';
 import { Search, Download, X, Printer, Share2, Check } from 'lucide-react';
 import { useApp } from '@/components/app-provider';
 import { apiFetch, errorMessage } from '@/lib/client-api';
@@ -17,7 +16,6 @@ interface TxResponse {
 }
 
 export default function TransactionsPage() {
-  const router = useRouter();
   const { dict, money, dateTime } = useApp();
   const [accounts, setAccounts] = useState<AccountSummary[]>([]);
   const [data, setData] = useState<TxResponse | null>(null);
