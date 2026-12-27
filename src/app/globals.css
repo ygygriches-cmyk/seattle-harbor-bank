@@ -78,12 +78,12 @@ html {
 }
 
 .tabular-nums {
-  /* Crisp, neutral financial numerals with the classic upright dollar-sign glyph. */
-  font-family: Arial, Helvetica, sans-serif;
+  /* Manrope gives currency a clean, rounded sans-serif shape and a distinctive dollar glyph. */
+  font-family: 'Manrope', system-ui, -apple-system, 'Segoe UI', sans-serif;
   font-variant-numeric: lining-nums tabular-nums;
   font-feature-settings: 'tnum' 1, 'lnum' 1;
   font-kerning: none;
-  letter-spacing: -0.025em;
+  letter-spacing: -0.035em;
 }
 
 img,
