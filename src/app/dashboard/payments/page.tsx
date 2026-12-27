@@ -2,7 +2,7 @@
 
 import { useCallback, useEffect, useState, type FormEvent } from 'react';
 import Link from 'next/link';
-import { Info, CheckCircle2, ShieldAlert, FlaskConical } from 'lucide-react';
+import { Info, CheckCircle2, ShieldAlert } from 'lucide-react';
 import { useApp } from '@/components/app-provider';
 import { apiFetch, errorMessage, ApiClientError } from '@/lib/client-api';
 import { LoadingBlock, paymentKindLabel, StatusPill, type AccountSummary, type BeneficiaryItem, type PaymentItem } from '@/components/dashboard/shared';
@@ -12,21 +12,18 @@ export default function PaymentsPage() {
   const [accounts, setAccounts] = useState<AccountSummary[]>([]);
   const [beneficiaries, setBeneficiaries] = useState<BeneficiaryItem[]>([]);
   const [payments, setPayments] = useState<PaymentItem[] | null>(null);
-  const [isSandbox, setIsSandbox] = useState(false);
   const [mode, setMode] = useState<string>('not-configured');
   const [form, setForm] = useState({ kind: 'EXTERNAL_TRANSFER', accountId: '', beneficiaryId: '', amount: '', memo: '', billerReference: '' });
   const [busy, setBusy] = useState(false);
-  const [simBusy, setSimBusy] = useState<string | null>(null);
   const [error, setError] = useState('');
   const [notice, setNotice] = useState('');
 
   const loadAll = useCallback(async () => {
     try {
-      const [accRes, benRes, payRes, sess, cap] = await Promise.all([
+      const [accRes, benRes, payRes, cap] = await Promise.all([
         apiFetch<{ accounts: AccountSummary[] }>('/api/accounts'),
         apiFetch<{ beneficiaries: BeneficiaryItem[] }>('/api/beneficiaries'),
         apiFetch<{ payments: PaymentItem[] }>('/api/payments'),
-        apiFetch<{ user?: { isSandbox: boolean } }>('/api/auth/session'),
         apiFetch<{ externalBankingMode: string }>('/api/public/capabilities'),
       ]);
       const activeAccs = accRes.accounts.filter((a) => a.status === 'ACTIVE');
@@ -34,7 +31,6 @@ export default function PaymentsPage() {
       const extBens = benRes.beneficiaries.filter((b) => b.kind === 'EXTERNAL');
       setBeneficiaries(extBens);
       setPayments(payRes.payments);
-      setIsSandbox(Boolean(sess.user?.isSandbox));
       setMode(cap.externalBankingMode);
       setForm((prev) => ({
         ...prev,
@@ -85,24 +81,6 @@ export default function PaymentsPage() {
     }
   }
 
-  async function simulate(paymentId: string, outcome: 'settled' | 'failed') {
-    setSimBusy(paymentId);
-    setError('');
-    setNotice('');
-    try {
-      await apiFetch(`/api/payments/${paymentId}/sandbox-confirm`, {
-        method: 'POST',
-        body: { outcome },
-      });
-      await loadAll();
-      window.dispatchEvent(new Event('shb:shell-refresh'));
-    } catch (err) {
-      setError(errorMessage(dict, err));
-    } finally {
-      setSimBusy(null);
-    }
-  }
-
   const limitHint = dict.errors.PAYMENT_AMOUNT_LIMIT;
 
   return (
@@ -128,7 +106,7 @@ export default function PaymentsPage() {
       <div className="grid gap-6 xl:grid-cols-[380px_minmax(0,1fr)]">
         <aside className="panel h-fit p-6">
           <h2 className="font-display text-lg font-bold text-navy-950">{dict.dash.payments.newP}</h2>
-          {mode !== 'live' && !isSandbox && (
+          {mode !== 'live' && (
             <div className="mt-4 flex items-start gap-2.5 rounded-xl bg-amber-50 p-3.5 text-xs leading-relaxed text-amber-900">
               <ShieldAlert className="mt-0.5 h-4 w-4 shrink-0" aria-hidden="true" />
               <p>{dict.errors.BANKING_PROVIDER_NOT_CONFIGURED}</p>
@@ -205,13 +183,6 @@ export default function PaymentsPage() {
         </aside>
 
         <div className="min-w-0 space-y-4">
-          {isSandbox && (
-            <div className="rounded-2xl border border-gold-300 bg-gold-50 p-4 text-xs text-navy-800">
-              <p className="font-bold text-navy-950">{dict.dash.payments.simTitle}</p>
-              <p className="mt-1">{dict.common.sandboxNotice}</p>
-            </div>
-          )}
-
           <div className="panel overflow-hidden">
             <div className="border-b border-navy-100 px-6 py-4">
               <h2 className="font-display text-lg font-bold text-navy-950">{dict.dash.payments.history}</h2>
@@ -230,7 +201,6 @@ export default function PaymentsPage() {
                       <th className="px-4 py-3 font-bold">{dict.dash.bene.name}</th>
                       <th className="px-4 py-3 text-end font-bold">{dict.common.amount}</th>
                       <th className="px-4 py-3 font-bold">{dict.common.status}</th>
-                      {isSandbox && <th className="px-4 py-3 font-bold">{dict.dash.payments.simTitle}</th>}
                     </tr>
                   </thead>
                   <tbody className="divide-y divide-navy-50">
@@ -241,35 +211,6 @@ export default function PaymentsPage() {
                         <td className="px-4 py-3.5 text-navy-700">{p.beneficiary?.name || '—'}</td>
                         <td className="px-4 py-3.5 text-end font-bold tabular-nums text-navy-950">{money(p.amountCents, p.currency)}</td>
                         <td className="px-4 py-3.5"><StatusPill status={p.status} dict={dict} /></td>
-                        {isSandbox && (
-                          <td className="px-4 py-3.5">
-                            {p.status === 'PENDING_PROVIDER' || p.status === 'PROCESSING' ? (
-                              <div className="flex flex-wrap gap-1.5">
-                                <button
-                                  type="button"
-                                  disabled={simBusy === p.id}
-                                  onClick={() => simulate(p.id, 'settled')}
-                                  data-testid={`sim-settle-${p.id}`}
-                                  className="inline-flex items-center gap-1 rounded-lg bg-emerald-600 px-2.5 py-1.5 text-[11px] font-bold text-white hover:bg-emerald-700 disabled:opacity-50"
-                                >
-                                  <FlaskConical className="h-3 w-3" />
-                                  {dict.dash.payments.simSettle}
-                                </button>
-                                <button
-                                  type="button"
-                                  disabled={simBusy === p.id}
-                                  onClick={() => simulate(p.id, 'failed')}
-                                  data-testid={`sim-fail-${p.id}`}
-                                  className="rounded-lg bg-red-100 px-2.5 py-1.5 text-[11px] font-bold text-red-700 hover:bg-red-200 disabled:opacity-50"
-                                >
-                                  {dict.dash.payments.simFail}
-                                </button>
-                              </div>
-                            ) : (
-                              <span className="text-[11px] text-navy-400">{p.journalEntryId ? `JNL …${p.journalEntryId.slice(-6)}` : '—'}</span>
-                            )}
-                          </td>
-                        )}
                       </tr>
                     ))}
                   </tbody>
