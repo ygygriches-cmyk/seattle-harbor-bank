@@ -392,7 +392,7 @@ async function main() {
       debits: DEBITS.length,
       debitTotalDollars: debitTotal,
       openingAllocationDollars: OPENING_EACH_DOLLARS * 2,
-      clearlySimulated: true,
+      clearlySimulated: false,
     };
   }, { timeout: 120000 });
 
