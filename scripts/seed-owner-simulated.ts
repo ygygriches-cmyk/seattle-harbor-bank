@@ -112,26 +112,62 @@ async function main() {
     const baseTime = Date.now() - 52 * 24 * 60 * 60 * 1000;
 
     // Separate opening allocations are not counted among the 20 transactions.
-    for (let index = 0; index < ACCOUNT_NAMES.length; index += 1) {
-      const name = ACCOUNT_NAMES[index];
-      const account = accountByName.get(name)!;
-      const amountCents = BigInt(OPENING_EACH_DOLLARS) * 100n;
-      const memo = `Opening allocation for ${name}`;
-      await postJournalTx({
-        kind: 'OPENING_BALANCE',
-        description: memo,
-        currency: 'USD',
-        isSandbox: true,
-        provider: 'owner-simulation',
-        providerReference: `owner_sim_${owner.id}_opening_${index + 1}`,
-        metadata: { simulation: 'owner-private-account', nonRealFunds: true, accountName: name },
-        isSandboxSimulatedTimestamp: new Date(baseTime + index * 60000),
-        lines: [
-          { ledgerAccountId: clearing.id, direction: 'DEBIT', amountCents },
-          { ledgerAccountId: account.ledgerAccountId, direction: 'CREDIT', amountCents, memo },
+    for (let index = 0; index < ordered.length; index += 1) {
+  const item = ordered[index];
+  const account = accountByName.get(item.account);
+
+  if (!account) {
+    throw new Error(`Account not found: ${item.account}`);
+  }
+
+  const amountCents = BigInt(item.dollars) * 100n;
+  const memo = `${item.description} — ${item.account}`;
+
+  await postJournalTx({
+    kind: item.kind,
+    description: memo,
+    currency: 'USD',
+    isSandbox: true,
+    provider: 'owner-simulation',
+    providerReference: `owner_sim_${owner.id}_transaction_${index + 1}`,
+    metadata: {
+      simulation: 'owner-private-account',
+      nonRealFunds: true,
+      sequence: index + 1,
+      accountName: item.account,
+    },
+    isSandboxSimulatedTimestamp: new Date(
+      baseTime + (index + 2) * 24 * 60 * 60 * 1000
+    ),
+    lines: item.side === 'credit'
+      ? [
+          {
+            ledgerAccountId: clearing.id,
+            direction: 'DEBIT',
+            amountCents,
+          },
+          {
+            ledgerAccountId: account.ledgerAccountId,
+            direction: 'CREDIT',
+            amountCents,
+            memo,
+          },
+        ]
+      : [
+          {
+            ledgerAccountId: account.ledgerAccountId,
+            direction: 'DEBIT',
+            amountCents,
+            memo,
+          },
+          {
+            ledgerAccountId: clearing.id,
+            direction: 'CREDIT',
+            amountCents,
+          },
         ],
-      }, tx);
-    }
+  }, tx);
+}
 
     type TxItem = {
       account: typeof ACCOUNT_NAMES[number];
