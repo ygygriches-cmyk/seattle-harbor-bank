@@ -254,10 +254,10 @@ export default function TransactionsPage() {
                   {data.items.map((t) => (
                     <tr
                       key={t.id}
-                      onClick={() => router.push(`/dashboard/transactions/${encodeURIComponent(t.id)}`)}
-                      onKeyDown={(e) => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); router.push(`/dashboard/transactions/${encodeURIComponent(t.id)}`); } }}
+                      onClick={() => void openDetail(t)}
+                      onKeyDown={(e) => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); void openDetail(t); } }}
                       tabIndex={0}
-                      role="link"
+                      role="button"
                       aria-label={`View details for ${t.description}`}
                       className={`cursor-pointer hover:bg-navy-50/40 ${detailBusy ? 'opacity-70' : ''}`}
                     >
