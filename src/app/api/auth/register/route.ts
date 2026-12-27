@@ -8,6 +8,7 @@ import { issueVerificationToken } from '@/lib/auth-tokens';
 import { sendAuthEmail } from '@/lib/email';
 import { getCountry } from '@/lib/countries';
 import { auditLog } from '@/lib/auth';
+import { isPhoneVerificationConfigured, sendPhoneVerification } from '@/lib/phone-verification';
 
 export const runtime = 'nodejs';
 export const dynamic = 'force-dynamic';
@@ -26,6 +27,9 @@ export const POST = apiRoute(async (req) => {
 
   const phone = normalizePhone(input.phone, input.phoneCountry || input.country);
   if (!phone) throw new ApiError(400, 'VALIDATION_FAILED', { fieldErrors: { phone: 'validationPhone' } });
+
+  if (!isPhoneVerificationConfigured()) throw new ApiError(503, 'PHONE_VERIFICATION_NOT_CONFIGURED');
+  await sendPhoneVerification(phone);
 
   const passwordHash = await hashPassword(input.password);
   const countryInfo = getCountry(input.country);
@@ -47,6 +51,7 @@ export const POST = apiRoute(async (req) => {
         timezone: countryInfo.timeZone,
         passwordHash,
         status: 'PENDING_VERIFICATION',
+        phoneVerificationRequired: true,
         isSandbox: false,
       },
     });
@@ -84,6 +89,7 @@ export const POST = apiRoute(async (req) => {
     return {
       ok: true,
       redirectTo: `/login?${params.toString()}`,
+      phoneVerificationPending: true,
       messageReference: newReference('REG'),
       ...(email.devPath ? { devPath: email.devPath } : {}),
     };
