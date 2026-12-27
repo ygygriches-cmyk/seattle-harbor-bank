@@ -78,7 +78,8 @@ html {
 }
 
 .tabular-nums {
-  font-family: 'SFMono-Regular', 'Cascadia Code', 'Roboto Mono', Consolas, 'Liberation Mono', monospace;
+  /* Keep the site font so currency uses a normal, unslashed zero glyph. */
+  font-family: 'Manrope', system-ui, -apple-system, 'Segoe UI', sans-serif;
   font-variant-numeric: lining-nums tabular-nums;
   font-feature-settings: 'tnum' 1, 'lnum' 1;
   font-kerning: none;
