@@ -18,6 +18,15 @@ export function formatMoney(
     ? localeOrCountry
     : getLocaleInfo(localeOrCountry).bcp47;
   try {
+    // USD always uses the literal ASCII dollar sign and a standard unslashed zero font.
+    if (currency.toUpperCase() === 'USD') {
+      const abs = value < 0n ? -value : value;
+      const amount = new Intl.NumberFormat(tag, {
+        minimumFractionDigits: 2,
+        maximumFractionDigits: 2,
+      }).format(Number(abs) / 100);
+      return `${value < 0n ? '-$' : '$'}${amount}`;
+    }
     return new Intl.NumberFormat(tag, {
       style: 'currency',
       currency,
@@ -28,10 +37,12 @@ export function formatMoney(
   } catch {
     const sign = value < 0n ? '-' : '';
     const abs = value < 0n ? -value : value;
-    return `${sign}${abs / 100n}.${(abs % 100n).toString().padStart(2, '0')} ${currency}`;
+    const amount = `${abs / 100n}.${(abs % 100n).toString().padStart(2, '0')}`;
+    return currency.toUpperCase() === 'USD'
+      ? `${sign}$${amount}`
+      : `${sign}${amount} ${currency}`;
   }
 }
-
 export function formatNumber(value: number, locale = 'en', options?: Intl.NumberFormatOptions): string {
   return new Intl.NumberFormat(getLocaleInfo(locale).bcp47, options).format(value);
 }
