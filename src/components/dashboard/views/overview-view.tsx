@@ -16,6 +16,9 @@ import {
   ArrowRight,
   Building2,
   ShieldCheck,
+  Gift,
+  Zap,
+  Receipt,
 } from 'lucide-react';
 
 import { useApp } from '@/components/app-provider';
@@ -58,6 +61,36 @@ interface OverviewResponse {
   unreadNotifications: number;
 }
 
+const PROMO_SLIDES = [
+  {
+    id: 'referrals',
+    title: 'Earn rewards by',
+    highlight: 'Referrals',
+    subtitle: 'Invite friends to Seattle Harbor Bank and earn cash rewards when they open an account.',
+    cta: 'Share invite',
+    href: '/dashboard/transfers',
+    icon: Gift,
+  },
+  {
+    id: 'bills',
+    title: 'Pay all your',
+    highlight: 'bills',
+    subtitle: 'Schedule payments and settle utilities, rent, and more from one secure place.',
+    cta: 'Pay bills',
+    href: '/dashboard/payments',
+    icon: Receipt,
+  },
+  {
+    id: 'faster',
+    title: 'Our services are',
+    highlight: 'Faster & Better',
+    subtitle: 'Instant transfers, real-time alerts, and 24/7 access to your accounts.',
+    cta: 'Explore',
+    href: '/dashboard/transfers',
+    icon: Zap,
+  },
+];
+
 function firstName(fullName: string) {
   return fullName.trim().split(/\s+/)[0] || fullName;
 }
@@ -66,6 +99,72 @@ function greetingForHour(hour: number) {
   if (hour < 12) return 'Good morning';
   if (hour < 17) return 'Good afternoon';
   return 'Good evening';
+}
+
+function PromoCarousel() {
+  const [index, setIndex] = useState(0);
+
+  useEffect(() => {
+    const id = window.setInterval(() => {
+      setIndex((i) => (i + 1) % PROMO_SLIDES.length);
+    }, 4500);
+    return () => window.clearInterval(id);
+  }, []);
+
+  const slide = PROMO_SLIDES[index];
+  const Icon = slide.icon;
+
+  return (
+    <section className="relative overflow-hidden rounded-3xl bg-[#071b3d] text-white shadow-soft" data-testid="promo-carousel">
+      <div className="pointer-events-none absolute -right-16 -top-20 h-56 w-56 rounded-full bg-[#e7b84f]/15 blur-3xl" />
+      <div className="pointer-events-none absolute -bottom-24 left-10 h-48 w-48 rounded-full bg-[#3b82f6]/10 blur-3xl" />
+      <div className="relative flex flex-col gap-5 p-5 sm:flex-row sm:items-center sm:justify-between sm:p-6">
+        <div className="min-w-0 flex-1">
+          <div className="mb-3 inline-flex items-center gap-2 rounded-full bg-white/10 px-3 py-1 text-[11px] font-bold uppercase tracking-wider text-[#f0ca70]">
+            <span className="flex h-5 w-5 items-center justify-center rounded-md bg-[#e7b84f] text-[10px] font-black text-[#071b3d]">
+              SH
+            </span>
+            Seattle Harbor Bank
+          </div>
+          <h2 className="font-display text-2xl font-bold leading-tight tracking-tight sm:text-3xl">
+            {slide.title}{' '}
+            <span className="text-[#e7b84f]">{slide.highlight}</span>
+          </h2>
+          <p className="mt-2 max-w-md text-sm leading-relaxed text-white/75">{slide.subtitle}</p>
+          <Link
+            href={slide.href}
+            className="mt-4 inline-flex items-center gap-2 rounded-full bg-[#e7b84f] px-4 py-2.5 text-xs font-extrabold text-[#071b3d] transition hover:bg-[#f0ca70]"
+          >
+            {slide.cta}
+            <ArrowRight className="h-3.5 w-3.5" />
+          </Link>
+        </div>
+
+        <div className="relative flex shrink-0 items-center justify-center sm:w-44">
+          <div className="flex h-28 w-28 items-center justify-center rounded-[2rem] bg-gradient-to-br from-[#e7b84f] to-[#c9982f] shadow-lg sm:h-32 sm:w-32">
+            <Icon className="h-12 w-12 text-[#071b3d]" strokeWidth={1.75} />
+          </div>
+          <div className="absolute -right-1 -top-1 flex h-10 w-10 items-center justify-center rounded-2xl bg-white/15 backdrop-blur">
+            <span className="text-lg">✨</span>
+          </div>
+        </div>
+      </div>
+
+      <div className="relative flex items-center justify-center gap-2 border-t border-white/10 px-5 py-3">
+        {PROMO_SLIDES.map((s, i) => (
+          <button
+            key={s.id}
+            type="button"
+            aria-label={`Show promo ${i + 1}`}
+            onClick={() => setIndex(i)}
+            className={`h-2 rounded-full transition-all ${
+              i === index ? 'w-6 bg-[#e7b84f]' : 'w-2 bg-white/30 hover:bg-white/50'
+            }`}
+          />
+        ))}
+      </div>
+    </section>
+  );
 }
 
 export default function OverviewView() {
@@ -180,6 +279,8 @@ export default function OverviewView() {
         />
       </section>
 
+      <PromoCarousel />
+
       <section className="grid gap-4 lg:grid-cols-12">
         <div className="relative overflow-hidden rounded-3xl bg-[#0a2242] p-6 text-white shadow-soft sm:p-7 lg:col-span-7">
           <div className="pointer-events-none absolute -right-20 -top-24 h-64 w-64 rounded-full bg-[#d4af5a]/10 blur-3xl" />
@@ -268,7 +369,9 @@ export default function OverviewView() {
       <section className="panel rounded-3xl p-4 sm:p-5">
         <div className="mb-3 flex items-center justify-between">
           <h2 className="text-sm font-bold text-navy-950">Quick actions</h2>
-          <Link href="/dashboard/transfers" className="text-xs font-bold text-[#173c70] hover:underline">See all</Link>
+          <Link href="/dashboard/transfers" className="text-xs font-bold text-[#173c70] hover:underline">
+            See all
+          </Link>
         </div>
         <div className="grid grid-cols-3 gap-2 sm:grid-cols-4 lg:grid-cols-7">
           {quickActions.map((item) => {
@@ -295,19 +398,27 @@ export default function OverviewView() {
             <h2 className="font-display text-xl font-bold text-navy-950">Your accounts</h2>
             <p className="mt-0.5 text-sm text-navy-500">Balances and account details</p>
           </div>
-          <Link href="/dashboard/accounts" className="inline-flex items-center gap-1 text-xs font-bold text-[#173c70] hover:underline">
+          <Link
+            href="/dashboard/accounts"
+            className="inline-flex items-center gap-1 text-xs font-bold text-[#173c70] hover:underline"
+          >
             Manage <ArrowRight className="h-3.5 w-3.5" />
           </Link>
         </div>
         <div className="grid gap-3 md:grid-cols-2">
           {primaryAccounts.length === 0 ? (
-            <div className="panel rounded-3xl p-6 text-sm text-navy-500 md:col-span-2">No accounts are linked yet.</div>
+            <div className="panel rounded-3xl p-6 text-sm text-navy-500 md:col-span-2">
+              No accounts are linked yet.
+            </div>
           ) : (
             primaryAccounts.map((account) => {
               const isNumberVisible = Boolean(visibleAccountNumbers[account.id]);
               const Icon = account.type === 'SAVINGS' ? PiggyBank : Wallet;
               return (
-                <div key={account.id} className="panel flex flex-col justify-between rounded-3xl p-5 transition hover:shadow-md">
+                <div
+                  key={account.id}
+                  className="panel flex flex-col justify-between rounded-3xl p-5 transition hover:shadow-md"
+                >
                   <div className="flex items-start justify-between gap-3">
                     <div className="flex items-center gap-3">
                       <div className="flex h-11 w-11 items-center justify-center rounded-2xl bg-[#edf3fc] text-[#173c70]">
@@ -317,23 +428,43 @@ export default function OverviewView() {
                         <p className="font-display text-base font-bold text-navy-950">
                           {account.name || accountTypeLabel(dict, account.type)}
                         </p>
-                        <p className="text-xs font-medium text-navy-500">{accountTypeLabel(dict, account.type)}</p>
+                        <p className="text-xs font-medium text-navy-500">
+                          {accountTypeLabel(dict, account.type)}
+                        </p>
                       </div>
                     </div>
-                    <span className={`rounded-full px-2.5 py-1 text-[10px] font-extrabold uppercase tracking-wider ${account.status === 'ACTIVE' ? 'bg-emerald-50 text-emerald-700' : 'bg-amber-50 text-amber-700'}`}>
+                    <span
+                      className={`rounded-full px-2.5 py-1 text-[10px] font-extrabold uppercase tracking-wider ${
+                        account.status === 'ACTIVE'
+                          ? 'bg-emerald-50 text-emerald-700'
+                          : 'bg-amber-50 text-amber-700'
+                      }`}
+                    >
                       {account.status}
                     </span>
                   </div>
                   <div className="mt-5 flex items-center justify-between gap-2 rounded-2xl bg-[#f1f5fb] px-3.5 py-3">
                     <div className="min-w-0">
-                      <p className="text-[10px] font-bold uppercase tracking-wider text-navy-500">Account number</p>
-                      <p className="mt-1 font-mono text-sm font-bold tracking-wider text-navy-950" dir="ltr">
-                        {isNumberVisible ? account.accountNumber : `•••• ${String(account.accountNumber).slice(-4)}`}
+                      <p className="text-[10px] font-bold uppercase tracking-wider text-navy-500">
+                        Account number
+                      </p>
+                      <p
+                        className="mt-1 font-mono text-sm font-bold tracking-wider text-navy-950"
+                        dir="ltr"
+                      >
+                        {isNumberVisible
+                          ? account.accountNumber
+                          : `•••• ${String(account.accountNumber).slice(-4)}`}
                       </p>
                     </div>
                     <button
                       type="button"
-                      onClick={() => setVisibleAccountNumbers((prev) => ({ ...prev, [account.id]: !prev[account.id] }))}
+                      onClick={() =>
+                        setVisibleAccountNumbers((prev) => ({
+                          ...prev,
+                          [account.id]: !prev[account.id],
+                        }))
+                      }
                       className="flex h-9 w-9 shrink-0 items-center justify-center rounded-xl border border-navy-200 bg-white text-navy-700 hover:bg-navy-50"
                       aria-label={isNumberVisible ? 'Hide account number' : 'Show account number'}
                     >
@@ -343,11 +474,15 @@ export default function OverviewView() {
                   <div className="mt-5 flex items-end justify-between border-t border-navy-100 pt-4">
                     <div>
                       <p className="text-xs font-semibold text-navy-500">Available</p>
-                      <p className="mt-1 text-2xl font-bold tabular-nums text-navy-950">{fmt(account.availableBalanceCents, account.currency)}</p>
+                      <p className="mt-1 text-2xl font-bold tabular-nums text-navy-950">
+                        {fmt(account.availableBalanceCents, account.currency)}
+                      </p>
                     </div>
                     <div className="text-end">
                       <p className="text-xs font-semibold text-navy-500">Current</p>
-                      <p className="mt-1 text-sm font-bold tabular-nums text-navy-800">{fmt(account.currentBalanceCents, account.currency)}</p>
+                      <p className="mt-1 text-sm font-bold tabular-nums text-navy-800">
+                        {fmt(account.currentBalanceCents, account.currency)}
+                      </p>
                     </div>
                   </div>
                   <div className="mt-4">
@@ -373,7 +508,9 @@ export default function OverviewView() {
               <h2 className="font-display text-lg font-bold text-navy-950">Recent activity</h2>
               <p className="text-xs text-navy-500">Latest transactions across your accounts</p>
             </div>
-            <Link href="/dashboard/transactions" className="text-xs font-bold text-[#173c70] hover:underline">View all</Link>
+            <Link href="/dashboard/transactions" className="text-xs font-bold text-[#173c70] hover:underline">
+              View all
+            </Link>
           </div>
           {data.recentTransactions.length === 0 ? (
             <p className="px-5 py-10 text-center text-sm text-navy-500">{dict.common.noResults}</p>
@@ -385,16 +522,34 @@ export default function OverviewView() {
                 const kindLabel = txKindLabel(dict, transaction.kind);
                 const display = desc && /\s-\s/i.test(desc) ? desc : `${desc || kindLabel}`;
                 return (
-                  <li key={transaction.id} className="flex items-center gap-3 px-5 py-3.5 transition hover:bg-navy-50/40">
-                    <div className={`flex h-10 w-10 shrink-0 items-center justify-center rounded-full ${isCredit ? 'bg-emerald-50 text-emerald-700' : 'bg-navy-50 text-navy-700'}`}>
-                      {isCredit ? <ArrowDownRight className="h-4 w-4" /> : <ArrowUpRight className="h-4 w-4" />}
+                  <li
+                    key={transaction.id}
+                    className="flex items-center gap-3 px-5 py-3.5 transition hover:bg-navy-50/40"
+                  >
+                    <div
+                      className={`flex h-10 w-10 shrink-0 items-center justify-center rounded-full ${
+                        isCredit ? 'bg-emerald-50 text-emerald-700' : 'bg-navy-50 text-navy-700'
+                      }`}
+                    >
+                      {isCredit ? (
+                        <ArrowDownRight className="h-4 w-4" />
+                      ) : (
+                        <ArrowUpRight className="h-4 w-4" />
+                      )}
                     </div>
                     <div className="min-w-0 flex-1">
                       <p className="truncate text-sm font-semibold text-navy-950">{display}</p>
-                      <p className="mt-0.5 text-xs text-navy-500">{date(transaction.postedAt)} · {kindLabel}</p>
+                      <p className="mt-0.5 text-xs text-navy-500">
+                        {date(transaction.postedAt)} · {kindLabel}
+                      </p>
                     </div>
-                    <p className={`shrink-0 text-sm font-bold tabular-nums ${isCredit ? 'text-emerald-700' : 'text-navy-950'}`}>
-                      {isCredit ? '+' : '−'}{money(transaction.amountCents, transaction.currency)}
+                    <p
+                      className={`shrink-0 text-sm font-bold tabular-nums ${
+                        isCredit ? 'text-emerald-700' : 'text-navy-950'
+                      }`}
+                    >
+                      {isCredit ? '+' : '−'}
+                      {money(transaction.amountCents, transaction.currency)}
                     </p>
                   </li>
                 );
@@ -411,23 +566,28 @@ export default function OverviewView() {
               {data.spendingOverview.length === 0 ? (
                 <p className="py-6 text-center text-sm text-navy-500">No spending recorded this month.</p>
               ) : (
-                data.spendingOverview
-                  .slice()
-                  .sort((a, b) => Number(b.amountCents) - Number(a.amountCents))
-                  .map((item) => {
-                    const pct = Math.min(100, Math.round((Number(item.amountCents) / totalSpend) * 100));
-                    return (
-                      <div key={item.kind}>
-                        <div className="flex items-center justify-between gap-3 text-sm">
-                          <span className="font-semibold text-navy-900">{txKindLabel(dict, item.kind)}</span>
-                          <span className="font-bold tabular-nums text-navy-950">{fmt(item.amountCents)}</span>
-                        </div>
-                        <div className="mt-2 h-2 overflow-hidden rounded-full bg-navy-100">
-                          <div className="h-full rounded-full bg-[#c9a24a]" style={{ width: `${pct}%` }} />
-                        </div>
+                data.spendingOverview.map((item) => {
+                  const amount = Number(item.amountCents) || 0;
+                  const pct = Math.min(100, Math.round((amount / totalSpend) * 100));
+                  return (
+                    <div key={item.kind}>
+                      <div className="mb-1.5 flex items-center justify-between text-xs">
+                        <span className="font-semibold text-navy-800">
+                          {txKindLabel(dict, item.kind)}
+                        </span>
+                        <span className="font-bold tabular-nums text-navy-950">
+                          {fmt(item.amountCents)}
+                        </span>
                       </div>
-                    );
-                  })
+                      <div className="h-2 overflow-hidden rounded-full bg-navy-100">
+                        <div
+                          className="h-full rounded-full bg-[#173c70]"
+                          style={{ width: `${pct}%` }}
+                        />
+                      </div>
+                    </div>
+                  );
+                })
               )}
             </div>
           </div>
@@ -445,7 +605,9 @@ export default function OverviewView() {
                   <div key={m.monthKey}>
                     <div className="mb-1 flex items-center justify-between text-xs font-semibold text-navy-700">
                       <span>{m.monthKey}</span>
-                      <span className="tabular-nums text-navy-500">+{fmt(m.creditsCents)} / −{fmt(m.debitsCents)}</span>
+                      <span className="tabular-nums text-navy-500">
+                        +{fmt(m.creditsCents)} / −{fmt(m.debitsCents)}
+                      </span>
                     </div>
                     <div className="flex h-2 gap-1 overflow-hidden rounded-full bg-navy-100">
                       <div className="h-full rounded-full bg-emerald-500" style={{ width: `${cPct}%` }} />
