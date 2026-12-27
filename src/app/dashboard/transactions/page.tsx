@@ -239,16 +239,13 @@ export default function TransactionsPage() {
             <p className="px-6 py-12 text-center text-sm text-navy-600">{dict.dash.tx.empty}</p>
           ) : (
             <div className="overflow-x-auto">
-              <table className="w-full min-w-[820px] text-left text-xs" data-testid="transactions-table">
+              <table className="w-full min-w-[680px] text-left text-xs" data-testid="transactions-table">
                 <thead className="bg-navy-50/60 text-navy-600">
                   <tr>
                     <th className="px-5 py-3 font-bold">{dict.common.date}</th>
                     <th className="px-4 py-3 font-bold">{dict.common.description}</th>
                     <th className="px-4 py-3 font-bold">{dict.dash.tx.kind}</th>
-                    <th className="px-4 py-3 text-end font-bold">{dict.dash.tx.debit}</th>
-                    <th className="px-4 py-3 text-end font-bold">{dict.dash.tx.credit}</th>
-                    <th className="px-4 py-3 text-end font-bold">{dict.dash.tx.running}</th>
-                    <th className="px-5 py-3 font-bold">{dict.common.status}</th>
+                    <th className="px-5 py-3 text-end font-bold">{dict.common.amount}</th>
                   </tr>
                 </thead>
                 <tbody className="divide-y divide-navy-50">
@@ -259,20 +256,11 @@ export default function TransactionsPage() {
                       className={`cursor-pointer hover:bg-navy-50/40 ${detailBusy ? 'opacity-70' : ''}`}
                     >
                       <td className="whitespace-nowrap px-5 py-3.5 text-navy-600">{dateTime(t.postedAt)}</td>
-                      <td className="max-w-[260px] truncate px-4 py-3.5 font-semibold text-navy-900">
-                        {t.description}
-                      </td>
+                      <td className="max-w-[420px] px-4 py-3.5 font-semibold text-navy-900">{t.description}</td>
                       <td className="px-4 py-3.5 text-navy-600">{txKindLabel(dict, t.kind)}</td>
-                      <td className="px-4 py-3.5 text-end font-bold tabular-nums text-navy-950">
-                        {t.direction === 'DEBIT' ? money(t.debitCents || t.amountCents, t.currency) : '—'}
+                      <td className={`whitespace-nowrap px-5 py-3.5 text-end font-bold tabular-nums ${t.direction === 'CREDIT' ? 'text-emerald-700' : 'text-navy-950'}`}>
+                        {t.direction === 'CREDIT' ? '+' : '−'}{money(t.amountCents, t.currency)}
                       </td>
-                      <td className="px-4 py-3.5 text-end font-bold tabular-nums text-emerald-700">
-                        {t.direction === 'CREDIT' ? money(t.creditCents || t.amountCents, t.currency) : '—'}
-                      </td>
-                      <td className="px-4 py-3.5 text-end font-medium tabular-nums text-navy-700">
-                        {t.runningBalanceCents ? money(t.runningBalanceCents, t.currency) : '—'}
-                      </td>
-                      <td className="px-5 py-3.5"><StatusPill status={t.status} dict={dict} /></td>
                     </tr>
                   ))}
                 </tbody>
