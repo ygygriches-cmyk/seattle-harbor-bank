@@ -90,6 +90,9 @@ export const POST = apiRoute(async (req) => {
   if (user.status === 'SUSPENDED') {
     throw new ApiError(403, 'ACCOUNT_SUSPENDED');
   }
+  if (user.phoneVerificationRequired && !user.phoneVerifiedAt) {
+    throw new ApiError(403, 'PHONE_NOT_VERIFIED');
+  }
   if (
     !user.emailVerifiedAt ||
     user.status === 'PENDING_VERIFICATION'
