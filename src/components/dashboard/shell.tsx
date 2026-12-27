@@ -27,7 +27,6 @@ import {
   LogOut,
   ListOrdered,
   Grid2X2,
-  BarChart3,
   Home,
   Wallet,
 } from 'lucide-react';
@@ -379,17 +378,6 @@ export function DashboardShell({
               </Link>
             </div>
           </div>
-          {/* Sandbox disclosure */}
-          {userInfo?.isSandbox && (
-            <div
-              className="border-t border-gold-300 bg-gold-100/70 px-4 py-2.5 sm:px-6 lg:px-8"
-              data-testid="sandbox-banner"
-            >
-              <p className="text-xs leading-relaxed text-navy-900">
-                {dict.dash.c.sandboxNote}
-              </p>
-            </div>
-          )}
         </header>
         <main
           id="main-content"
