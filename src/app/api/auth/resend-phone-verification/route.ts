@@ -1,6 +1,5 @@
 import { db } from '@/lib/db';
 import { emailSchema } from '@/lib/validation';
-import { ApiError } from '@/lib/errors';
 import { apiRoute, enforceRateLimit, parseJsonBody } from '@/lib/api';
 import { sendPhoneVerification } from '@/lib/phone-verification';
 
