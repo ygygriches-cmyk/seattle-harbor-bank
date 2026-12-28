@@ -2,7 +2,7 @@
 
 import { useCallback, useEffect, useState, type FormEvent } from 'react';
 import Link from 'next/link';
-import { PlusCircle, CheckCircle2, Lock, Unlock, Landmark, Wallet } from 'lucide-react';
+import { PlusCircle, CheckCircle2, Lock, Unlock, Landmark, Plus } from 'lucide-react';
 import { useApp } from '@/components/app-provider';
 import { apiFetch, errorMessage } from '@/lib/client-api';
 import {
@@ -135,8 +135,8 @@ export default function DashboardAccountsPage() {
             href="/dashboard/transfers"
             className="inline-flex items-center gap-2 rounded-full bg-[#e7b84f] px-4 py-2.5 text-xs font-extrabold text-[#071b3d] shadow-sm transition hover:bg-[#f0ca70]"
           >
-            <Wallet className="h-3.5 w-3.5" />
-            Fund Wallet
+            <Plus className="h-3.5 w-3.5" />
+            Add Money
           </Link>
           <BalanceToggleButton
             hidden={balancesHidden}
@@ -239,8 +239,8 @@ export default function DashboardAccountsPage() {
                       href="/dashboard/transfers"
                       className="inline-flex items-center gap-1.5 rounded-full bg-[#0a2242] px-3.5 py-2 text-xs font-bold text-white transition hover:bg-[#12305a]"
                     >
-                      <Wallet className="h-3.5 w-3.5" />
-                      Fund Wallet
+                      <Plus className="h-3.5 w-3.5" />
+                      Add Money
                     </Link>
 
                     {a.status !== 'CLOSED' && (
