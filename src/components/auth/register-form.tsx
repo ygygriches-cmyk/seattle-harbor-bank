@@ -112,150 +112,135 @@ export default function RegisterForm() {
 
         <form onSubmit={onSubmit} className="mt-6 space-y-5" data-testid="register-form" noValidate>
           <div>
-            <label htmlFor="reg-fullName" className="field-label">{dict.auth.fullName}</label>
+            <label htmlFor="reg-fullName" className="field-label block text-sm font-semibold text-navy-800">Full name</label>
             <input
               id="reg-fullName"
               name="fullName"
               autoComplete="name"
               value={form.fullName}
               onChange={(e) => update('fullName', e.target.value)}
-              className="field-input"
+              className="field-input mt-1 w-full"
+              placeholder="Jane Doe"
             />
             {fields.fullName && <p className="mt-1 text-xs font-semibold text-red-600">{fields.fullName}</p>}
           </div>
 
-          <div className="grid gap-4 sm:grid-cols-2">
-            <div>
-              <label htmlFor="reg-email" className="field-label">{dict.common.email}</label>
-              <input
-                id="reg-email"
-                name="email"
-                type="email"
-                autoComplete="email"
-                dir="ltr"
-                value={form.email}
-                onChange={(e) => update('email', e.target.value)}
-                className="field-input"
-              />
-              {fields.email && <p className="mt-1 text-xs font-semibold text-red-600">{fields.email}</p>}
-            </div>
-            <div>
-              <label htmlFor="reg-country" className="field-label">{dict.auth.countryLabel}</label>
-              <select
-                id="reg-country"
-                name="country"
-                value={form.country}
-                onChange={(e) => update('country', e.target.value)}
-                className="field-input"
-              >
-                {COUNTRIES.map((c) => (
-                  <option key={c.code} value={c.code}>
-                    {c.flag} {c.name}
-                  </option>
-                ))}
-              </select>
-              {fields.country && <p className="mt-1 text-xs font-semibold text-red-600">{fields.country}</p>}
-            </div>
-          </div>
-
-          <div className="grid gap-4 sm:grid-cols-[140px_minmax(0,1fr)]">
-            <div>
-              <label htmlFor="reg-phoneCountry" className="field-label">{dict.auth.phoneCountry}</label>
-              <select
-                id="reg-phoneCountry"
-                name="phoneCountry"
-                value={form.phoneCountry}
-                onChange={(e) => update('phoneCountry', e.target.value)}
-                className="field-input"
-              >
-                {COUNTRIES.map((c) => (
-                  <option key={c.code} value={c.code}>
-                    +{c.dial} {c.code}
-                  </option>
-                ))}
-              </select>
-            </div>
-            <div>
-              <label htmlFor="reg-phone" className="field-label">{dict.common.phone}</label>
-              <div className="flex items-stretch rounded-xl border border-navy-200 bg-white focus-within:border-navy-500">
-                <span className="inline-flex items-center rounded-s-xl bg-navy-50 px-3 text-xs font-bold text-navy-700" dir="ltr">
-                  +{phoneDial}
-                </span>
-                <input
-                  id="reg-phone"
-                  name="phone"
-                  type="tel"
-                  autoComplete="tel"
-                  dir="ltr"
-                  value={form.phone}
-                  onChange={(e) => update('phone', e.target.value)}
-                  placeholder="2065550100"
-                  className="w-full rounded-e-xl bg-transparent px-3.5 py-2.5 text-sm text-navy-950 outline-none"
-                />
-              </div>
-              {fields.phone && <p className="mt-1 text-xs font-semibold text-red-600">{fields.phone}</p>}
-            </div>
+          <div>
+            <label htmlFor="reg-email" className="field-label block text-sm font-semibold text-navy-800">Email address</label>
+            <input
+              id="reg-email"
+              name="email"
+              type="email"
+              autoComplete="email"
+              dir="ltr"
+              value={form.email}
+              onChange={(e) => update('email', e.target.value)}
+              className="field-input mt-1 w-full"
+              placeholder="you@example.com"
+            />
+            {fields.email && <p className="mt-1 text-xs font-semibold text-red-600">{fields.email}</p>}
           </div>
 
           <div>
-            <label htmlFor="reg-addressLine1" className="field-label">{dict.auth.address1}</label>
+            <label htmlFor="reg-country" className="field-label block text-sm font-semibold text-navy-800">Country</label>
+            <select
+              id="reg-country"
+              name="country"
+              value={form.country}
+              onChange={(e) => update('country', e.target.value)}
+              className="field-input mt-1 w-full"
+            >
+              {COUNTRIES.map((c) => (
+                <option key={c.code} value={c.code}>
+                  {c.flag} {c.name}
+                </option>
+              ))}
+            </select>
+            {fields.country && <p className="mt-1 text-xs font-semibold text-red-600">{fields.country}</p>}
+          </div>
+
+          <div>
+            <label htmlFor="reg-phone" className="field-label block text-sm font-semibold text-navy-800">Phone number</label>
+            <div className="mt-1 flex items-stretch overflow-hidden rounded-xl border border-navy-200 bg-white focus-within:border-navy-500">
+              <span className="inline-flex items-center bg-navy-50 px-3 text-xs font-bold text-navy-700" dir="ltr">
+                +{phoneDial}
+              </span>
+              <input
+                id="reg-phone"
+                name="phone"
+                type="tel"
+                autoComplete="tel"
+                dir="ltr"
+                value={form.phone}
+                onChange={(e) => update('phone', e.target.value)}
+                placeholder="2065550100"
+                className="w-full bg-transparent px-3.5 py-2.5 text-sm text-navy-950 outline-none"
+              />
+            </div>
+            {fields.phone && <p className="mt-1 text-xs font-semibold text-red-600">{fields.phone}</p>}
+          </div>
+
+          <div>
+            <label htmlFor="reg-addressLine1" className="field-label block text-sm font-semibold text-navy-800">Address line 1</label>
             <input
               id="reg-addressLine1"
               name="addressLine1"
               autoComplete="address-line1"
               value={form.addressLine1}
               onChange={(e) => update('addressLine1', e.target.value)}
-              className="field-input"
+              className="field-input mt-1 w-full"
+              placeholder="123 Main Street"
             />
             {fields.addressLine1 && <p className="mt-1 text-xs font-semibold text-red-600">{fields.addressLine1}</p>}
           </div>
 
           <div>
-            <label htmlFor="reg-addressLine2" className="field-label">{dict.auth.address2}</label>
+            <label htmlFor="reg-addressLine2" className="field-label block text-sm font-semibold text-navy-800">Address line 2 (optional)</label>
             <input
               id="reg-addressLine2"
               name="addressLine2"
               autoComplete="address-line2"
               value={form.addressLine2}
               onChange={(e) => update('addressLine2', e.target.value)}
-              className="field-input"
+              className="field-input mt-1 w-full"
+              placeholder="Apt, suite, etc."
             />
           </div>
 
           <div className="grid gap-4 sm:grid-cols-3">
             <div>
-              <label htmlFor="reg-city" className="field-label">{dict.auth.city}</label>
+              <label htmlFor="reg-city" className="field-label block text-sm font-semibold text-navy-800">City</label>
               <input
                 id="reg-city"
                 name="city"
                 autoComplete="address-level2"
                 value={form.city}
                 onChange={(e) => update('city', e.target.value)}
-                className="field-input"
+                className="field-input mt-1 w-full"
               />
               {fields.city && <p className="mt-1 text-xs font-semibold text-red-600">{fields.city}</p>}
             </div>
             <div>
-              <label htmlFor="reg-region" className="field-label">{dict.auth.region}</label>
+              <label htmlFor="reg-region" className="field-label block text-sm font-semibold text-navy-800">State / Region</label>
               <input
                 id="reg-region"
                 name="region"
                 autoComplete="address-level1"
                 value={form.region}
                 onChange={(e) => update('region', e.target.value)}
-                className="field-input"
+                className="field-input mt-1 w-full"
               />
               {fields.region && <p className="mt-1 text-xs font-semibold text-red-600">{fields.region}</p>}
             </div>
             <div>
-              <label htmlFor="reg-postalCode" className="field-label">{dict.auth.postal}</label>
+              <label htmlFor="reg-postalCode" className="field-label block text-sm font-semibold text-navy-800">Postal code</label>
               <input
                 id="reg-postalCode"
                 name="postalCode"
                 autoComplete="postal-code"
                 value={form.postalCode}
                 onChange={(e) => update('postalCode', e.target.value)}
-                className="field-input"
+                className="field-input mt-1 w-full"
               />
               {fields.postalCode && <p className="mt-1 text-xs font-semibold text-red-600">{fields.postalCode}</p>}
             </div>
@@ -263,7 +248,7 @@ export default function RegisterForm() {
 
           <div className="grid gap-4 sm:grid-cols-2">
             <div>
-              <label htmlFor="reg-password" className="field-label">{dict.common.password}</label>
+              <label htmlFor="reg-password" className="field-label block text-sm font-semibold text-navy-800">Password</label>
               <input
                 id="reg-password"
                 name="password"
@@ -272,12 +257,12 @@ export default function RegisterForm() {
                 dir="ltr"
                 value={form.password}
                 onChange={(e) => update('password', e.target.value)}
-                className="field-input"
+                className="field-input mt-1 w-full"
               />
               {fields.password && <p className="mt-1 text-xs font-semibold text-red-600">{fields.password}</p>}
             </div>
             <div>
-              <label htmlFor="reg-confirmPassword" className="field-label">{dict.auth.confirmPassword}</label>
+              <label htmlFor="reg-confirmPassword" className="field-label block text-sm font-semibold text-navy-800">Confirm password</label>
               <input
                 id="reg-confirmPassword"
                 name="confirmPassword"
@@ -286,15 +271,15 @@ export default function RegisterForm() {
                 dir="ltr"
                 value={form.confirmPassword}
                 onChange={(e) => update('confirmPassword', e.target.value)}
-                className="field-input"
+                className="field-input mt-1 w-full"
               />
               {fields.confirmPassword && <p className="mt-1 text-xs font-semibold text-red-600">{fields.confirmPassword}</p>}
             </div>
           </div>
-          <p className="-mt-2 text-[11px] leading-relaxed text-navy-600">{dict.auth.pwHint}</p>
+          <p className="text-[11px] leading-relaxed text-navy-600">{dict.auth.pwHint || 'Use at least 12 characters, including uppercase, lowercase and a number.'}</p>
 
           <div>
-            <label htmlFor="reg-language" className="field-label">{dict.common.language}</label>
+            <label htmlFor="reg-language" className="field-label block text-sm font-semibold text-navy-800">Language</label>
             <select
               id="reg-language"
               name="language"
@@ -303,7 +288,7 @@ export default function RegisterForm() {
                 update('language', e.target.value);
                 void setLocale(e.target.value as never);
               }}
-              className="field-input"
+              className="field-input mt-1 w-full"
             >
               {LOCALES.map((l) => (
                 <option key={l.code} value={l.code}>
@@ -322,20 +307,20 @@ export default function RegisterForm() {
                 onChange={(e) => update('acceptTerms', e.target.checked)}
                 className="mt-0.5 h-4 w-4 rounded border-navy-300 text-navy-900"
               />
-              <span>{dict.auth.acceptTerms}</span>
+              <span>{dict.auth.acceptTerms || 'I agree to the terms and conditions'}</span>
             </label>
             {fields.acceptTerms && <p className="mt-1 text-xs font-semibold text-red-600">{fields.acceptTerms}</p>}
           </div>
 
           <button type="submit" disabled={busy} className="btn-gold w-full" data-testid="register-submit">
             {busy ? <Loader2 className="h-4 w-4 animate-spin" aria-hidden="true" /> : <UserPlus className="h-4 w-4" aria-hidden="true" />}
-            {busy ? dict.common.loading : dict.auth.regBtn}
+            {busy ? (dict.common.loading || 'Creating account…') : (dict.auth.regBtn || 'Create account')}
           </button>
 
           <p className="text-center text-xs text-navy-600">
-            {dict.auth.haveAccount}{' '}
+            {dict.auth.haveAccount || 'Already have an account?'}{' '}
             <Link href="/login" className="font-bold text-navy-900 underline underline-offset-4">
-              {dict.auth.loginLink}
+              {dict.auth.loginLink || 'Log in'}
             </Link>
           </p>
         </form>
